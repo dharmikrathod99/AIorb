@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+body {
+  background-color: #FFF8F3;
+  background-image: radial-gradient(rgba(41, 35, 43, 0.08) 1.25px, transparent 1.25px);
+  background-size: 26px 26px;
+}

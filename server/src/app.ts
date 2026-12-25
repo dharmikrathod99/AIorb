@@ -27,6 +27,7 @@ import { backupsRouter } from './routes/backups.js';
 import { cacheRouter } from './routes/cache.js';
 import { compressionRouter } from './routes/compression.js';
 import { authRouter } from './routes/auth.js';
+import adminRouter from './routes/admin.js';
 import { docsRouter } from './routes/docs.js';
 import { mcpRouter } from './routes/mcp.js';
 import { agentLinkRouter } from './routes/agent-link.js';
@@ -297,6 +298,7 @@ export function createApp(config?: Config) {
   // session; everything else under /api/* requires a logged-in dashboard user.
   // The /v1 proxy keeps its own unified-API-key auth and is NOT gated here.
   app.use('/api/auth', authRouter);
+  app.use('/api/admin', adminRouter);
 
   // Linking an agent on this computer (the setup MCP, `npx freellmapi mcp`).
   // Start and poll run without a session but only for same-machine callers;
