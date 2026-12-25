@@ -145,9 +145,17 @@
         backdrop-filter: blur(8px);
         border-color: #E6D9D2 !important;
     }
+    .dark header, .dark nav {
+        background-color: rgba(41, 35, 43, 0.94) !important;
+        border-color: rgba(255, 255, 255, 0.12) !important;
+    }
     aside {
         background-color: #F5E6D9 !important;
         border-color: #E6D9D2 !important;
+    }
+    .dark aside {
+        background-color: #29232B !important;
+        border-color: rgba(255, 255, 255, 0.1) !important;
     }
     input, textarea, select {
         background-color: #FFFFFF !important;
