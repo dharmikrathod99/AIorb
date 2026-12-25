@@ -16,7 +16,7 @@
         // follows the OS preference. Keep in sync with src/theme.tsx.
         const theme = localStorage.getItem('theme')
         const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-        const dark = theme === 'dark' || (theme !== 'light' && prefersDark)
+        const dark = theme === 'dark' || (theme === 'system' && prefersDark)
         if (dark) {
           document.documentElement.classList.add('dark')
         }

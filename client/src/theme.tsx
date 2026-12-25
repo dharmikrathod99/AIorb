@@ -8,9 +8,9 @@ import {
 import { ThemeContext, type Theme } from '@/theme-context'
 
 function getStoredTheme(): Theme {
-  if (typeof window === 'undefined') return 'system'
+  if (typeof window === 'undefined') return 'light'
   const stored = window.localStorage.getItem('theme')
-  return stored === 'light' || stored === 'dark' ? stored : 'system'
+  return stored === 'light' || stored === 'dark' || stored === 'system' ? stored : 'light'
 }
 
 function getSystemDark(): boolean {
