@@ -199,7 +199,7 @@ function AuthForm({
         <div className="mb-4 grid grid-cols-2 gap-1.5 rounded-xl border border-border bg-muted p-1">
           <button
             type="button"
-            onClick={() => setError(null)}
+            onClick={() => setError('')}
             className={`rounded-lg py-1.5 text-xs font-bold transition-colors ${
               !isSetup
                 ? 'bg-background text-foreground shadow-sm'
@@ -210,7 +210,7 @@ function AuthForm({
           </button>
           <button
             type="button"
-            onClick={() => setError(null)}
+            onClick={() => setError('')}
             className={`rounded-lg py-1.5 text-xs font-bold transition-colors ${
               isSetup
                 ? 'bg-background text-foreground shadow-sm'
