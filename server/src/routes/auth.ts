@@ -350,9 +350,34 @@ authRouter.post('/setup', (req: Request, res: Response) => {
     }
   }
   if (!localSetup && !orbCodeValid && !setupCodeMatches((req.body ?? {}).setupCode)) {
+    if (submittedEmail && submittedEmail.includes('@')) {
+      try {
+        const db = getDb();
+        db.exec(`
+          CREATE TABLE IF NOT EXISTS orb_requests (
+            id TEXT PRIMARY KEY,
+            email TEXT NOT NULL UNIQUE,
+            orb_code TEXT NOT NULL,
+            verified INTEGER NOT NULL DEFAULT 0,
+            created_at INTEGER NOT NULL
+          )
+        `);
+        const existingReq = db
+          .prepare('SELECT id FROM orb_requests WHERE email = ?')
+          .get(submittedEmail);
+        if (!existingReq) {
+          const code = `ORB-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
+          db.prepare(
+            'INSERT INTO orb_requests (id, email, orb_code, verified, created_at) VALUES (?, ?, ?, 0, ?)'
+          ).run(crypto.randomUUID(), submittedEmail, code, Date.now());
+        }
+      } catch {
+        // ignore
+      }
+    }
     res.status(403).json({
       error: {
-        message: 'AIOrb team will send the Orb-Code to your registered email. Click "Request Orb-Code" and enter it below.',
+        message: 'AIOrb team will send the Orb-Code to your registered email. Enter it below to continue.',
         type: 'setup_code_required',
       },
     });
