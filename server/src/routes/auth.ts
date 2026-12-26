@@ -331,11 +331,27 @@ authRouter.post('/setup', (req: Request, res: Response) => {
   // name this machine: a website can point its own name at 127.0.0.1 and would
   // otherwise claim a fresh install through the visitor's browser.
   const localSetup = isSameMachineRequest(req);
-  if (!localSetup && !setupCodeMatches((req.body ?? {}).setupCode)) {
+  const submittedCode = String((req.body ?? {}).setupCode ?? '').trim().toUpperCase();
+  const submittedEmail = String((req.body ?? {}).email ?? '').trim().toLowerCase();
+  let orbCodeValid = false;
+  if (submittedCode && submittedEmail) {
+    try {
+      const db = getDb();
+      const row = db
+        .prepare('SELECT orb_code FROM orb_requests WHERE email = ?')
+        .get(submittedEmail) as { orb_code: string } | undefined;
+      if (row && row.orb_code === submittedCode) {
+        orbCodeValid = true;
+        db.prepare('UPDATE orb_requests SET verified = 1 WHERE email = ?').run(submittedEmail);
+      }
+    } catch {
+      // orb_requests table may not exist yet
+    }
+  }
+  if (!localSetup && !orbCodeValid && !setupCodeMatches((req.body ?? {}).setupCode)) {
     res.status(403).json({
       error: {
-        message: 'Enter the setup code from the server logs to create the first account. ' +
-          'With Docker, run: docker compose logs freellmapi',
+        message: 'AIOrb team will send the Orb-Code to your registered email. Click "Request Orb-Code" and enter it below.',
         type: 'setup_code_required',
       },
     });
