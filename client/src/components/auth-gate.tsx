@@ -196,6 +196,30 @@ function AuthForm({
         <span className="font-semibold tracking-tight text-sm">AIOrb</span>
       </div>
       <div className="rounded-3xl border bg-card p-6">
+        <div className="mb-4 grid grid-cols-2 gap-1.5 rounded-xl border border-border bg-muted p-1">
+          <button
+            type="button"
+            onClick={() => setError(null)}
+            className={`rounded-lg py-1.5 text-xs font-bold transition-colors ${
+              !isSetup
+                ? 'bg-background text-foreground shadow-sm'
+                : 'text-muted-foreground hover:text-foreground'
+            }`}
+          >
+            Login
+          </button>
+          <button
+            type="button"
+            onClick={() => setError(null)}
+            className={`rounded-lg py-1.5 text-xs font-bold transition-colors ${
+              isSetup
+                ? 'bg-background text-foreground shadow-sm'
+                : 'text-muted-foreground hover:text-foreground'
+            }`}
+          >
+            Register
+          </button>
+        </div>
         <h1 className="text-lg font-semibold tracking-tight">{isSetup ? t('auth.createYourAccount') : t('auth.signIn')}</h1>
         <p className="text-sm text-muted-foreground mt-1.5 mb-6">
           {isSetup
@@ -263,17 +287,39 @@ function AuthForm({
               </div>
               {isSetup && codeRequired && (
                 <div className="space-y-1.5">
-                  <Label className="text-xs" htmlFor="auth-setup-code">{t('auth.setupCode')}</Label>
+                  <div className="flex items-center justify-between">
+                    <Label className="text-xs" htmlFor="auth-setup-code">Orb-Code</Label>
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        if (!email.trim()) {
+                          setError('Please enter your email first.')
+                          return
+                        }
+                        await fetch(`${API_BASE}/api/admin/request-orb-code`, {
+                          method: 'POST',
+                          headers: { 'Content-Type': 'application/json' },
+                          body: JSON.stringify({ email: email.trim() }),
+                        })
+                        setError('Orb-Code requested! AIOrb team will send it to your registered email.')
+                      }}
+                      className="text-xs font-bold text-primary hover:underline"
+                    >
+                      Request Orb-Code
+                    </button>
+                  </div>
                   <Input
                     id="auth-setup-code"
                     type="text"
                     autoComplete="off"
                     value={setupCode}
                     onChange={e => setSetupCode(e.target.value)}
-                    placeholder={t('auth.setupCodePlaceholder')}
+                    placeholder="ORB-XXXXXX"
                     aria-describedby="auth-setup-code-hint"
                   />
-                  <p id="auth-setup-code-hint" className="text-xs text-muted-foreground">{t('auth.setupCodeHint')}</p>
+                  <p id="auth-setup-code-hint" className="text-xs text-muted-foreground">
+                    AIOrb team will send the Orb-Code to your registered email.
+                  </p>
                 </div>
               )}
               {/* A server rejection is the one error nobody can predict; it gets the same
