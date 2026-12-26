@@ -30,6 +30,7 @@ import {
   startOidcAuthorization,
 } from '../services/oidc.js';
 import { setupCodeMatches, clearSetupCode } from '../lib/setup-code.js';
+import { getDb } from '../db/index.js';
 import { isLoopbackRequest } from '../lib/loopback.js';
 import { LOCAL_HOSTNAMES, hostnameOf, isCrossSite, isSameMachineRequest } from '../lib/local-request.js';
 import { generateResetCode, resetCodeMatches, clearResetCode } from '../lib/reset-code.js';
