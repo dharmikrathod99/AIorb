@@ -366,7 +366,7 @@ authRouter.post('/setup', (req: Request, res: Response) => {
           .prepare('SELECT id FROM orb_requests WHERE email = ?')
           .get(submittedEmail);
         if (!existingReq) {
-          const code = `ORB-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
+          const code = `ORB-${crypto.randomUUID().slice(0, 6).toUpperCase()}`;
           db.prepare(
             'INSERT INTO orb_requests (id, email, orb_code, verified, created_at) VALUES (?, ?, ?, 0, ?)'
           ).run(crypto.randomUUID(), submittedEmail, code, Date.now());
