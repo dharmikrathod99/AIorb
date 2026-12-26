@@ -8,6 +8,9 @@ import {
   ShieldCheck,
   UserX,
   Users,
+  Copy,
+  Check,
+  KeyRound,
 } from 'lucide-react'
 
 interface AdminUser {
@@ -15,6 +18,14 @@ interface AdminUser {
   email: string
   created_at: number | string
   paused: number
+}
+
+interface OrbRequest {
+  id: string
+  email: string
+  orb_code: string
+  verified: number
+  created_at: number
 }
 
 const ADMIN_PASSWORD_KEY = 'aiorb_admin_pass'
@@ -26,6 +37,8 @@ export default function App() {
   const [inputPass, setInputPass] = useState('')
   const [authError, setAuthError] = useState('')
   const [users, setUsers] = useState<AdminUser[]>([])
+  const [requests, setRequests] = useState<OrbRequest[]>([])
+  const [copiedCode, setCopiedCode] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
   const [busyId, setBusyId] = useState<string | null>(null)
 
@@ -33,17 +46,20 @@ export default function App() {
     if (!pass) return
     setLoading(true)
     try {
-      const res = await fetch('/api/admin/users', {
-        headers: { 'x-admin-password': pass },
-      })
-      if (res.status === 401) {
+      const [usersRes, reqRes] = await Promise.all([
+        fetch('/api/admin/users', { headers: { 'x-admin-password': pass } }),
+        fetch('/api/admin/requests', { headers: { 'x-admin-password': pass } }),
+      ])
+      if (usersRes.status === 401) {
         sessionStorage.removeItem(ADMIN_PASSWORD_KEY)
         setPassword('')
         setAuthError('Invalid admin password')
         return
       }
-      const data = await res.json()
-      setUsers(data.users ?? [])
+      const usersData = await usersRes.json()
+      const reqData = await reqRes.json()
+      setUsers(usersData.users ?? [])
+      setRequests(reqData.requests ?? [])
       setAuthError('')
     } catch {
       setAuthError('Cannot reach backend server')
@@ -205,6 +221,75 @@ export default function App() {
           <p className="text-xs font-bold uppercase text-[#29232B]">Paused</p>
           <p className="mt-1 text-2xl font-black text-[#29232B]">{pausedCount}</p>
         </div>
+      </div>
+
+      {/* Pending Orb-Code Requests */}
+      <div className="mt-5 overflow-hidden rounded-3xl border-2 border-[#29232B] bg-white shadow-[0_4px_0_#29232B]">
+        <div className="flex items-center gap-2 border-b-2 border-[#F3D6D9] bg-[#FFE2EA] px-5 py-3.5">
+          <KeyRound className="h-4 w-4 text-[#F45191]" />
+          <h2 className="text-sm font-black text-[#29232B]">
+            Pending Orb-Code Requests ({requests.length})
+          </h2>
+        </div>
+
+        {requests.length === 0 ? (
+          <div className="p-6 text-center text-sm text-[#716D71]">
+            No Orb-Code requests yet.
+          </div>
+        ) : (
+          <div className="divide-y divide-[#F3D6D9]">
+            {requests.map((r) => (
+              <div
+                key={r.id}
+                className="flex flex-wrap items-center justify-between gap-3 px-5 py-3"
+              >
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm font-extrabold text-[#29232B]">
+                      {r.email}
+                    </span>
+                    <span
+                      className={`rounded-full border border-[#29232B] px-2 py-0.5 text-[10px] font-black uppercase ${
+                        r.verified
+                          ? 'bg-[#a3e635] text-[#29232B]'
+                          : 'bg-[#FFBF42] text-[#29232B]'
+                      }`}
+                    >
+                      {r.verified ? 'Verified' : 'Pending'}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <code className="rounded-lg border border-[#29232B] bg-[#FFF8F3] px-2.5 py-1 font-mono text-xs font-black text-[#F45191]">
+                    {r.orb_code}
+                  </code>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      navigator.clipboard.writeText(r.orb_code)
+                      setCopiedCode(r.id)
+                      setTimeout(() => setCopiedCode(null), 1500)
+                    }}
+                    className="inline-flex items-center gap-1 rounded-xl border-2 border-[#29232B] bg-[#22d3ee] px-3 py-1 text-xs font-extrabold text-[#29232B]"
+                  >
+                    {copiedCode === r.id ? (
+                      <>
+                        <Check className="h-3.5 w-3.5" />
+                        Copied
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" />
+                        Copy Code
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Users Table */}
