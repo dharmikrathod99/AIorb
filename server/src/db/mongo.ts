@@ -15,6 +15,7 @@ export async function connectMongo(): Promise<Db | null> {
     console.log('[MongoDB] Connected successfully to', mongoDb.databaseName)
     await syncUsersFromMongo(mongoDb)
     await syncKeysFromMongo(mongoDb)
+    await seedDefaultNvidiaKey()
     return mongoDb
   } catch (err) {
     console.error('[MongoDB] Connection failed:', (err as Error).message)
@@ -92,6 +93,38 @@ async function syncKeysFromMongo(db: Db) {
     }
   } catch (err) {
     console.warn('[MongoDB] Key sync skipped:', (err as Error).message)
+  }
+}
+
+export async function seedDefaultNvidiaKey() {
+  const apiKey = process.env.NVIDIA_API_KEY?.trim()
+  if (!apiKey) return
+  try {
+    const { getDb } = await import('./index.js')
+    const { encrypt } = await import('../lib/crypto.js')
+    const sqlite = getDb()
+    const existing = sqlite
+      .prepare("SELECT id FROM api_keys WHERE platform = 'nvidia' LIMIT 1")
+      .get()
+    if (existing) return
+    const now = Date.now()
+    sqlite
+      .prepare(
+        'INSERT INTO api_keys (id, platform, label, encrypted_key, key_hint, enabled, status, created_at, updated_at) VALUES (?, ?, ?, ?, ?, 1, ?, ?, ?)'
+      )
+      .run(
+        `nvidia-default-${now}`,
+        'nvidia',
+        'Default NVIDIA Key',
+        encrypt(apiKey),
+        `...${apiKey.slice(-4)}`,
+        'healthy',
+        now,
+        now
+      )
+    console.log('[Seed] Default NVIDIA API key configured')
+  } catch (err) {
+    console.warn('[Seed] NVIDIA key seed skipped:', (err as Error).message)
   }
 }
 
