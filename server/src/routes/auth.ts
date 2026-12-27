@@ -31,7 +31,7 @@ import {
 } from '../services/oidc.js';
 import { setupCodeMatches, clearSetupCode } from '../lib/setup-code.js';
 import { getDb } from '../db/index.js';
-import { saveUserToMongo } from '../db/mongo.js';
+import { saveUserToMongo, connectMongo } from '../db/mongo.js';
 import { isLoopbackRequest } from '../lib/loopback.js';
 import { LOCAL_HOSTNAMES, hostnameOf, isCrossSite, isSameMachineRequest } from '../lib/local-request.js';
 import { generateResetCode, resetCodeMatches, clearResetCode } from '../lib/reset-code.js';
@@ -397,7 +397,7 @@ authRouter.post('/setup', (req: Request, res: Response) => {
   res.status(201).json({ token, email: user.email });
 });
 
-authRouter.post('/login', (req: Request, res: Response) => {
+authRouter.post('/login', async (req: Request, res: Response) => {
   if (isPasswordLoginDisabled()) {
     res.status(403).json({
       error: {
@@ -413,6 +413,26 @@ authRouter.post('/login', (req: Request, res: Response) => {
     return;
   }
   const { email, password } = parsed.data;
+
+  // Ensure user is restored from MongoDB if SQLite was reset
+  try {
+    const db = getDb();
+    const normalizedEmail = email.trim().toLowerCase();
+    const localUser = db.prepare('SELECT id FROM users WHERE email = ?').get(normalizedEmail);
+    if (!localUser) {
+      const mongo = await connectMongo();
+      if (mongo) {
+        const mongoUser = await mongo.collection('users').findOne({ email: normalizedEmail });
+        if (mongoUser && mongoUser.id && mongoUser.password_hash) {
+          db.prepare(
+            'INSERT OR IGNORE INTO users (id, email, password_hash, created_at) VALUES (?, ?, ?, ?)'
+          ).run(mongoUser.id, mongoUser.email, mongoUser.password_hash, mongoUser.created_at ?? Date.now());
+        }
+      }
+    }
+  } catch {
+    // ignore
+  }
 
   if (isLockedOut(email)) {
     // RFC 6585: a 429 must say when the client may return. The whole gateway
