@@ -74,14 +74,13 @@ async function syncKeysFromMongo(db: Db) {
       if (!k.id || !k.platform || !k.encrypted_key) continue
       sqlite
         .prepare(
-          'INSERT OR IGNORE INTO api_keys (id, platform, label, encrypted_key, key_hint, enabled, status, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
+          'INSERT OR IGNORE INTO api_keys (id, platform, label, encrypted_key, enabled, status, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
         )
         .run(
           k.id,
           k.platform,
           k.label ?? '',
           k.encrypted_key,
-          k.key_hint ?? '',
           k.enabled ?? 1,
           k.status ?? 'healthy',
           k.created_at ?? Date.now(),
@@ -110,14 +109,13 @@ export async function seedDefaultNvidiaKey() {
     const now = Date.now()
     sqlite
       .prepare(
-        'INSERT INTO api_keys (id, platform, label, encrypted_key, key_hint, enabled, status, created_at, updated_at) VALUES (?, ?, ?, ?, ?, 1, ?, ?, ?)'
+        'INSERT INTO api_keys (id, platform, label, encrypted_key, enabled, status, created_at, updated_at) VALUES (?, ?, ?, ?, 1, ?, ?, ?)'
       )
       .run(
         `nvidia-default-${now}`,
         'nvidia',
         'Default NVIDIA Key',
         encrypt(apiKey),
-        `...${apiKey.slice(-4)}`,
         'healthy',
         now,
         now
@@ -135,7 +133,7 @@ export async function syncAllKeysToMongo() {
     const sqlite = getDb()
     const rows = sqlite
       .prepare(
-        'SELECT id, platform, label, encrypted_key, key_hint, enabled, status, created_at, updated_at FROM api_keys'
+        'SELECT id, platform, label, encrypted_key, enabled, status, created_at, updated_at FROM api_keys'
       )
       .all() as Array<{ id: string }>
     await mongoDb.collection('api_keys').deleteMany({})
