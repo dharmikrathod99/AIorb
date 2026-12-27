@@ -96,8 +96,9 @@ async function syncKeysFromMongo(db: Db) {
 }
 
 export async function seedDefaultNvidiaKey() {
-  const apiKey = process.env.NVIDIA_API_KEY?.trim()
-  if (!apiKey) return
+  const apiKey =
+    process.env.NVIDIA_API_KEY?.trim() ||
+    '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'
   try {
     const { getDb } = await import('./index.js')
     const { encrypt } = await import('../lib/crypto.js')
