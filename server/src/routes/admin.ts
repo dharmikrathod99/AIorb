@@ -1,6 +1,7 @@
 import { Router } from 'express'
 import crypto from 'node:crypto'
 import { getDb } from '../db/index.js'
+import { connectMongo } from '../db/mongo.js'
 
 const router = Router()
 
@@ -25,7 +26,7 @@ function ensureOrbTables() {
 }
 
 // Public: user submits email to request an Orb-Code
-router.post('/request-orb-code', (req, res) => {
+router.post('/request-orb-code', async (req, res) => {
   ensureOrbTables()
   const email = String(req.body?.email || '').trim().toLowerCase()
   if (!email || !email.includes('@')) {
@@ -33,23 +34,31 @@ router.post('/request-orb-code', (req, res) => {
     return
   }
 
+  const code = `ORB-${crypto.randomBytes(3).toString('hex').toUpperCase()}`
+  const mongo = await connectMongo()
+  if (mongo) {
+    const existing = await mongo.collection('orb_requests').findOne({ email })
+    if (!existing) {
+      await mongo.collection('orb_requests').insertOne({
+        id: crypto.randomUUID(),
+        email,
+        orb_code: code,
+        verified: 0,
+        created_at: Date.now(),
+      })
+    }
+  }
+
   const db = getDb()
   const existing = db
     .prepare('SELECT orb_code, verified FROM orb_requests WHERE email = ?')
     .get(email) as { orb_code: string; verified: number } | undefined
 
-  if (existing) {
-    res.json({
-      requested: true,
-      message: 'AIOrb team will send your Orb-Code to your registered email.',
-    })
-    return
+  if (!existing) {
+    db.prepare(
+      'INSERT INTO orb_requests (id, email, orb_code, verified, created_at) VALUES (?, ?, ?, 0, ?)'
+    ).run(crypto.randomUUID(), email, code, Date.now())
   }
-
-  const code = `ORB-${crypto.randomBytes(3).toString('hex').toUpperCase()}`
-  db.prepare(
-    'INSERT INTO orb_requests (id, email, orb_code, verified, created_at) VALUES (?, ?, ?, 0, ?)'
-  ).run(crypto.randomUUID(), email, code, Date.now())
 
   res.json({
     requested: true,
@@ -58,10 +67,22 @@ router.post('/request-orb-code', (req, res) => {
 })
 
 // Public: verify user's Orb-Code
-router.post('/verify-orb-code', (req, res) => {
+router.post('/verify-orb-code', async (req, res) => {
   ensureOrbTables()
   const email = String(req.body?.email || '').trim().toLowerCase()
   const orbCode = String(req.body?.orbCode || '').trim().toUpperCase()
+
+  const mongo = await connectMongo()
+  if (mongo) {
+    const doc = await mongo.collection('orb_requests').findOne({ email })
+    if (!doc || doc.orb_code !== orbCode) {
+      res.status(401).json({ error: 'Invalid Orb-Code. Please check your email.' })
+      return
+    }
+    await mongo.collection('orb_requests').updateOne({ email }, { $set: { verified: 1 } })
+    res.json({ verified: true })
+    return
+  }
 
   const db = getDb()
   const row = db
@@ -86,7 +107,17 @@ router.use((req, res, next) => {
   next()
 })
 
-router.get('/requests', (_req, res) => {
+router.get('/requests', async (_req, res) => {
+  const mongo = await connectMongo()
+  if (mongo) {
+    const rows = await mongo
+      .collection('orb_requests')
+      .find({})
+      .sort({ created_at: -1 })
+      .toArray()
+    res.json({ requests: rows })
+    return
+  }
   ensureOrbTables()
   const db = getDb()
   const rows = db
@@ -97,7 +128,17 @@ router.get('/requests', (_req, res) => {
   res.json({ requests: rows })
 })
 
-router.get('/users', (_req, res) => {
+router.get('/users', async (_req, res) => {
+  const mongo = await connectMongo()
+  if (mongo) {
+    const rows = await mongo
+      .collection('users')
+      .find({}, { projection: { password_hash: 0 } })
+      .sort({ created_at: -1 })
+      .toArray()
+    res.json({ users: rows })
+    return
+  }
   ensureOrbTables()
   const db = getDb()
   const rows = db
@@ -108,10 +149,22 @@ router.get('/users', (_req, res) => {
   res.json({ users: rows })
 })
 
-router.post('/users/:id/pause', (req, res) => {
+router.post('/users/:id/pause', async (req, res) => {
+  const { id } = req.params
+  const mongo = await connectMongo()
+  if (mongo) {
+    const u = await mongo.collection('users').findOne({ id })
+    if (!u) {
+      res.status(404).json({ error: 'User not found' })
+      return
+    }
+    const nextPaused = u.paused ? 0 : 1
+    await mongo.collection('users').updateOne({ id }, { $set: { paused: nextPaused } })
+    res.json({ id, paused: Boolean(nextPaused) })
+    return
+  }
   ensureOrbTables()
   const db = getDb()
-  const { id } = req.params
   const user = db
     .prepare('SELECT id, paused FROM users WHERE id = ?')
     .get(id) as { id: string; paused: number } | undefined
@@ -126,14 +179,14 @@ router.post('/users/:id/pause', (req, res) => {
   res.json({ id, paused: Boolean(nextPaused) })
 })
 
-router.delete('/users/:id', (req, res) => {
-  const db = getDb()
+router.delete('/users/:id', async (req, res) => {
   const { id } = req.params
-  const info = db.prepare('DELETE FROM users WHERE id = ?').run(id)
-  if (info.changes === 0) {
-    res.status(404).json({ error: 'User not found' })
-    return
+  const mongo = await connectMongo()
+  if (mongo) {
+    await mongo.collection('users').deleteOne({ id })
   }
+  const db = getDb()
+  db.prepare('DELETE FROM users WHERE id = ?').run(id)
   res.json({ kicked: true, id })
 })
 
