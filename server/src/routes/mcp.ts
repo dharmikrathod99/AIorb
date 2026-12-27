@@ -240,7 +240,7 @@ function setStrategy(args: Record<string, unknown>): unknown {
 const DEFAULT_MCP_INFERENCE_TIMEOUT_MS = 120_000;
 const MAX_MCP_INFERENCE_TIMEOUT_MS = 300_000;
 
-const askai-orbSchema = z.object({
+const askAiOrbSchema = z.object({
   prompt: z.string().min(1).max(400_000),
   system: z.string().min(1).max(50_000).optional(),
   model: z.string().min(1).max(256).optional(),
@@ -291,8 +291,8 @@ function assistantText(payload: any): string {
     .join('');
 }
 
-async function askai-orb(args: Record<string, unknown>, req: Request, res: Response): Promise<unknown> {
-  const parsed = askai-orbSchema.safeParse(args);
+async function askAiOrb(args: Record<string, unknown>, req: Request, res: Response): Promise<unknown> {
+  const parsed = askAiOrbSchema.safeParse(args);
   if (!parsed.success) {
     const detail = parsed.error.issues
       .map(error => `${error.path.join('.') || 'arguments'}: ${error.message}`)
@@ -479,7 +479,7 @@ const TOOLS: Record<string, McpTool> = {
       required: ['answer', 'requested_model', 'model', 'finish_reason', 'usage', 'routed_via', 'fallback_trail', 'cache', 'compression', 'execution_id'],
     },
     annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
-    run: (args, req, res) => askai-orb(args, req, res),
+    run: (args, req, res) => askAiOrb(args, req, res),
   },
   healthcheck: {
     title: 'Check ai-orb readiness',
