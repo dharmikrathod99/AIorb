@@ -31,6 +31,7 @@ import {
 } from '../services/oidc.js';
 import { setupCodeMatches, clearSetupCode } from '../lib/setup-code.js';
 import { getDb } from '../db/index.js';
+import { saveUserToMongo } from '../db/mongo.js';
 import { isLoopbackRequest } from '../lib/loopback.js';
 import { LOCAL_HOSTNAMES, hostnameOf, isCrossSite, isSameMachineRequest } from '../lib/local-request.js';
 import { generateResetCode, resetCodeMatches, clearResetCode } from '../lib/reset-code.js';
@@ -390,6 +391,7 @@ authRouter.post('/setup', (req: Request, res: Response) => {
     return;
   }
   const user = createUser(parsed.data.email, parsed.data.password);
+  void saveUserToMongo(parsed.data.email);
   clearSetupCode(); // one-time: the dashboard is now claimed
   const token = createSession(user.userId);
   res.status(201).json({ token, email: user.email });
