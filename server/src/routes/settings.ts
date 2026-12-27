@@ -112,7 +112,7 @@ settingsRouter.put('/models-ready-only', (req: Request, res: Response) => {
 
 // Opt-in graceful mid-stream close for /v1/chat/completions (#2370). Off
 // unless the operator turns it on: see lib/graceful-midstream.ts. A stored
-// value wins over ai-orb_GRACEFUL_MIDSTREAM_CLOSE, so the desktop app,
+// value wins over AIORB_GRACEFUL_MIDSTREAM_CLOSE, so the desktop app,
 // which inherits no shell environment, can still turn it on.
 const gracefulMidstreamCloseSchema = z.object({ enabled: z.boolean() }).strict();
 

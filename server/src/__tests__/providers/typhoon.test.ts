@@ -57,7 +57,7 @@ describe('Typhoon provider', () => {
     await expect(getProvider('typhoon')!.validateKey('test-key')).resolves.toBe(true);
     expect(fetch).toHaveBeenCalledTimes(1);
     expect(fetch.mock.calls[0][0]).toBe(`${TYPHOON_BASE_URL}/chat/completions`);
-    expect(JSON.parse(String(fetch.mock.calls[0][1]?.body))).toMatchObject({ model: '__ai-orb_key_validation__', max_tokens: 1, stream: false });
+    expect(JSON.parse(String(fetch.mock.calls[0][1]?.body))).toMatchObject({ model: '__AIORB_key_validation__', max_tokens: 1, stream: false });
     expect(new Headers(fetch.mock.calls[0][1]?.headers).get('authorization')).toBe('Bearer test-key');
   });
 

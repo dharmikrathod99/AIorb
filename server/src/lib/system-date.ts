@@ -49,7 +49,7 @@ function parseSystemDateMode(raw: string | null | undefined): SystemDateMode | n
 /**
  * Resolve the effective system-date injection mode.
  * Precedence: dashboard setting (`settings.inject_system_date`) >
- * env var (`ai-orb_INJECT_SYSTEM_DATE`) > default `'off'`.
+ * env var (`AIORB_INJECT_SYSTEM_DATE`) > default `'off'`.
  */
 export function getSystemDateMode(): SystemDateMode {
   try {
@@ -58,7 +58,7 @@ export function getSystemDateMode(): SystemDateMode {
   } catch {
     // DB may not be initialized yet in isolated unit tests; fall through to env.
   }
-  return parseSystemDateMode(process.env.ai-orb_INJECT_SYSTEM_DATE) ?? 'off';
+  return parseSystemDateMode(process.env.AIORB_INJECT_SYSTEM_DATE) ?? 'off';
 }
 
 export function setSystemDateMode(mode: SystemDateMode): SystemDateMode {

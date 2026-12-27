@@ -34,7 +34,7 @@ describe('env drift warnings', () => {
         'ENCRYPTION_KEY=your-key',
         'PORT=3001',
         'REQUEST_ANALYTICS_RETENTION_DAYS=90',
-        '# ai-orb_CONTEXT_HANDOFF=on_model_switch',
+        '# AIORB_CONTEXT_HANDOFF=on_model_switch',
       ].join('\n'),
     );
 

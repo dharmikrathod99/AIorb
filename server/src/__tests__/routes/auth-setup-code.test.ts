@@ -164,8 +164,8 @@ describe('First-run setup code gate (FIX 1)', () => {
 describe('First-run setup in a local-only Docker install', () => {
   const GATEWAY = '172.18.0.1';
   const saved = {
-    method: process.env.ai-orb_INSTALL_METHOD,
-    bind: process.env.ai-orb_HOST_BIND,
+    method: process.env.AIORB_INSTALL_METHOD,
+    bind: process.env.AIORB_HOST_BIND,
   };
   const restoreEnv = (key: string, value: string | undefined) => {
     if (value === undefined) delete process.env[key];
@@ -182,14 +182,14 @@ describe('First-run setup in a local-only Docker install', () => {
     db.prepare('DELETE FROM sessions').run();
     db.prepare('DELETE FROM users').run();
     generateSetupCode();
-    process.env.ai-orb_INSTALL_METHOD = 'docker';
-    process.env.ai-orb_HOST_BIND = '127.0.0.1';
+    process.env.AIORB_INSTALL_METHOD = 'docker';
+    process.env.AIORB_HOST_BIND = '127.0.0.1';
     setContainerGatewayForTests(GATEWAY);
   });
 
   afterEach(() => {
-    restoreEnv('ai-orb_INSTALL_METHOD', saved.method);
-    restoreEnv('ai-orb_HOST_BIND', saved.bind);
+    restoreEnv('AIORB_INSTALL_METHOD', saved.method);
+    restoreEnv('AIORB_HOST_BIND', saved.bind);
     setContainerGatewayForTests(undefined);
   });
 
@@ -202,7 +202,7 @@ describe('First-run setup in a local-only Docker install', () => {
   });
 
   it('needs the code when the bind env is missing (docker run, old compose file)', async () => {
-    delete process.env.ai-orb_HOST_BIND;
+    delete process.env.AIORB_HOST_BIND;
     const { status, body } = await postSetup(appWithRemote(GATEWAY), CREDS);
     expect(status).toBe(403);
     expect(body.error.type).toBe('setup_code_required');
@@ -210,7 +210,7 @@ describe('First-run setup in a local-only Docker install', () => {
   });
 
   it('needs the code with HOST_BIND=0.0.0.0', async () => {
-    process.env.ai-orb_HOST_BIND = '0.0.0.0';
+    process.env.AIORB_HOST_BIND = '0.0.0.0';
     const { status, body } = await postSetup(appWithRemote(GATEWAY), CREDS);
     expect(status).toBe(403);
     expect(body.error.type).toBe('setup_code_required');
@@ -228,19 +228,19 @@ describe('First-run setup in a local-only Docker install', () => {
   });
 
   it('needs the code outside the Docker image', async () => {
-    delete process.env.ai-orb_INSTALL_METHOD;
+    delete process.env.AIORB_INSTALL_METHOD;
     const { status } = await postSetup(appWithRemote(GATEWAY), CREDS);
     expect(status).toBe(403);
   });
 
   it('still accepts the code where it is needed', async () => {
-    process.env.ai-orb_HOST_BIND = '0.0.0.0';
+    process.env.AIORB_HOST_BIND = '0.0.0.0';
     const { status } = await postSetup(appWithRemote(GATEWAY), { ...CREDS, setupCode: getSetupCode() });
     expect(status).toBe(201);
   });
 
   it('returns the new 403 message', async () => {
-    process.env.ai-orb_HOST_BIND = '0.0.0.0';
+    process.env.AIORB_HOST_BIND = '0.0.0.0';
     const { body } = await postSetup(appWithRemote(GATEWAY), CREDS);
     expect(body.error.message).toBe(
       'Enter the setup code from the server logs to create the first account. With Docker, run: docker compose logs ai-orb',

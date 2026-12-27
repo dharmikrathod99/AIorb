@@ -355,12 +355,12 @@ export function createUpdateRouter(options: UpdateRouterOptions = {}): Router {
   const logger = options.logger ?? console;
   const appVersion = options.version ?? getAppVersion;
   const autoCheckEnabled = options.autoCheckEnabled ?? isAutoUpdateCheckEnabled;
-  const updateCheckDisabled = env.ai-orb_UPDATE_CHECK?.trim().toLowerCase() === 'off';
-  const githubToken = env.ai-orb_UPDATE_GITHUB_TOKEN?.trim();
+  const updateCheckDisabled = env.AIORB_UPDATE_CHECK?.trim().toLowerCase() === 'off';
+  const githubToken = env.AIORB_UPDATE_GITHUB_TOKEN?.trim();
   // docker-compose.yml's opt-in `autoupdate` profile runs a Watchtower sidecar
   // with only its token-protected update endpoint enabled; these point at it.
-  const selfUpdateUrl = env.ai-orb_SELF_UPDATE_URL?.trim().replace(/\/+$/, '');
-  const selfUpdateToken = env.ai-orb_SELF_UPDATE_TOKEN?.trim();
+  const selfUpdateUrl = env.AIORB_SELF_UPDATE_URL?.trim().replace(/\/+$/, '');
+  const selfUpdateToken = env.AIORB_SELF_UPDATE_TOKEN?.trim();
   const selfUpdateConfigured = Boolean(selfUpdateUrl && selfUpdateToken);
   const canSelfUpdate = (installation: Installation) => installation === 'docker' && selfUpdateConfigured;
 
@@ -388,8 +388,8 @@ export function createUpdateRouter(options: UpdateRouterOptions = {}): Router {
   async function resolveIdentity(): Promise<Identity> {
     if (identity) return identity;
 
-    const environmentSha = validSha(env.ai-orb_COMMIT_SHA);
-    const installMethod = env.ai-orb_INSTALL_METHOD;
+    const environmentSha = validSha(env.AIORB_COMMIT_SHA);
+    const installMethod = env.AIORB_INSTALL_METHOD;
     if (installMethod === 'docker' || installMethod === 'desktop') {
       // Deliberately before the SHA check: a self-built image without
       // --build-arg has no embedded SHA, and it is still a container install.

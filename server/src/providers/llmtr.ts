@@ -5,7 +5,7 @@ import { providerTimeoutMs } from '../lib/provider-timeout.js';
 import { recordQuotaObservationsFromResponse, type QuotaObservationContext } from '../services/provider-quota.js';
 
 export const LLMTR_BASE_URL = 'https://llmtr.com/v1';
-const VALIDATION_MODEL = '__ai-orb_key_validation__';
+const VALIDATION_MODEL = '__AIORB_key_validation__';
 
 /**
  * Floor between the START of two key-validation probes (#1369).

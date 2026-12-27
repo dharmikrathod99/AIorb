@@ -444,7 +444,7 @@ interface McpTool {
 const READ_ONLY_LOCAL = { readOnlyHint: true, destructiveHint: false, openWorldHint: false };
 
 const TOOLS: Record<string, McpTool> = {
-  ask_ai-orb: {
+  ask_ai_orb: {
     title: 'Ask ai-orb',
     description: 'Use this when the user explicitly wants a ai-orb model to answer, analyze, rewrite, summarize, or generate text. Routes through the configured free-provider pool. Defaults to the server\'s MCP_INFERENCE_DEFAULT_MODEL (auto when unset). Returns the answer plus model, routing, cache, execution, and token-usage metadata.',
     inputSchema: {

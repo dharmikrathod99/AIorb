@@ -141,8 +141,8 @@ describe('Update API', () => {
       const execMock = vi.fn(async () => ({ stdout: `${REMOTE_SHA}\n` }));
       const { app } = createTestApp({
         env: {
-          ai-orb_COMMIT_SHA: LOCAL_SHA.toUpperCase(),
-          ai-orb_INSTALL_METHOD: 'docker',
+          AIORB_COMMIT_SHA: LOCAL_SHA.toUpperCase(),
+          AIORB_INSTALL_METHOD: 'docker',
         },
         fetch: fetchMock,
         execFile: execMock,
@@ -158,7 +158,7 @@ describe('Update API', () => {
     it('uses an explicitly configured update-check token for authenticated rate limits', async () => {
       const fetchMock = vi.fn(async () => response(compareBody('identical')));
       const { app } = createTestApp({
-        env: { ai-orb_UPDATE_GITHUB_TOKEN: 'test-token' },
+        env: { AIORB_UPDATE_GITHUB_TOKEN: 'test-token' },
         fetch: fetchMock,
       });
 
@@ -197,7 +197,7 @@ describe('Update API', () => {
           return response(compareBody('identical'));
         });
         const { app } = createTestApp({
-          env: { ai-orb_INSTALL_METHOD: installation, ai-orb_COMMIT_SHA: LOCAL_SHA },
+          env: { AIORB_INSTALL_METHOD: installation, AIORB_COMMIT_SHA: LOCAL_SHA },
           fetch: fetchMock,
         });
 
@@ -223,7 +223,7 @@ describe('Update API', () => {
           return response(compareBody('ahead'));
         });
         const { app } = createTestApp({
-          env: { ai-orb_INSTALL_METHOD: installation, ai-orb_COMMIT_SHA: LOCAL_SHA },
+          env: { AIORB_INSTALL_METHOD: installation, AIORB_COMMIT_SHA: LOCAL_SHA },
           fetch: fetchMock,
         });
 
@@ -238,7 +238,7 @@ describe('Update API', () => {
           return response(compareBody('ahead'));
         });
         const { app } = createTestApp({
-          env: { ai-orb_INSTALL_METHOD: installation, ai-orb_COMMIT_SHA: LOCAL_SHA },
+          env: { AIORB_INSTALL_METHOD: installation, AIORB_COMMIT_SHA: LOCAL_SHA },
           fetch: fetchMock,
         });
 
@@ -260,7 +260,7 @@ describe('Update API', () => {
           return response({ message: 'rate limited' }, 403);
         });
         const { app } = createTestApp({
-          env: { ai-orb_INSTALL_METHOD: installation, ai-orb_COMMIT_SHA: LOCAL_SHA },
+          env: { AIORB_INSTALL_METHOD: installation, AIORB_COMMIT_SHA: LOCAL_SHA },
           fetch: fetchMock,
         });
 
@@ -277,7 +277,7 @@ describe('Update API', () => {
       const fetchMock = vi.fn();
       const execMock = vi.fn(async () => ({ stdout: `${LOCAL_SHA}\n` }));
       const { app, logger } = createTestApp({
-        env: { ai-orb_UPDATE_CHECK: ' OFF ' },
+        env: { AIORB_UPDATE_CHECK: ' OFF ' },
         fetch: fetchMock,
         execFile: execMock,
       });
@@ -450,7 +450,7 @@ describe('Update API', () => {
     it('resolves Git identity lazily from the current working directory', async () => {
       const execMock = vi.fn(async () => ({ stdout: `${LOCAL_SHA}\n` }));
       const { app } = createTestApp({
-        env: { ai-orb_COMMIT_SHA: 'invalid' },
+        env: { AIORB_COMMIT_SHA: 'invalid' },
         execFile: execMock,
       });
       expect(execMock).not.toHaveBeenCalled();
@@ -502,7 +502,7 @@ describe('Update API', () => {
       const fetchMock = vi.fn();
       const execMock = vi.fn(async () => ({ stdout: `${LOCAL_SHA}\n` }));
       const { app } = createTestApp({
-        env: { ai-orb_INSTALL_METHOD: 'docker' },
+        env: { AIORB_INSTALL_METHOD: 'docker' },
         fetch: fetchMock,
         execFile: execMock,
       });
@@ -582,7 +582,7 @@ describe('Update API', () => {
         }))
         .mockResolvedValueOnce(response(compareBody('identical')));
       const { app } = createTestApp({
-        env: { ai-orb_INSTALL_METHOD: 'desktop', ai-orb_COMMIT_SHA: LOCAL_SHA },
+        env: { AIORB_INSTALL_METHOD: 'desktop', AIORB_COMMIT_SHA: LOCAL_SHA },
         fetch: fetchMock,
       });
 
@@ -611,7 +611,7 @@ describe('Update API', () => {
       const fetchMock = vi.fn();
       const execMock = vi.fn(async () => ({ stdout: `${LOCAL_SHA}\n` }));
       const { app } = createTestApp({
-        env: { ai-orb_UPDATE_CHECK: 'off' },
+        env: { AIORB_UPDATE_CHECK: 'off' },
         fetch: fetchMock,
         execFile: execMock,
       });
@@ -769,16 +769,16 @@ describe('Update API', () => {
 
   describe('POST /api/update/apply (Docker self-update)', () => {
     const sidecar = {
-      ai-orb_INSTALL_METHOD: 'docker',
-      ai-orb_COMMIT_SHA: LOCAL_SHA,
-      ai-orb_SELF_UPDATE_URL: 'http://watchtower:8080/',
-      ai-orb_SELF_UPDATE_TOKEN: 'wt-token',
+      AIORB_INSTALL_METHOD: 'docker',
+      AIORB_COMMIT_SHA: LOCAL_SHA,
+      AIORB_SELF_UPDATE_URL: 'http://watchtower:8080/',
+      AIORB_SELF_UPDATE_TOKEN: 'wt-token',
     };
 
     it.each([
-      ['a source install', { ai-orb_SELF_UPDATE_URL: 'http://watchtower:8080', ai-orb_SELF_UPDATE_TOKEN: 'wt-token' }],
-      ['a container without the sidecar', { ai-orb_INSTALL_METHOD: 'docker', ai-orb_COMMIT_SHA: LOCAL_SHA }],
-      ['a container with a URL but no token', { ai-orb_INSTALL_METHOD: 'docker', ai-orb_SELF_UPDATE_URL: 'http://watchtower:8080' }],
+      ['a source install', { AIORB_SELF_UPDATE_URL: 'http://watchtower:8080', AIORB_SELF_UPDATE_TOKEN: 'wt-token' }],
+      ['a container without the sidecar', { AIORB_INSTALL_METHOD: 'docker', AIORB_COMMIT_SHA: LOCAL_SHA }],
+      ['a container with a URL but no token', { AIORB_INSTALL_METHOD: 'docker', AIORB_SELF_UPDATE_URL: 'http://watchtower:8080' }],
     ])('refuses %s without calling anything', async (_label, env) => {
       const fetchMock = vi.fn(async () => response({}, 202));
       const { app } = createTestApp({ env, fetch: fetchMock });
@@ -817,7 +817,7 @@ describe('Update API', () => {
       const { app } = createTestApp({ env: sidecar });
       expect((await httpGet(app, '/api/update/status')).body.selfUpdate).toBe(true);
 
-      const { app: plain } = createTestApp({ env: { ai-orb_INSTALL_METHOD: 'docker', ai-orb_COMMIT_SHA: LOCAL_SHA } });
+      const { app: plain } = createTestApp({ env: { AIORB_INSTALL_METHOD: 'docker', AIORB_COMMIT_SHA: LOCAL_SHA } });
       expect((await httpGet(plain, '/api/update/status')).body).not.toHaveProperty('selfUpdate');
     });
   });

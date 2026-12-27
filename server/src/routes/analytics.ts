@@ -915,7 +915,7 @@ function storedWrappedVideo(): StoredWrappedVideo | null {
 
 function wrappedInstallPlatform(): 'desktop' | 'docker' | 'server' {
   if (process.env.FREEAPI_DESKTOP === '1') return 'desktop';
-  if (process.env.ai-orb_INSTALL_METHOD === 'docker') return 'docker';
+  if (process.env.AIORB_INSTALL_METHOD === 'docker') return 'docker';
   return 'server';
 }
 

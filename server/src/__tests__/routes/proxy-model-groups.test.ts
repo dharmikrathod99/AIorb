@@ -279,7 +279,7 @@ describe('Model unification (group the same model across providers)', () => {
   });
 
   it('retains the handoff when compression changes the first user turn and the model switches', async () => {
-    vi.stubEnv('ai-orb_CONTEXT_HANDOFF', 'on_model_switch');
+    vi.stubEnv('AIORB_CONTEXT_HANDOFF', 'on_model_switch');
     setCompressionConfig({ mode: 'aggressive' });
     const db = getDb();
     const cerebras = db.prepare("SELECT id FROM models WHERE model_id = 'tum-cerebras'").get() as { id: number };

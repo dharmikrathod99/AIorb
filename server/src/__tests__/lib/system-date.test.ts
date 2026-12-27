@@ -15,25 +15,25 @@ import {
 const FIXED_NOW = new Date('2026-11-24T23:45:00.000Z');
 
 describe('system-date injection (#1931)', () => {
-  const prevEnv = process.env.ai-orb_INJECT_SYSTEM_DATE;
+  const prevEnv = process.env.AIORB_INJECT_SYSTEM_DATE;
 
   beforeEach(() => {
-    delete process.env.ai-orb_INJECT_SYSTEM_DATE;
+    delete process.env.AIORB_INJECT_SYSTEM_DATE;
     initDb(':memory:');
   });
 
   afterEach(() => {
-    if (prevEnv === undefined) delete process.env.ai-orb_INJECT_SYSTEM_DATE;
-    else process.env.ai-orb_INJECT_SYSTEM_DATE = prevEnv;
+    if (prevEnv === undefined) delete process.env.AIORB_INJECT_SYSTEM_DATE;
+    else process.env.AIORB_INJECT_SYSTEM_DATE = prevEnv;
   });
 
   it('defaults to off, falls back to env var, and gives the DB setting precedence', () => {
     expect(getSystemDateMode()).toBe('off');
 
-    process.env.ai-orb_INJECT_SYSTEM_DATE = 'web_search';
+    process.env.AIORB_INJECT_SYSTEM_DATE = 'web_search';
     expect(getSystemDateMode()).toBe('web_search');
 
-    process.env.ai-orb_INJECT_SYSTEM_DATE = 'always';
+    process.env.AIORB_INJECT_SYSTEM_DATE = 'always';
     expect(getSystemDateMode()).toBe('always');
 
     setSystemDateMode('off');

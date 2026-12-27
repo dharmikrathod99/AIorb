@@ -78,7 +78,7 @@ export class OidcFlowError extends Error {
   }
 }
 
-export const OIDC_TX_COOKIE_NAME = 'ai-orb_oidc_tx';
+export const OIDC_TX_COOKIE_NAME = 'AIORB_oidc_tx';
 const DISCOVERY_TTL_MS = 15 * 60_000;
 const TX_TTL_MS = 5 * 60_000;
 const EXCHANGE_TTL_MS = 30_000;

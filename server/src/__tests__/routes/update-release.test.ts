@@ -155,7 +155,7 @@ describe('GET /api/update/release', () => {
   it('stays disabled when the deployment kill switch is set, opt-in or not', async () => {
     const fetchMock = vi.fn();
     const { app } = createTestApp({
-      env: { ai-orb_UPDATE_CHECK: 'off' },
+      env: { AIORB_UPDATE_CHECK: 'off' },
       fetch: fetchMock,
       autoCheckEnabled: () => true,
     });

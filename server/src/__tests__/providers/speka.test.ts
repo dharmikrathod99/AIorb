@@ -58,7 +58,7 @@ describe('Speka provider', () => {
     expect(fetch).toHaveBeenCalledTimes(1);
     expect(fetch.mock.calls[0][0]).toBe('https://speka.me/v1/chat/completions');
     expect(new Headers(fetch.mock.calls[0][1]?.headers).get('authorization')).toBe('Bearer test-key');
-    expect(JSON.parse(String(fetch.mock.calls[0][1]?.body))).toMatchObject({ model: '__ai-orb_key_validation__', max_tokens: 1, stream: false });
+    expect(JSON.parse(String(fetch.mock.calls[0][1]?.body))).toMatchObject({ model: '__AIORB_key_validation__', max_tokens: 1, stream: false });
   });
 
   it.each([401, 403])('rejects authentication errors (%s)', async status => {

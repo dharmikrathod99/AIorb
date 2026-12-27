@@ -25,7 +25,7 @@ export const HANDOFF_MAX_TOKENS = Math.ceil((MAX_HANDOFF_CHARS + 400) / 4);
 const store = new Map<string, SessionContext>();
 
 export function getContextHandoffMode(): ContextHandoffMode {
-  const raw = process.env.ai-orb_CONTEXT_HANDOFF?.trim().toLowerCase();
+  const raw = process.env.AIORB_CONTEXT_HANDOFF?.trim().toLowerCase();
   return raw === 'on_model_switch' ? 'on_model_switch' : 'off';
 }
 

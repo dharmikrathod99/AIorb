@@ -46,12 +46,12 @@ function msg(role: ChatMessage['role'], content: string, extra: Partial<ChatMess
 describe('compression configuration', () => {
   beforeEach(() => {
     process.env.ENCRYPTION_KEY = '0'.repeat(64);
-    delete process.env.ai-orb_COMPRESSION;
+    delete process.env.AIORB_COMPRESSION;
     initDb(':memory:');
   });
 
   it('uses setting → env → off precedence and persists complete engine defaults', () => {
-    process.env.ai-orb_COMPRESSION = 'lossless';
+    process.env.AIORB_COMPRESSION = 'lossless';
     expect(getCompressionConfig().mode).toBe('lossless');
     const saved = setCompressionConfig({
       mode: 'standard',
