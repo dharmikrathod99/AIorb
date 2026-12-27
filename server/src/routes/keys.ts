@@ -912,6 +912,7 @@ keysRouter.post('/', async (req: Request, res: Response) => {
   // carries none for it. No-op for every other platform.
   triggerBuiltinModelDiscovery(db, platform, 'key_added');
 
+  void syncAllKeysToMongo();
   res.status(201).json({
     id: result.lastInsertRowid,
     platform,
@@ -1583,6 +1584,7 @@ keysRouter.post('/custom', async (req: Request, res: Response) => {
   // `model`/`displayName`/`modelDbId` echo the first model for older clients;
   // `models` carries the full set registered in this call.
   const first = registered[0];
+  void syncAllKeysToMongo();
   res.status(201).json({
     success: true,
     keyId,
