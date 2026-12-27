@@ -127,14 +127,14 @@ function mergeYamlDocument(existing: string, value: Record<string, unknown>, ent
 
 function markerPattern(): RegExp {
   return new RegExp(
-    `^[ \\t]*(?:#|//) freellmapi:start[\\s\\S]*?^[ \\t]*(?:#|//) freellmapi:end\\s*`,
+    `^[ \\t]*(?:#|//) ai-orb:start[\\s\\S]*?^[ \\t]*(?:#|//) ai-orb:end\\s*`,
     'm',
   );
 }
 
 function mergeMarked(existing: string, generated: string): string {
-  const start = generated.match(/^[ \t]*(?:#|\/\/) freellmapi:start$/m)?.[0];
-  const end = generated.match(/^[ \t]*(?:#|\/\/) freellmapi:end$/m)?.[0];
+  const start = generated.match(/^[ \t]*(?:#|\/\/) ai-orb:start$/m)?.[0];
+  const end = generated.match(/^[ \t]*(?:#|\/\/) ai-orb:end$/m)?.[0];
   if (!start || !end) return generated;
   const marked = markerPattern();
   if (marked.test(existing)) {
@@ -174,7 +174,7 @@ function continueModelLines(generated: string): string[] {
   const lines = generated.split(/\r?\n/);
   const modelsIndex = lines.findIndex(line => line === 'models:');
   const endIndex = lines.findIndex(
-    (line, index) => index > modelsIndex && line === '# freellmapi:end',
+    (line, index) => index > modelsIndex && line === '# ai-orb:end',
   );
   return lines.slice(modelsIndex + 1, endIndex < 0 ? undefined : endIndex);
 }
@@ -185,7 +185,7 @@ function escapeRegExp(value: string): string {
 
 function continueEntryName(generated: string): string {
   const line = generated.split(/\r?\n/).find(candidate => /^name:/.test(candidate));
-  if (!line) return 'FreeLLMAPI';
+  if (!line) return 'ai-orb';
   const value = line.slice('name:'.length).trim();
   try {
     return JSON.parse(value) as string;
@@ -256,14 +256,14 @@ function mergeContinueYaml(existing: string, generated: string): string {
 }
 
 function mergeYaml(existing: string, generated: string): string {
-  // Continue's block: the default entry is `name: FreeLLMAPI`, a named
-  // profile's is `name: "FreeLLMAPI (<profile>)"`.
-  if (/^name: (?:FreeLLMAPI|"FreeLLMAPI \(.+\)")$/m.test(generated) && /^models:$/m.test(generated)) {
+  // Continue's block: the default entry is `name: ai-orb`, a named
+  // profile's is `name: "ai-orb (<profile>)"`.
+  if (/^name: (?:ai-orb|"ai-orb \(.+\)")$/m.test(generated) && /^models:$/m.test(generated)) {
     const withoutOldBlock = existing.replace(markerPattern(), '').trimEnd();
     return mergeContinueYaml(withoutOldBlock, generated);
   }
   if (!existing.trim()) return generated;
-  if (/^# freellmapi:start$/m.test(existing)) return mergeMarked(existing, generated);
+  if (/^# ai-orb:start$/m.test(existing)) return mergeMarked(existing, generated);
   const withoutConflicts = removeYamlKeys(existing, generatedYamlKeys(generated));
   return mergeMarked(withoutConflicts, generated);
 }
@@ -387,7 +387,7 @@ function splitTomlTableEnd(block: string[]): { table: string[]; rest: string[] }
 }
 
 function isTomlMarkerLine(line: string): boolean {
-  return /^[ \t]*# freellmapi:(?:start|end)$/.test(line);
+  return /^[ \t]*# ai-orb:(?:start|end)$/.test(line);
 }
 
 function trimBlankEdges(lines: string[]): string[] {
@@ -473,7 +473,7 @@ function mergeToml(existing: string, generated: string): string {
   }
 
   const wrap = (lines: string[]): string[] => (lines.length
-    ? ['# freellmapi:start', ...lines, '# freellmapi:end']
+    ? ['# ai-orb:start', ...lines, '# ai-orb:end']
     : []);
   const sections = [head, wrap(generatedRoot), kept, wrap(trimBlankEdges(generatedBlocks.flat()))]
     .map(lines => trimBlankEdges(lines).join('\n').replace(/\n{3,}/g, '\n\n'))
@@ -571,7 +571,7 @@ export function applyGeneratedFiles(files: GeneratedFile[], dryRun: boolean): Ap
       const destination = plan.exists ? fs.realpathSync(plan.path) : plan.path;
       const mode = plan.file.sensitive ? 0o600 : plan.exists ? fs.statSync(destination).mode & 0o777 : 0o644;
       fs.mkdirSync(path.dirname(destination), { recursive: true, mode: 0o700 });
-      const temporary = destination + '.freellmapi-' + randomUUID() + '.tmp';
+      const temporary = destination + '.ai-orb-' + randomUUID() + '.tmp';
       const write: StagedWrite = { plan, destination, temporary };
       staged.push(write);
       fs.writeFileSync(temporary, plan.rendered, { flag: 'wx', mode });

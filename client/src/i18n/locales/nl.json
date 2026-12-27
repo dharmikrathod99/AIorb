@@ -60,7 +60,7 @@
     "emailChanged": "E-mailadres gewijzigd.",
     "passwordReset": "Wachtwoord gereset. Log opnieuw in.",
     "resetCodeDockerHint": "Draait het in Docker? De code staat in de containerlog: docker logs <container>.",
-    "desktopSessionFailed": "Het dashboard kon niet inloggen op de lokale server. Sluit FreeLLMAPI af en open het opnieuw.",
+    "desktopSessionFailed": "Het dashboard kon niet inloggen op de lokale server. Sluit ai-orb af en open het opnieuw.",
     "signInWithSso": "Inloggen met {provider}",
     "orContinueWithPassword": "of ga verder met e-mail",
     "reverifyWithSso": "Opnieuw verifiëren met {provider}",
@@ -123,7 +123,7 @@
     "sectionPreview": "Voorbeeld",
     "generalDescription": "Taal en uiterlijk van dit dashboard.",
     "startAtLogin": "Starten bij het opstarten van het systeem",
-    "startAtLoginHelp": "Start FreeLLMAPI automatisch wanneer u zich bij uw computer aanmeldt.",
+    "startAtLoginHelp": "Start ai-orb automatisch wanneer u zich bij uw computer aanmeldt.",
     "advancedDescription": "Drempelwaarden en veiligheidsschakelaars voor de compressiepipeline.",
     "compressionTitle": "Promptcompressie",
     "compressionDescription": "Verklein de omvang van verzoeken vóór routering, met behoud van code, fouten, paden, getallen en tooldefinities.",
@@ -175,14 +175,14 @@
     "notGitInstall": "Deze installatie bevat geen commitinformatie.",
     "checkFailed": "Kan niet controleren op updates.",
     "autoUpdateCheck": "Automatische updatecontrole",
-    "restartAfterUpdate": "Start FreeLLMAPI opnieuw nadat de build is voltooid.",
+    "restartAfterUpdate": "Start ai-orb opnieuw nadat de build is voltooid.",
     "downloadUpdate": "Update downloaden",
     "downloadingUpdate": "Downloaden… {percent}%",
     "restartToUpdate": "Herstarten om bij te werken",
-    "updateReadyHint": "Gedownload. FreeLLMAPI maakt een back-up van je gegevens, herstart en opent de nieuwe versie.",
+    "updateReadyHint": "Gedownload. ai-orb maakt een back-up van je gegevens, herstart en opent de nieuwe versie.",
     "updateInstallFailed": "De update kon niet worden geïnstalleerd.",
     "updateNow": "Nu bijwerken",
-    "updatingContainer": "De nieuwe image wordt opgehaald en herstart. Deze pagina laadt opnieuw zodra FreeLLMAPI terug is.",
+    "updatingContainer": "De nieuwe image wordt opgehaald en herstart. Deze pagina laadt opnieuw zodra ai-orb terug is.",
     "updateNowFailed": "De updater heeft het verzoek niet geaccepteerd. Controleer of de watchtower-container draait.",
     "injectSystemDate": "System date in prompt",
     "injectSystemDateHelp": "Prepend today’s UTC date (YYYY-MM-DD) to the system prompt so models query web search for current information. Skipped if the caller already includes a date. Off or Web search is recommended to preserve prompt caching.",
@@ -216,7 +216,7 @@
     "monthlyTokenBudget": "Maandelijks tokenbudget",
     "remaining": "Overblijft",
     "used": "Gebruikt",
-    "usedScopeHint": "Chatverzoeken sinds het begin van deze kalendermaand, alleen op modellen met een gepubliceerd maandquotum. Alle modellen samen gebruikten {total}. Verkeer dat u buiten FreeLLMAPI naar een provider stuurt, wordt niet meegeteld.",
+    "usedScopeHint": "Chatverzoeken sinds het begin van deze kalendermaand, alleen op modellen met een gepubliceerd maandquotum. Alle modellen samen gebruikten {total}. Verkeer dat u buiten ai-orb naar een provider stuurt, wordt niet meegeteld.",
     "legendRemainingTitle": "Resterend / maandbudget voor {name} ({platform})",
     "noPublishedQuota": "+{count} zonder gepubliceerd quotum",
     "noPublishedQuotaTitle": "Voor deze modellen is geen maandelijks tokenbudget gedocumenteerd, dus er is geen resterend bedrag te tonen.",
@@ -946,13 +946,13 @@
     "wrapped": {
       "button": "2026 Wrapped",
       "new": "NIEUW",
-      "title": "FreeLLMAPI Wrapped",
+      "title": "ai-orb Wrapped",
       "retry": "Opnieuw proberen",
       "error": "Kan Wrapped-overzicht niet laden.",
       "emptyTitle": "Nog geen activiteit",
       "video": {
         "heading": "Maak je Wrapped {year}",
-        "intro": "Een korte video en foto's van je jaar, met muziek. Onze server maakt hem en geeft je een privélink op freellmapi.co. Dit duurt een paar minuten.",
+        "intro": "Een korte video en foto's van je jaar, met muziek. Onze server maakt hem en geeft je een privélink op ai-orb.co. Dit duurt een paar minuten.",
         "sendTotals": "Totalen van verzoeken en tokens",
         "sendDaily": "Verzoeken per dag",
         "sendTop": "Top 5 modellen en providers",
@@ -1323,7 +1323,7 @@
     "endpoint": "Endpoint",
     "documentation": "Documentatie",
     "connect": {
-      "button": "Verbinden met FreeLLMAPI",
+      "button": "Verbinden met ai-orb",
       "details": "Installatiedetails",
       "gateway": "Lokale gateway",
       "saved": "Configuratie opgeslagen",
@@ -1339,7 +1339,7 @@
       "all": "Agenten",
       "find": "Search",
       "cursor": "De AI-gerichte editor; hij loopt via de cloud van Cursor en heeft dus een publieke URL nodig.",
-      "shared": "De ChatGPT-desktopapp gebruikt dezelfde instellingen en schakelt dus ook over naar FreeLLMAPI. Je kunt dit hier altijd ongedaan maken.",
+      "shared": "De ChatGPT-desktopapp gebruikt dezelfde instellingen en schakelt dus ook over naar ai-orb. Je kunt dit hier altijd ongedaan maken.",
       "undone": "Je eerdere instellingen zijn terug. Start {name} en de ChatGPT-desktopapp opnieuw als ze open zijn."
     },
     "descriptions": {
@@ -1371,7 +1371,7 @@
   "update": {
     "available": "New version available",
     "dismiss": "Dismiss",
-    "newBuild": "Er is een nieuwere versie van FreeLLMAPI geïnstalleerd.",
+    "newBuild": "Er is een nieuwere versie van ai-orb geïnstalleerd.",
     "reload": "Opnieuw laden"
   },
   "freeTier": {
@@ -1457,7 +1457,7 @@
     "storeDetail": "Gebruik de setup-.exe niet. Die installeert een tweede app met aparte gegevens.",
     "openStore": "Store openen",
     "checksOffTitle": "Updatecontroles staan uit",
-    "checksOffDetail": "De server zet FREELLMAPI_UPDATE_CHECK=off.",
+    "checksOffDetail": "De server zet ai-orb_UPDATE_CHECK=off.",
     "checksOffSwitch": "Uitgezet door de serverinstelling."
   },
   "search": {
@@ -1542,7 +1542,7 @@
   },
   "agentLink": {
     "title": "Een agent verbinden",
-    "body": "{client} op deze computer wil je FreeLLMAPI-router gebruiken.",
+    "body": "{client} op deze computer wil je ai-orb-router gebruiken.",
     "code": "Controleer of je agent dezelfde code toont:",
     "access": "Na goedkeuring krijgt deze je uniforme API-sleutel en wordt de MCP-server ingeschakeld. Je providersleutels zijn niet zichtbaar.",
     "approve": "Goedkeuren",

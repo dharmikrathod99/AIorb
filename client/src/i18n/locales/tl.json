@@ -60,7 +60,7 @@
     "emailChanged": "Matagumpay na napalitan ang e-mail.",
     "passwordReset": "Na-reset ang password. Mag-sign in po.",
     "resetCodeDockerHint": "Tumatakbo sa Docker? Nasa container log ang code: docker logs <container>.",
-    "desktopSessionFailed": "Hindi nakapag-sign in ang dashboard sa lokal na server. Isara ang FreeLLMAPI at buksan itong muli.",
+    "desktopSessionFailed": "Hindi nakapag-sign in ang dashboard sa lokal na server. Isara ang ai-orb at buksan itong muli.",
     "signInWithSso": "Sign in with {provider}",
     "orContinueWithPassword": "or continue with email",
     "reverifyWithSso": "Re-verify with {provider}",
@@ -123,7 +123,7 @@
     "sectionPreview": "Preview",
     "generalDescription": "Wika at hitsura ng dashboard na ito.",
     "startAtLogin": "Magsimula sa pagsisimula ng system",
-    "startAtLoginHelp": "Ilunsad ang FreeLLMAPI nang awtomatiko kapag nag-sign in ka sa iyong computer.",
+    "startAtLoginHelp": "Ilunsad ang ai-orb nang awtomatiko kapag nag-sign in ka sa iyong computer.",
     "advancedDescription": "Mga threshold at safety switch para sa compression pipeline.",
     "compressionTitle": "Compression ng prompt",
     "compressionDescription": "Bawasan ang laki ng request bago ang routing habang pinapanatili ang code, mga error, path, numero, at tool definition.",
@@ -175,14 +175,14 @@
     "notGitInstall": "Walang impormasyon ng commit ang installation na ito.",
     "checkFailed": "Hindi masuri kung may mga update.",
     "autoUpdateCheck": "Awtomatikong pagsusuri ng update",
-    "restartAfterUpdate": "I-restart ang FreeLLMAPI kapag natapos ang build.",
+    "restartAfterUpdate": "I-restart ang ai-orb kapag natapos ang build.",
     "downloadUpdate": "I-download ang update",
     "downloadingUpdate": "Nagda-download… {percent}%",
     "restartToUpdate": "I-restart para mag-update",
-    "updateReadyHint": "Na-download na. Iba-backup ng FreeLLMAPI ang iyong data, magre-restart, at bubuksan ang bagong bersyon.",
+    "updateReadyHint": "Na-download na. Iba-backup ng ai-orb ang iyong data, magre-restart, at bubuksan ang bagong bersyon.",
     "updateInstallFailed": "Hindi ma-install ang update.",
     "updateNow": "I-update ngayon",
-    "updatingContainer": "Kinukuha ang bagong image at nagre-restart. Magre-reload ang page na ito kapag bumalik ang FreeLLMAPI.",
+    "updatingContainer": "Kinukuha ang bagong image at nagre-restart. Magre-reload ang page na ito kapag bumalik ang ai-orb.",
     "updateNowFailed": "Hindi tinanggap ng updater ang request. Tingnan kung tumatakbo ang watchtower container.",
     "injectSystemDate": "System date in prompt",
     "injectSystemDateHelp": "Prepend today’s UTC date (YYYY-MM-DD) to the system prompt so models query web search for current information. Skipped if the caller already includes a date. Off or Web search is recommended to preserve prompt caching.",
@@ -216,7 +216,7 @@
     "monthlyTokenBudget": "Buwanang badyet ng token",
     "remaining": "natitirang",
     "used": "ginamit",
-    "usedScopeHint": "Mga chat request mula sa simula ng buwang ito sa kalendaryo, sa mga model lang na may nakalathalang buwanang quota. Lahat ng model nang magkakasama ay gumamit ng {total}. Hindi binibilang ang traffic na ipinapadala mo sa provider sa labas ng FreeLLMAPI.",
+    "usedScopeHint": "Mga chat request mula sa simula ng buwang ito sa kalendaryo, sa mga model lang na may nakalathalang buwanang quota. Lahat ng model nang magkakasama ay gumamit ng {total}. Hindi binibilang ang traffic na ipinapadala mo sa provider sa labas ng ai-orb.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -946,13 +946,13 @@
     "wrapped": {
       "button": "2026 Wrapped",
       "new": "BAGO",
-      "title": "FreeLLMAPI Wrapped",
+      "title": "ai-orb Wrapped",
       "retry": "Subukang muli",
       "error": "Hindi ma-load ang buod ng Wrapped.",
       "emptyTitle": "Wala pang aktibidad",
       "video": {
         "heading": "Gawin ang iyong {year} Wrapped",
-        "intro": "Maikling video at mga larawan ng iyong taon, may musika. Gagawin ito ng aming server at bibigyan ka ng pribadong link sa freellmapi.co. Ilang minuto lang ito.",
+        "intro": "Maikling video at mga larawan ng iyong taon, may musika. Gagawin ito ng aming server at bibigyan ka ng pribadong link sa ai-orb.co. Ilang minuto lang ito.",
         "sendTotals": "Kabuuang request at token",
         "sendDaily": "Mga request bawat araw",
         "sendTop": "Top 5 na model at provider",
@@ -1323,7 +1323,7 @@
     "endpoint": "Endpoint",
     "documentation": "Dokumentasyon",
     "connect": {
-      "button": "Ikonekta sa FreeLLMAPI",
+      "button": "Ikonekta sa ai-orb",
       "details": "Mga detalye ng setup",
       "gateway": "Lokal na gateway",
       "saved": "Na-save ang configuration",
@@ -1339,7 +1339,7 @@
       "all": "Mga Agent",
       "find": "Search",
       "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
-      "shared": "Ginagamit din ng ChatGPT desktop app ang mga setting na ito, kaya lilipat din ito sa FreeLLMAPI. Maaari mo itong i-undo rito anumang oras.",
+      "shared": "Ginagamit din ng ChatGPT desktop app ang mga setting na ito, kaya lilipat din ito sa ai-orb. Maaari mo itong i-undo rito anumang oras.",
       "undone": "Naibalik na ang mga dati mong setting. I-restart ang {name} at ang ChatGPT desktop app kung bukas ang mga ito."
     },
     "descriptions": {
@@ -1371,7 +1371,7 @@
   "update": {
     "available": "New version available",
     "dismiss": "Dismiss",
-    "newBuild": "May mas bagong bersyon ng FreeLLMAPI na naka-install.",
+    "newBuild": "May mas bagong bersyon ng ai-orb na naka-install.",
     "reload": "I-reload"
   },
   "freeTier": {
@@ -1457,7 +1457,7 @@
     "storeDetail": "Huwag gamitin ang setup .exe. Nag-i-install ito ng pangalawang app na may hiwalay na data.",
     "openStore": "Buksan ang Store",
     "checksOffTitle": "Naka-off ang pag-check ng update",
-    "checksOffDetail": "Itinakda ng server ang FREELLMAPI_UPDATE_CHECK=off.",
+    "checksOffDetail": "Itinakda ng server ang ai-orb_UPDATE_CHECK=off.",
     "checksOffSwitch": "Pinatay ng setting ng server."
   },
   "search": {
@@ -1542,7 +1542,7 @@
   },
   "agentLink": {
     "title": "Ikonekta ang isang agent",
-    "body": "Gustong gamitin ng {client} sa computer na ito ang iyong FreeLLMAPI router.",
+    "body": "Gustong gamitin ng {client} sa computer na ito ang iyong ai-orb router.",
     "code": "Tiyaking pareho ang code na ipinapakita ng iyong agent:",
     "access": "Kapag inaprubahan, makukuha nito ang iyong unified API key at bubuksan ang MCP server. Hindi nito makikita ang iyong mga provider key.",
     "approve": "Aprubahan",

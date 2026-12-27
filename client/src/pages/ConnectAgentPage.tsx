@@ -14,7 +14,7 @@ interface LinkView {
   status: 'pending' | 'approved' | 'denied'
 }
 
-// `/connect?request=<id>`: the setup MCP (`npx freellmapi mcp`) opens this page
+// `/connect?request=<id>`: the setup MCP (`npx ai-orb mcp`) opens this page
 // so the user can hand it the unified key without pasting it into a chat. The
 // user compares the code with the one their agent shows, then approves.
 export default function ConnectAgentPage() {

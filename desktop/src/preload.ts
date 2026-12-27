@@ -5,7 +5,7 @@
 // which avoids templating strings into executeJavaScript.
 import { contextBridge, ipcRenderer } from 'electron';
 
-const TOKEN_KEY = 'freellmapi_dashboard_token';
+const TOKEN_KEY = 'ai-orb_dashboard_token';
 const arg = process.argv.find((a) => a.startsWith('--freeapi-token='));
 if (arg) {
   try {
@@ -61,7 +61,7 @@ contextBridge.exposeInMainWorld(
 
 // The in-app updater (the Settings update dialog and the update reminder). Like the session bridge above, deliberately
 // narrow: it can only check for, download and install the release published at
-// tashfeenahmed/freellmapi — the feed URL and signature checks live in the main
+// tashfeenahmed/ai-orb — the feed URL and signature checks live in the main
 // process and nothing here can point them anywhere else.
 contextBridge.exposeInMainWorld('__FREEAPI_UPDATER__', {
   state: () => ipcRenderer.invoke('freeapi:update-state'),

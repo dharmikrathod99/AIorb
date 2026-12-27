@@ -60,7 +60,7 @@
     "emailChanged": "تم تغيير البريد الإلكتروني بنجاح.",
     "passwordReset": "تمت إعادة تعيين كلمة المرور. يرجى تسجيل الدخول.",
     "resetCodeDockerHint": "هل تعمل داخل Docker؟ الرمز موجود في سجل الحاوية: docker logs <container>.",
-    "desktopSessionFailed": "تعذّر على لوحة التحكم تسجيل الدخول إلى الخادم المحلي. أغلق FreeLLMAPI ثم افتحه من جديد.",
+    "desktopSessionFailed": "تعذّر على لوحة التحكم تسجيل الدخول إلى الخادم المحلي. أغلق ai-orb ثم افتحه من جديد.",
     "signInWithSso": "تسجيل الدخول باستخدام {provider}",
     "orContinueWithPassword": "أو المتابعة بالبريد الإلكتروني",
     "reverifyWithSso": "إعادة التحقق باستخدام {provider}",
@@ -123,7 +123,7 @@
     "sectionPreview": "المعاينة",
     "generalDescription": "لغة لوحة التحكم هذه ومظهرها.",
     "startAtLogin": "بدء التشغيل مع النظام",
-    "startAtLoginHelp": "شغّل FreeLLMAPI تلقائيًا عند تسجيل الدخول إلى جهاز الكمبيوتر.",
+    "startAtLoginHelp": "شغّل ai-orb تلقائيًا عند تسجيل الدخول إلى جهاز الكمبيوتر.",
     "advancedDescription": "الحدود ومفاتيح الأمان الخاصة بمسار الضغط.",
     "compressionTitle": "ضغط الموجه",
     "compressionDescription": "تقليل حجم الطلب قبل التوجيه مع الحفاظ على الكود والأخطاء والمسارات والأرقام وتعريفات الأدوات.",
@@ -175,14 +175,14 @@
     "notGitInstall": "لا يتضمن هذا التثبيت معلومات الالتزام.",
     "checkFailed": "تعذر التحقق من وجود تحديثات.",
     "autoUpdateCheck": "التحقق التلقائي من التحديثات",
-    "restartAfterUpdate": "أعد تشغيل FreeLLMAPI بعد اكتمال البنية.",
+    "restartAfterUpdate": "أعد تشغيل ai-orb بعد اكتمال البنية.",
     "downloadUpdate": "تنزيل التحديث",
     "downloadingUpdate": "جارٍ التنزيل… {percent}%",
     "restartToUpdate": "أعد التشغيل للتحديث",
-    "updateReadyHint": "اكتمل التنزيل. يحفظ FreeLLMAPI نسخة احتياطية من بياناتك ثم يعيد التشغيل ويفتح الإصدار الجديد.",
+    "updateReadyHint": "اكتمل التنزيل. يحفظ ai-orb نسخة احتياطية من بياناتك ثم يعيد التشغيل ويفتح الإصدار الجديد.",
     "updateInstallFailed": "تعذّر تثبيت التحديث.",
     "updateNow": "حدّث الآن",
-    "updatingContainer": "جارٍ سحب الصورة الجديدة وإعادة التشغيل. ستُعاد تحميل هذه الصفحة عند عودة FreeLLMAPI.",
+    "updatingContainer": "جارٍ سحب الصورة الجديدة وإعادة التشغيل. ستُعاد تحميل هذه الصفحة عند عودة ai-orb.",
     "updateNowFailed": "لم يقبل المحدِّث الطلب. تحقّق من أن حاوية watchtower تعمل.",
     "injectSystemDate": "System date in prompt",
     "injectSystemDateHelp": "Prepend today’s UTC date (YYYY-MM-DD) to the system prompt so models query web search for current information. Skipped if the caller already includes a date. Off or Web search is recommended to preserve prompt caching.",
@@ -216,7 +216,7 @@
     "monthlyTokenBudget": "ميزانية الرمز الشهرية",
     "remaining": "المتبقية",
     "used": "تستخدم",
-    "usedScopeHint": "طلبات المحادثة منذ بداية هذا الشهر الميلادي، على النماذج ذات الحصة الشهرية المنشورة فقط. استخدمت كل النماذج معًا {total}. لا تُحتسب حركة المرور التي ترسلها إلى مزوّد خارج FreeLLMAPI.",
+    "usedScopeHint": "طلبات المحادثة منذ بداية هذا الشهر الميلادي، على النماذج ذات الحصة الشهرية المنشورة فقط. استخدمت كل النماذج معًا {total}. لا تُحتسب حركة المرور التي ترسلها إلى مزوّد خارج ai-orb.",
     "legendRemainingTitle": "المتبقي / الميزانية الشهرية لـ {name} ({platform})",
     "noPublishedQuota": "+{count} بلا حصة منشورة",
     "noPublishedQuotaTitle": "هذه النماذج ليس لها ميزانية رموز شهرية موثّقة، لذا لا يوجد متبقٍ لعرضه.",
@@ -946,13 +946,13 @@
     "wrapped": {
       "button": "Wrapped 2026",
       "new": "جديد",
-      "title": "FreeLLMAPI Wrapped",
+      "title": "ai-orb Wrapped",
       "retry": "إعادة المحاولة",
       "error": "تعذّر تحميل ملخص Wrapped.",
       "emptyTitle": "لا يوجد نشاط بعد",
       "video": {
         "heading": "أنشئ Wrapped الخاص بك لعام {year}",
-        "intro": "فيديو قصير وصور من عامك مع موسيقى. يُنشئه خادمنا ويمنحك رابطًا خاصًا على freellmapi.co. يستغرق ذلك بضع دقائق.",
+        "intro": "فيديو قصير وصور من عامك مع موسيقى. يُنشئه خادمنا ويمنحك رابطًا خاصًا على ai-orb.co. يستغرق ذلك بضع دقائق.",
         "sendTotals": "إجمالي الطلبات والرموز",
         "sendDaily": "الطلبات يوميًا",
         "sendTop": "أفضل 5 نماذج ومزوّدين",
@@ -1323,7 +1323,7 @@
     "endpoint": "نقطة النهاية",
     "documentation": "التوثيق",
     "connect": {
-      "button": "الاتصال بـ FreeLLMAPI",
+      "button": "الاتصال بـ ai-orb",
       "details": "تفاصيل الإعداد",
       "gateway": "البوابة المحلية",
       "saved": "حُفظت الإعدادات",
@@ -1339,7 +1339,7 @@
       "all": "الوكلاء",
       "find": "Search",
       "cursor": "المحرّر القائم على الذكاء الاصطناعي؛ يمرّ عبر سحابة Cursor، لذا يحتاج عنوان URL عامًا.",
-      "shared": "يستخدم تطبيق ChatGPT لسطح المكتب الإعدادات نفسها، لذلك سينتقل هو أيضًا إلى FreeLLMAPI. يمكنك التراجع من هنا في أي وقت.",
+      "shared": "يستخدم تطبيق ChatGPT لسطح المكتب الإعدادات نفسها، لذلك سينتقل هو أيضًا إلى ai-orb. يمكنك التراجع من هنا في أي وقت.",
       "undone": "عادت إعداداتك السابقة. أعد تشغيل {name} وتطبيق ChatGPT لسطح المكتب إذا كانا مفتوحين."
     },
     "descriptions": {
@@ -1371,7 +1371,7 @@
   "update": {
     "available": "New version available",
     "dismiss": "Dismiss",
-    "newBuild": "تم تثبيت إصدار أحدث من FreeLLMAPI.",
+    "newBuild": "تم تثبيت إصدار أحدث من ai-orb.",
     "reload": "إعادة التحميل"
   },
   "freeTier": {
@@ -1457,7 +1457,7 @@
     "storeDetail": "لا تستخدم ملف التثبيت ‎.exe. فهو يثبّت تطبيقًا ثانيًا ببيانات منفصلة.",
     "openStore": "فتح المتجر",
     "checksOffTitle": "التحقق من التحديثات متوقف",
-    "checksOffDetail": "الخادم مضبوط على FREELLMAPI_UPDATE_CHECK=off.",
+    "checksOffDetail": "الخادم مضبوط على ai-orb_UPDATE_CHECK=off.",
     "checksOffSwitch": "أوقفه إعداد الخادم."
   },
   "search": {
@@ -1542,7 +1542,7 @@
   },
   "agentLink": {
     "title": "ربط وكيل",
-    "body": "يريد {client} على هذا الكمبيوتر استخدام موجّه FreeLLMAPI الخاص بك.",
+    "body": "يريد {client} على هذا الكمبيوتر استخدام موجّه ai-orb الخاص بك.",
     "code": "تأكد من أن وكيلك يعرض الرمز نفسه:",
     "access": "الموافقة تمنحه مفتاح API الموحد الخاص بك وتشغّل خادم MCP. لا يمكنه رؤية مفاتيح المزوّدين.",
     "approve": "موافقة",

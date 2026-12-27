@@ -915,7 +915,7 @@ function storedWrappedVideo(): StoredWrappedVideo | null {
 
 function wrappedInstallPlatform(): 'desktop' | 'docker' | 'server' {
   if (process.env.FREEAPI_DESKTOP === '1') return 'desktop';
-  if (process.env.FREELLMAPI_INSTALL_METHOD === 'docker') return 'docker';
+  if (process.env.ai-orb_INSTALL_METHOD === 'docker') return 'docker';
   return 'server';
 }
 
@@ -1017,7 +1017,7 @@ analyticsRouter.post('/wrapped/video', async (req: Request, res: Response) => {
   try {
     upstream = await fetch(`${wrappedServiceBase()}/v1/wrapped`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'User-Agent': `FreeLLMAPI/${payload.appVersion ?? 'dev'}` },
+      headers: { 'Content-Type': 'application/json', 'User-Agent': `ai-orb/${payload.appVersion ?? 'dev'}` },
       body: JSON.stringify(payload),
       signal: AbortSignal.timeout(20_000),
     });

@@ -1,29 +1,29 @@
-# freellmapi
+# ai-orb
 
-Point your coding agent at a [FreeLLMAPI](https://github.com/tashfeenahmed/freellmapi)
+Point your coding agent at a [ai-orb](https://github.com/tashfeenahmed/ai-orb)
 gateway in one command. The generators read the models your server is actually
 serving and write the config file each tool expects.
 
 ```bash
-npx freellmapi setup-claude --url http://localhost:3001 --api-key <your-key>
+npx ai-orb setup-claude --url http://localhost:3001 --api-key <your-key>
 ```
 
-No install step, no account. The unified API key comes from your FreeLLMAPI
+No install step, no account. The unified API key comes from your ai-orb
 dashboard (or the tray popover in the desktop app).
 
 ## Let your agent set it up (MCP)
 
-`npx -y freellmapi mcp` is an MCP server that installs FreeLLMAPI, links your agent to it, helps
+`npx -y ai-orb mcp` is an MCP server that installs ai-orb, links your agent to it, helps
 you add free provider keys, tests them, and then sends tasks to free models. It works before the
 router is installed.
 
 ```bash
-claude mcp add --scope user freellmapi -- npx -y freellmapi mcp
-codex mcp add freellmapi -- npx -y freellmapi mcp
+claude mcp add --scope user ai-orb -- npx -y ai-orb mcp
+codex mcp add ai-orb -- npx -y ai-orb mcp
 ```
 
-Then say "Set up FreeLLMAPI for me". Your keys never go into the chat.
-[Other agents, all tools and security →](https://github.com/tashfeenahmed/freellmapi/blob/main/docs/en/clients/03-setup-mcp.md)
+Then say "Set up ai-orb for me". Your keys never go into the chat.
+[Other agents, all tools and security →](https://github.com/tashfeenahmed/ai-orb/blob/main/docs/en/clients/03-setup-mcp.md)
 
 ## Commands
 
@@ -68,16 +68,16 @@ Then say "Set up FreeLLMAPI for me". Your keys never go into the chat.
 | `--profile NAME` | Name the generated profile/provider entry |
 | `--model ID` | Pin a specific model, a routing strategy such as `auto:fast`, or a named chain (`auto:<profile>`) instead of the catalog default |
 | `--dry-run` | Print the diff and write nothing |
-| `--undo` | `setup-codex` only: take FreeLLMAPI back out of Codex and restore your earlier model settings |
+| `--undo` | `setup-codex` only: take ai-orb back out of Codex and restore your earlier model settings |
 
-`FREELLMAPI_URL` and `FREELLMAPI_API_KEY` work in place of `--url` / `--api-key`.
+`ai-orb_URL` and `ai-orb_API_KEY` work in place of `--url` / `--api-key`.
 
 `launch` and `launch-codex` pass every other argument to the agent, in order:
 
 ```bash
-npx freellmapi launch-codex --yolo
-npx freellmapi launch -p "fix the failing tests"
-npx freellmapi launch -- --help   # after --, flags this CLI also uses (--help, --model...) go to the agent
+npx ai-orb launch-codex --yolo
+npx ai-orb launch -p "fix the failing tests"
+npx ai-orb launch -- --help   # after --, flags this CLI also uses (--help, --model...) go to the agent
 ```
 
 Other commands reject options they do not know.
@@ -85,23 +85,23 @@ Other commands reject options they do not know.
 ## Provider keys
 
 The `keys` commands use a **dashboard session token**. Set
-`FREELLMAPI_DASHBOARD_TOKEN`, or pass `--token TOKEN` to override it. This is the
+`ai-orb_DASHBOARD_TOKEN`, or pass `--token TOKEN` to override it. This is the
 session returned by dashboard sign-in (stored in the signed-in browser's local
-storage as `freellmapi_dashboard_token`). The unified `--api-key` /
-`FREELLMAPI_API_KEY` used by coding agents cannot authenticate these commands.
+storage as `ai-orb_dashboard_token`). The unified `--api-key` /
+`ai-orb_API_KEY` used by coding agents cannot authenticate these commands.
 The CLI does not log in or persist the dashboard token.
 
 ```bash
-export FREELLMAPI_URL=http://localhost:3001
-export FREELLMAPI_DASHBOARD_TOKEN='<dashboard-session-token>'
+export ai-orb_URL=http://localhost:3001
+export ai-orb_DASHBOARD_TOKEN='<dashboard-session-token>'
 
-npx freellmapi keys add groq                 # hidden provider-key prompt
-npx freellmapi keys add groq --key '<key>'   # non-interactive alternative
-FREELLMAPI_PROVIDER_KEY=<key> npx freellmapi keys add groq   # or piped stdin; keeps the key out of argv
-npx freellmapi keys list
-npx freellmapi keys test groq                # check every stored Groq key
-npx freellmapi keys test groq --id 7         # check one key
-npx freellmapi keys remove groq --id 7
+npx ai-orb keys add groq                 # hidden provider-key prompt
+npx ai-orb keys add groq --key '<key>'   # non-interactive alternative
+ai-orb_PROVIDER_KEY=<key> npx ai-orb keys add groq   # or piped stdin; keeps the key out of argv
+npx ai-orb keys list
+npx ai-orb keys test groq                # check every stored Groq key
+npx ai-orb keys test groq --id 7         # check one key
+npx ai-orb keys remove groq --id 7
 ```
 
 `keys list` prints each key's ID, platform, enabled chat model count,
@@ -121,7 +121,7 @@ checks, including its policy of disabling a key after repeated confirmed failure
 
 Keyless providers skip the prompt. Custom endpoints need a URL and model
 registration, so create them in the dashboard; existing custom keys can be
-listed, tested, and removed here. Requests accept `--url` / `FREELLMAPI_URL` and
+listed, tested, and removed here. Requests accept `--url` / `ai-orb_URL` and
 `--timeout MS` (30,000 ms per request by default). `--dry-run` is not supported for
 `keys`; it is rejected before any request.
 
@@ -132,21 +132,21 @@ rather than replacing it, and takes a timestamped backup before touching a file
 that already exists. `--dry-run` shows the exact diff first.
 
 Codex and the ChatGPT desktop app read the same settings file, so `setup-codex`
-switches both. `npx freellmapi setup-codex --undo` puts your earlier settings
+switches both. `npx ai-orb setup-codex --undo` puts your earlier settings
 back and keeps everything Codex added since. It needs no running gateway, so it
-also works after you uninstall FreeLLMAPI.
+also works after you uninstall ai-orb.
 
 The two `launch` commands never write credentials to disk at all — they inject
 them into the child process environment for that run only.
 
 ## Requirements
 
-Node.js >= 20.18. A running FreeLLMAPI gateway
-([install guide](https://github.com/tashfeenahmed/freellmapi/blob/main/docs/en/install/01-install.md)).
+Node.js >= 20.18. A running ai-orb gateway
+([install guide](https://github.com/tashfeenahmed/ai-orb/blob/main/docs/en/install/01-install.md)).
 
 ## Links
 
-- [Clients & coding agents guide](https://github.com/tashfeenahmed/freellmapi/blob/main/docs/en/clients/01-agent-clients.md)
-- [Issue tracker](https://github.com/tashfeenahmed/freellmapi/issues)
+- [Clients & coding agents guide](https://github.com/tashfeenahmed/ai-orb/blob/main/docs/en/clients/01-agent-clients.md)
+- [Issue tracker](https://github.com/tashfeenahmed/ai-orb/issues)
 
 MIT © Tashfeen Ahmed

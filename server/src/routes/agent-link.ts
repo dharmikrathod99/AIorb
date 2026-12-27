@@ -17,8 +17,8 @@ function sameMachineOnly(req: Request, res: Response, next: NextFunction): void 
   }
   res.status(403).json({
     error: {
-      message: 'Agents can only be linked from the computer that runs FreeLLMAPI. ' +
-        'Elsewhere, run "npx freellmapi mcp-login" and enter the unified API key from the Keys page.',
+      message: 'Agents can only be linked from the computer that runs ai-orb. ' +
+        'Elsewhere, run "npx ai-orb mcp-login" and enter the unified API key from the Keys page.',
       type: 'agent_link_not_local',
     },
   });

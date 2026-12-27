@@ -60,7 +60,7 @@
     "emailChanged": "ای میل کامیابی سے تبدیل ہوگئی۔",
     "passwordReset": "پاس ورڈ ری سیٹ ہوگیا۔ براہ کرم سائن اِن کریں۔",
     "resetCodeDockerHint": "Docker میں چلا رہے ہیں؟ کوڈ کنٹینر لاگ میں ہے: docker logs <container>۔",
-    "desktopSessionFailed": "ڈیش بورڈ لوکل سرور میں سائن اِن نہیں کر سکا۔ FreeLLMAPI بند کر کے دوبارہ کھولیں۔",
+    "desktopSessionFailed": "ڈیش بورڈ لوکل سرور میں سائن اِن نہیں کر سکا۔ ai-orb بند کر کے دوبارہ کھولیں۔",
     "signInWithSso": "Sign in with {provider}",
     "orContinueWithPassword": "or continue with email",
     "reverifyWithSso": "Re-verify with {provider}",
@@ -123,7 +123,7 @@
     "sectionPreview": "پیش منظر",
     "generalDescription": "اس ڈیش بورڈ کی زبان اور ظاہری شکل۔",
     "startAtLogin": "سسٹم اسٹارٹ اپ پر شروع کریں",
-    "startAtLoginHelp": "جب آپ اپنے کمپیوٹر میں سائن ان کرتے ہیں تو FreeLLMAPI کو خودکار طور پر لانچ کریں۔",
+    "startAtLoginHelp": "جب آپ اپنے کمپیوٹر میں سائن ان کرتے ہیں تو ai-orb کو خودکار طور پر لانچ کریں۔",
     "advancedDescription": "کمپریشن پائپ لائن کے لیے حدود اور حفاظتی سوئچز۔",
     "compressionTitle": "پرامپٹ کمپریشن",
     "compressionDescription": "کوڈ، ایررز، پاتھز، نمبرز اور ٹول ڈیفینیشنز کو محفوظ رکھتے ہوئے روٹنگ سے پہلے درخواست کا سائز کم کریں۔",
@@ -175,14 +175,14 @@
     "notGitInstall": "اس انسٹالیشن میں commit کی معلومات شامل نہیں ہیں۔",
     "checkFailed": "اپ ڈیٹس کی جانچ نہیں ہو سکی۔",
     "autoUpdateCheck": "خودکار اپ ڈیٹ جانچ",
-    "restartAfterUpdate": "بلڈ مکمل ہونے کے بعد FreeLLMAPI کو دوبارہ شروع کریں۔",
+    "restartAfterUpdate": "بلڈ مکمل ہونے کے بعد ai-orb کو دوبارہ شروع کریں۔",
     "downloadUpdate": "اپ ڈیٹ ڈاؤن لوڈ کریں",
     "downloadingUpdate": "ڈاؤن لوڈ ہو رہا ہے… {percent}%",
     "restartToUpdate": "اپ ڈیٹ کے لیے دوبارہ شروع کریں",
-    "updateReadyHint": "ڈاؤن لوڈ ہو گیا۔ FreeLLMAPI آپ کے ڈیٹا کا بیک اپ لیتا ہے، دوبارہ شروع ہوتا ہے اور نیا ورژن کھولتا ہے۔",
+    "updateReadyHint": "ڈاؤن لوڈ ہو گیا۔ ai-orb آپ کے ڈیٹا کا بیک اپ لیتا ہے، دوبارہ شروع ہوتا ہے اور نیا ورژن کھولتا ہے۔",
     "updateInstallFailed": "اپ ڈیٹ انسٹال نہیں ہو سکا۔",
     "updateNow": "ابھی اپ ڈیٹ کریں",
-    "updatingContainer": "نئی امیج کھینچی جا رہی ہے اور دوبارہ شروع ہو رہا ہے۔ FreeLLMAPI واپس آنے پر یہ صفحہ دوبارہ لوڈ ہوگا۔",
+    "updatingContainer": "نئی امیج کھینچی جا رہی ہے اور دوبارہ شروع ہو رہا ہے۔ ai-orb واپس آنے پر یہ صفحہ دوبارہ لوڈ ہوگا۔",
     "updateNowFailed": "اپ ڈیٹر نے درخواست قبول نہیں کی۔ چیک کریں کہ watchtower کنٹینر چل رہا ہے۔",
     "injectSystemDate": "System date in prompt",
     "injectSystemDateHelp": "Prepend today’s UTC date (YYYY-MM-DD) to the system prompt so models query web search for current information. Skipped if the caller already includes a date. Off or Web search is recommended to preserve prompt caching.",
@@ -216,7 +216,7 @@
     "monthlyTokenBudget": "ماہانہ ٹوکن بجٹ",
     "remaining": "باقی",
     "used": "استعمال کیا جاتا ہے",
-    "usedScopeHint": "اس کیلنڈر مہینے کے آغاز سے چیٹ درخواستیں، صرف ان ماڈلز پر جن کا شائع شدہ ماہانہ کوٹا ہے۔ تمام ماڈلز نے مل کر {total} استعمال کیے۔ FreeLLMAPI سے باہر کسی فراہم کنندہ کو بھیجی گئی ٹریفک شمار نہیں ہوتی۔",
+    "usedScopeHint": "اس کیلنڈر مہینے کے آغاز سے چیٹ درخواستیں، صرف ان ماڈلز پر جن کا شائع شدہ ماہانہ کوٹا ہے۔ تمام ماڈلز نے مل کر {total} استعمال کیے۔ ai-orb سے باہر کسی فراہم کنندہ کو بھیجی گئی ٹریفک شمار نہیں ہوتی۔",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -946,13 +946,13 @@
     "wrapped": {
       "button": "Wrapped 2026",
       "new": "نیا",
-      "title": "FreeLLMAPI Wrapped",
+      "title": "ai-orb Wrapped",
       "retry": "دوبارہ کوشش",
       "error": "Wrapped خلاصہ لوڈ نہیں ہو سکا۔",
       "emptyTitle": "ابھی کوئی سرگرمی نہیں",
       "video": {
         "heading": "اپنا {year} Wrapped بنائیں",
-        "intro": "آپ کے سال کی ایک مختصر ویڈیو اور تصاویر، موسیقی کے ساتھ۔ ہمارا سرور اسے بناتا ہے اور آپ کو freellmapi.co پر ایک نجی لنک دیتا ہے۔ اس میں چند منٹ لگتے ہیں۔",
+        "intro": "آپ کے سال کی ایک مختصر ویڈیو اور تصاویر، موسیقی کے ساتھ۔ ہمارا سرور اسے بناتا ہے اور آپ کو ai-orb.co پر ایک نجی لنک دیتا ہے۔ اس میں چند منٹ لگتے ہیں۔",
         "sendTotals": "درخواستوں اور ٹوکنز کا مجموعہ",
         "sendDaily": "روزانہ درخواستیں",
         "sendTop": "سرفہرست 5 ماڈلز اور فراہم کنندگان",
@@ -1323,7 +1323,7 @@
     "endpoint": "اینڈ پوائنٹ",
     "documentation": "دستاویزات",
     "connect": {
-      "button": "FreeLLMAPI سے جوڑیں",
+      "button": "ai-orb سے جوڑیں",
       "details": "سیٹ اپ کی تفصیلات",
       "gateway": "مقامی گیٹ وے",
       "saved": "ترتیبات محفوظ ہو گئیں",
@@ -1339,7 +1339,7 @@
       "all": "ایجنٹس",
       "find": "Search",
       "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
-      "shared": "ChatGPT ڈیسک ٹاپ ایپ بھی یہی ترتیبات استعمال کرتی ہے، اس لیے وہ بھی FreeLLMAPI پر چلی جائے گی۔ آپ اسے یہاں کسی بھی وقت واپس کر سکتے ہیں۔",
+      "shared": "ChatGPT ڈیسک ٹاپ ایپ بھی یہی ترتیبات استعمال کرتی ہے، اس لیے وہ بھی ai-orb پر چلی جائے گی۔ آپ اسے یہاں کسی بھی وقت واپس کر سکتے ہیں۔",
       "undone": "آپ کی پچھلی ترتیبات واپس آ گئی ہیں۔ اگر {name} اور ChatGPT ڈیسک ٹاپ ایپ کھلی ہیں تو انہیں دوبارہ شروع کریں۔"
     },
     "descriptions": {
@@ -1371,7 +1371,7 @@
   "update": {
     "available": "New version available",
     "dismiss": "Dismiss",
-    "newBuild": "FreeLLMAPI کا نیا ورژن انسٹال ہو چکا ہے۔",
+    "newBuild": "ai-orb کا نیا ورژن انسٹال ہو چکا ہے۔",
     "reload": "دوبارہ لوڈ کریں"
   },
   "freeTier": {
@@ -1457,7 +1457,7 @@
     "storeDetail": "سیٹ اپ ‎.exe استعمال نہ کریں۔ یہ الگ ڈیٹا کے ساتھ دوسری ایپ انسٹال کرتا ہے۔",
     "openStore": "Store کھولیں",
     "checksOffTitle": "اپڈیٹ کی جانچ بند ہے",
-    "checksOffDetail": "سرور پر FREELLMAPI_UPDATE_CHECK=off سیٹ ہے۔",
+    "checksOffDetail": "سرور پر ai-orb_UPDATE_CHECK=off سیٹ ہے۔",
     "checksOffSwitch": "سرور کی سیٹنگ نے بند کیا ہے۔"
   },
   "search": {
@@ -1542,7 +1542,7 @@
   },
   "agentLink": {
     "title": "ایجنٹ منسلک کریں",
-    "body": "اس کمپیوٹر پر {client} آپ کا FreeLLMAPI راؤٹر استعمال کرنا چاہتا ہے۔",
+    "body": "اس کمپیوٹر پر {client} آپ کا ai-orb راؤٹر استعمال کرنا چاہتا ہے۔",
     "code": "دیکھ لیں کہ آپ کا ایجنٹ یہی کوڈ دکھا رہا ہے:",
     "access": "منظوری دینے پر اسے آپ کی متحد API کلید ملے گی اور MCP سرور آن ہو جائے گا۔ یہ آپ کی فراہم کنندہ کلیدیں نہیں دیکھ سکتا۔",
     "approve": "منظور کریں",

@@ -68,9 +68,9 @@ it('says so when the request expired or is missing', async () => {
 
 it.each([[false, true], [true, false]])('after approval, with hasKey %s, shows the Premium line: %s', async (hasKey, shown) => {
   api.mockImplementation(async (path: string) => (path === '/api/premium'
-    ? { hasKey, license: null, siteUrl: 'https://freellmapi.co' }
+    ? { hasKey, license: null, siteUrl: 'https://ai-orb.co' }
     : { code: 'ABCD-2345', client: 'x', status: 'approved' }) as never)
   await mount('/connect?request=r1')
   expect(container.textContent).toContain('Connected.')
-  expect(container.querySelector('a[href^="https://freellmapi.co/pricing"]') !== null).toBe(shown)
+  expect(container.querySelector('a[href^="https://ai-orb.co/pricing"]') !== null).toBe(shown)
 })

@@ -2,7 +2,7 @@ import { createHash, randomBytes, randomInt, randomUUID, timingSafeEqual } from 
 
 // Linking an agent on this computer to the router.
 //
-// The setup MCP (`npx freellmapi mcp`) needs the unified key, and the user
+// The setup MCP (`npx ai-orb mcp`) needs the unified key, and the user
 // should not have to paste it into a chat to hand it over. So it works like a
 // TV sign-in: the agent's process starts a request and gets a secret plus a
 // short code, the user sees the same code in the signed-in dashboard and

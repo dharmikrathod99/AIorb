@@ -10,7 +10,7 @@ import { deleteSetting, getSetting, setSetting } from '../db/index.js';
 // many requests a single client IP can make per minute and returns a standard
 // OpenAI-shaped 429 once the cap is exceeded.
 //
-// FreeLLMAPI is a single-user tool, so the default ceiling is generous. Tune it
+// ai-orb is a single-user tool, so the default ceiling is generous. Tune it
 // on the Keys page of the dashboard, or with PROXY_RATE_LIMIT_RPM (requests per
 // minute per IP). The saved value wins; 0 turns rate limiting off entirely.
 

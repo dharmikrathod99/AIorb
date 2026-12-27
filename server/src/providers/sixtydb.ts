@@ -1,4 +1,4 @@
-import type { ChatCompletionChunk, ChatMessage } from '@freellmapi/shared/types.js';
+import type { ChatCompletionChunk, ChatMessage } from '@ai-orb/shared/types.js';
 import { proxyFetch } from '../lib/proxy.js';
 import type { QuotaObservationContext } from '../services/provider-quota.js';
 import { providerHttpError, type CompletionOptions, type ProviderFetchOptions } from './base.js';

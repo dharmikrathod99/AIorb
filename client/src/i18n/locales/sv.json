@@ -60,7 +60,7 @@
     "emailChanged": "E-postadressen har bytts.",
     "passwordReset": "Lösenordet återställt. Logga in.",
     "resetCodeDockerHint": "Kör du i Docker? Koden finns i containerloggen: docker logs <container>.",
-    "desktopSessionFailed": "Instrumentpanelen kunde inte logga in på den lokala servern. Avsluta FreeLLMAPI och öppna det igen.",
+    "desktopSessionFailed": "Instrumentpanelen kunde inte logga in på den lokala servern. Avsluta ai-orb och öppna det igen.",
     "signInWithSso": "Sign in with {provider}",
     "orContinueWithPassword": "or continue with email",
     "reverifyWithSso": "Re-verify with {provider}",
@@ -123,7 +123,7 @@
     "sectionPreview": "Förhandsvisning",
     "generalDescription": "Språk och utseende för den här instrumentpanelen.",
     "startAtLogin": "Starta vid systemstart",
-    "startAtLoginHelp": "Starta FreeLLMAPI automatiskt när du loggar in på datorn.",
+    "startAtLoginHelp": "Starta ai-orb automatiskt när du loggar in på datorn.",
     "advancedDescription": "Tröskelvärden och säkerhetsreglage för komprimeringspipelinen.",
     "compressionTitle": "Promptkomprimering",
     "compressionDescription": "Minska förfrågningsstorleken före routing samtidigt som kod, fel, sökvägar, siffror och verktygsdefinitioner bevaras.",
@@ -175,14 +175,14 @@
     "notGitInstall": "Den här installationen innehåller ingen commit-information.",
     "checkFailed": "Det gick inte att söka efter uppdateringar.",
     "autoUpdateCheck": "Automatisk uppdateringskontroll",
-    "restartAfterUpdate": "Starta om FreeLLMAPI när bygget är klart.",
+    "restartAfterUpdate": "Starta om ai-orb när bygget är klart.",
     "downloadUpdate": "Hämta uppdatering",
     "downloadingUpdate": "Hämtar… {percent} %",
     "restartToUpdate": "Starta om för att uppdatera",
-    "updateReadyHint": "Hämtad. FreeLLMAPI säkerhetskopierar dina data, startar om och öppnar den nya versionen.",
+    "updateReadyHint": "Hämtad. ai-orb säkerhetskopierar dina data, startar om och öppnar den nya versionen.",
     "updateInstallFailed": "Uppdateringen kunde inte installeras.",
     "updateNow": "Uppdatera nu",
-    "updatingContainer": "Hämtar den nya avbildningen och startar om. Sidan laddas om när FreeLLMAPI är tillbaka.",
+    "updatingContainer": "Hämtar den nya avbildningen och startar om. Sidan laddas om när ai-orb är tillbaka.",
     "updateNowFailed": "Uppdateraren tog inte emot begäran. Kontrollera att watchtower-containern körs.",
     "injectSystemDate": "System date in prompt",
     "injectSystemDateHelp": "Prepend today’s UTC date (YYYY-MM-DD) to the system prompt so models query web search for current information. Skipped if the caller already includes a date. Off or Web search is recommended to preserve prompt caching.",
@@ -216,7 +216,7 @@
     "monthlyTokenBudget": "Månatlig tokenbudget",
     "remaining": "Kvarvarande",
     "used": "Används",
-    "usedScopeHint": "Chattförfrågningar sedan början av den här kalendermånaden, bara på modeller med en publicerad månadskvot. Alla modeller tillsammans använde {total}. Trafik som du skickar till en leverantör utanför FreeLLMAPI räknas inte.",
+    "usedScopeHint": "Chattförfrågningar sedan början av den här kalendermånaden, bara på modeller med en publicerad månadskvot. Alla modeller tillsammans använde {total}. Trafik som du skickar till en leverantör utanför ai-orb räknas inte.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -946,13 +946,13 @@
     "wrapped": {
       "button": "2026 Wrapped",
       "new": "NY",
-      "title": "FreeLLMAPI Wrapped",
+      "title": "ai-orb Wrapped",
       "retry": "Försök igen",
       "error": "Det gick inte att läsa in Wrapped-sammanfattningen.",
       "emptyTitle": "Ingen aktivitet än",
       "video": {
         "heading": "Skapa din Wrapped {year}",
-        "intro": "En kort video och bilder från ditt år, med musik. Vår server skapar den och ger dig en privat länk på freellmapi.co. Det tar några minuter.",
+        "intro": "En kort video och bilder från ditt år, med musik. Vår server skapar den och ger dig en privat länk på ai-orb.co. Det tar några minuter.",
         "sendTotals": "Totalt antal förfrågningar och tokens",
         "sendDaily": "Förfrågningar per dag",
         "sendTop": "Topp 5 modeller och leverantörer",
@@ -1323,7 +1323,7 @@
     "endpoint": "Slutpunkt",
     "documentation": "Dokumentation",
     "connect": {
-      "button": "Anslut till FreeLLMAPI",
+      "button": "Anslut till ai-orb",
       "details": "Inställningsdetaljer",
       "gateway": "Lokal gateway",
       "saved": "Konfigurationen har sparats",
@@ -1339,7 +1339,7 @@
       "all": "Agenter",
       "find": "Search",
       "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
-      "shared": "ChatGPT:s skrivbordsapp använder samma inställningar och byter därför också till FreeLLMAPI. Du kan ångra det här när som helst.",
+      "shared": "ChatGPT:s skrivbordsapp använder samma inställningar och byter därför också till ai-orb. Du kan ångra det här när som helst.",
       "undone": "Dina tidigare inställningar är tillbaka. Starta om {name} och ChatGPT:s skrivbordsapp om de är öppna."
     },
     "descriptions": {
@@ -1371,7 +1371,7 @@
   "update": {
     "available": "New version available",
     "dismiss": "Dismiss",
-    "newBuild": "En nyare version av FreeLLMAPI är installerad.",
+    "newBuild": "En nyare version av ai-orb är installerad.",
     "reload": "Läs in igen"
   },
   "freeTier": {
@@ -1457,7 +1457,7 @@
     "storeDetail": "Använd inte installationsfilen .exe. Den installerar en andra app med separata data.",
     "openStore": "Öppna Store",
     "checksOffTitle": "Uppdateringskontroller är avstängda",
-    "checksOffDetail": "Servern har FREELLMAPI_UPDATE_CHECK=off.",
+    "checksOffDetail": "Servern har ai-orb_UPDATE_CHECK=off.",
     "checksOffSwitch": "Avstängt av serverinställningen."
   },
   "search": {
@@ -1542,7 +1542,7 @@
   },
   "agentLink": {
     "title": "Anslut en agent",
-    "body": "{client} på den här datorn vill använda din FreeLLMAPI-router.",
+    "body": "{client} på den här datorn vill använda din ai-orb-router.",
     "code": "Kontrollera att din agent visar samma kod:",
     "access": "Om du godkänner får den din enhetliga API-nyckel och MCP-servern slås på. Den kan inte se dina leverantörsnycklar.",
     "approve": "Godkänn",

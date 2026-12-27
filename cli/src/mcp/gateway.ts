@@ -13,7 +13,7 @@ export class GatewayError extends Error {
   }
 }
 
-/** The first URL that answers like FreeLLMAPI. */
+/** The first URL that answers like ai-orb. */
 export async function findGateway(urls: string[], fetchImpl: typeof fetch = fetch): Promise<string | undefined> {
   const roots = [...new Set(urls.map(canonicalRoot))];
   const probes = await Promise.all(roots.map(root => probeGateway(root, fetchImpl, 3_000)));
@@ -34,7 +34,7 @@ async function requestJson(
     if (error instanceof Error && error.name === 'TimeoutError') {
       throw new GatewayError(`The router did not answer within ${Math.round(timeoutMs / 1000)} seconds.`, 'failed');
     }
-    throw new GatewayError(`Could not reach FreeLLMAPI at ${new URL(url).origin}. Check that it is running.`, 'unreachable');
+    throw new GatewayError(`Could not reach ai-orb at ${new URL(url).origin}. Check that it is running.`, 'unreachable');
   }
   const text = await response.text();
   try {
@@ -95,7 +95,7 @@ export async function callRouterTool(
   }, timeoutMs, fetchImpl);
   if (status === 401) throw new GatewayError('The router no longer accepts the saved key. Call link_router to link again.', 'bad_key');
   if (status === 403) throw new GatewayError(`The router's MCP server is off. Call link_router (approving turns it on), or turn it on in the dashboard: ${root}/keys, Agent compatibility.`, 'mcp_off');
-  if (status === 404) throw new GatewayError('This router has no MCP server. Update FreeLLMAPI.', 'failed');
+  if (status === 404) throw new GatewayError('This router has no MCP server. Update ai-orb.', 'failed');
   const text = body?.result?.content?.[0]?.text;
   if (status !== 200 || body?.error || typeof text !== 'string') {
     throw new GatewayError(String(body?.error?.message ?? `The router answered HTTP ${status}.`), 'failed');

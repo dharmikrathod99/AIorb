@@ -1,20 +1,20 @@
 {
-  "name": "freellmapi",
-  "mcpName": "io.github.tashfeenahmed/freellmapi",
+  "name": "ai-orb",
+  "mcpName": "io.github.tashfeenahmed/ai-orb",
   "version": "0.10.0",
-  "description": "Set up coding agents to use a FreeLLMAPI gateway",
+  "description": "Set up coding agents to use a ai-orb gateway",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/tashfeenahmed/freellmapi.git",
+    "url": "git+https://github.com/tashfeenahmed/ai-orb.git",
     "directory": "cli"
   },
-  "homepage": "https://github.com/tashfeenahmed/freellmapi/tree/main/cli#readme",
+  "homepage": "https://github.com/tashfeenahmed/ai-orb/tree/main/cli#readme",
   "bugs": {
-    "url": "https://github.com/tashfeenahmed/freellmapi/issues"
+    "url": "https://github.com/tashfeenahmed/ai-orb/issues"
   },
   "keywords": [
-    "freellmapi",
+    "ai-orb",
     "llm",
     "openai-compatible",
     "claude-code",
@@ -26,7 +26,7 @@
   ],
   "type": "module",
   "bin": {
-    "freellmapi": "dist/index.js"
+    "ai-orb": "dist/index.js"
   },
   "exports": {
     ".": "./dist/index.js",

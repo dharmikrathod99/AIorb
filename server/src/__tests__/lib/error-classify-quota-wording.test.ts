@@ -9,7 +9,7 @@ function upstream(status: number, body: string): Error {
 
 describe('empty-wallet wordings behind an HTTP 403', () => {
   it('classifies the new-api/Agnes "用户额度不足" body as payment-required', () => {
-    // Real production line (freellmapi, 2026-12-12):
+    // Real production line (ai-orb, 2026-12-12):
     // [Proxy] ... err="Custom (OpenAI-compatible) API error 403:
     //   用户额度不足，剩余额度: ￥0.000000 (request id: ...)"
     expect(

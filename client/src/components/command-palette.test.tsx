@@ -12,7 +12,7 @@ import { openCommandPalette } from './command-palette-state'
 import { CommandPalette } from './command-palette'
 
 vi.mock('@/lib/api', () => ({
-  apiFetch: vi.fn(async (path: string) => (path === '/api/fallback' ? [] : { apiKey: 'freellmapi-test' })),
+  apiFetch: vi.fn(async (path: string) => (path === '/api/fallback' ? [] : { apiKey: 'ai-orb-test' })),
   API_BASE: '',
 }))
 

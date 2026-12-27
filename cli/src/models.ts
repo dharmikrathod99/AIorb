@@ -88,7 +88,7 @@ export function parseContextWindow(value: string): ContextWindowChoice {
  * choose per request; a launch pins one id into ANTHROPIC_MODEL for the whole
  * session, and naming a concrete model there is what makes the session's model
  * visible and reproducible. Unifying the two silently changes what
- * `freellmapi launch` runs.
+ * `ai-orb launch` runs.
  */
 export function defaultModelId(models: CatalogModel[]): string {
   // The gateway lists fusion and named fallback chains before catalog models.

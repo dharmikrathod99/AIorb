@@ -60,7 +60,7 @@
     "emailChanged": "E-poçt uğurla dəyişdirildi.",
     "passwordReset": "Parol sıfırlandı. Zəhmət olmasa daxil olun.",
     "resetCodeDockerHint": "Docker-də işləyirsiniz? Kod konteyner jurnalındadır: docker logs <container>.",
-    "desktopSessionFailed": "İdarə paneli lokal serverə daxil ola bilmədi. FreeLLMAPI-dən çıxın və yenidən açın.",
+    "desktopSessionFailed": "İdarə paneli lokal serverə daxil ola bilmədi. ai-orb-dən çıxın və yenidən açın.",
     "signInWithSso": "Sign in with {provider}",
     "orContinueWithPassword": "or continue with email",
     "reverifyWithSso": "Re-verify with {provider}",
@@ -123,7 +123,7 @@
     "sectionPreview": "Ön baxış",
     "generalDescription": "Bu panelin dili və görünüşü.",
     "startAtLogin": "Sistem açılışında başlat",
-    "startAtLoginHelp": "Kompüterə daxil olanda FreeLLMAPI avtomatik başlasın.",
+    "startAtLoginHelp": "Kompüterə daxil olanda ai-orb avtomatik başlasın.",
     "advancedDescription": "Sıxılma prosesi üçün hədlər və təhlükəsizlik açarları.",
     "compressionTitle": "Prompt sıxılması",
     "compressionDescription": "Kodu, səhvləri, yolları, rəqəmləri və alət təriflərini qoruyaraq marşrutlaşdırmadan əvvəl sorğu ölçüsünü azaldın.",
@@ -175,14 +175,14 @@
     "notGitInstall": "Bu quraşdırmada commit məlumatı yoxdur.",
     "checkFailed": "Yeniləmələri yoxlamaq mümkün olmadı.",
     "autoUpdateCheck": "Avtomatik yeniləmə yoxlaması",
-    "restartAfterUpdate": "Quruluş tamamlandıqdan sonra FreeLLMAPI-ni yenidən başladın.",
+    "restartAfterUpdate": "Quruluş tamamlandıqdan sonra ai-orb-ni yenidən başladın.",
     "downloadUpdate": "Yeniləməni endir",
     "downloadingUpdate": "Endirilir… {percent}%",
     "restartToUpdate": "Yeniləmək üçün yenidən başlat",
-    "updateReadyHint": "Endirildi. FreeLLMAPI məlumatlarınızın ehtiyat nüsxəsini çıxarır, yenidən başlayır və yeni versiyanı açır.",
+    "updateReadyHint": "Endirildi. ai-orb məlumatlarınızın ehtiyat nüsxəsini çıxarır, yenidən başlayır və yeni versiyanı açır.",
     "updateInstallFailed": "Yeniləmə quraşdırıla bilmədi.",
     "updateNow": "İndi yenilə",
-    "updatingContainer": "Yeni şəkil endirilir və yenidən başladılır. FreeLLMAPI qayıdanda bu səhifə yenilənəcək.",
+    "updatingContainer": "Yeni şəkil endirilir və yenidən başladılır. ai-orb qayıdanda bu səhifə yenilənəcək.",
     "updateNowFailed": "Yeniləyici sorğunu qəbul etmədi. watchtower konteynerinin işlədiyini yoxlayın.",
     "injectSystemDate": "System date in prompt",
     "injectSystemDateHelp": "Prepend today’s UTC date (YYYY-MM-DD) to the system prompt so models query web search for current information. Skipped if the caller already includes a date. Off or Web search is recommended to preserve prompt caching.",
@@ -216,7 +216,7 @@
     "monthlyTokenBudget": "Aylıq token büdcəsi",
     "remaining": "Qalan",
     "used": "İstifadə olunmuş",
-    "usedScopeHint": "Bu təqvim ayının əvvəlindən bəri söhbət sorğuları, yalnız dərc olunmuş aylıq kvotası olan modellərdə. Bütün modellər birlikdə {total} istifadə edib. FreeLLMAPI xaricində provayderə göndərdiyiniz trafik sayılmır.",
+    "usedScopeHint": "Bu təqvim ayının əvvəlindən bəri söhbət sorğuları, yalnız dərc olunmuş aylıq kvotası olan modellərdə. Bütün modellər birlikdə {total} istifadə edib. ai-orb xaricində provayderə göndərdiyiniz trafik sayılmır.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -946,13 +946,13 @@
     "wrapped": {
       "button": "2026 Wrapped",
       "new": "YENİ",
-      "title": "FreeLLMAPI Wrapped",
+      "title": "ai-orb Wrapped",
       "retry": "Yenidən cəhd et",
       "error": "Wrapped xülasəsi yüklənmədi.",
       "emptyTitle": "Hələ fəaliyyət yoxdur",
       "video": {
         "heading": "{year} Wrapped-inizi hazırlayın",
-        "intro": "İlinizə dair musiqili qısa video və fotolar. Serverimiz onu hazırlayır və sizə freellmapi.co saytında şəxsi link verir. Bir neçə dəqiqə çəkir.",
+        "intro": "İlinizə dair musiqili qısa video və fotolar. Serverimiz onu hazırlayır və sizə ai-orb.co saytında şəxsi link verir. Bir neçə dəqiqə çəkir.",
         "sendTotals": "Sorğu və token cəmləri",
         "sendDaily": "Gündəlik sorğular",
         "sendTop": "Top 5 model və provayder",
@@ -1323,7 +1323,7 @@
     "endpoint": "Endpoint",
     "documentation": "Sənədlər",
     "connect": {
-      "button": "FreeLLMAPI-yə qoşul",
+      "button": "ai-orb-yə qoşul",
       "details": "Quraşdırma təfərrüatları",
       "gateway": "Yerli şlüz",
       "saved": "Konfiqurasiya saxlanıldı",
@@ -1339,7 +1339,7 @@
       "all": "Agentlər",
       "find": "Search",
       "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
-      "shared": "ChatGPT masaüstü tətbiqi də eyni ayarlardan istifadə edir, ona görə o da FreeLLMAPI-yə keçir. Bunu istədiyiniz vaxt burada geri ala bilərsiniz.",
+      "shared": "ChatGPT masaüstü tətbiqi də eyni ayarlardan istifadə edir, ona görə o da ai-orb-yə keçir. Bunu istədiyiniz vaxt burada geri ala bilərsiniz.",
       "undone": "Əvvəlki ayarlarınız qayıtdı. Açıqdırsa, {name} və ChatGPT masaüstü tətbiqini yenidən başladın."
     },
     "descriptions": {
@@ -1371,7 +1371,7 @@
   "update": {
     "available": "New version available",
     "dismiss": "Dismiss",
-    "newBuild": "FreeLLMAPI-nin daha yeni versiyası quraşdırılıb.",
+    "newBuild": "ai-orb-nin daha yeni versiyası quraşdırılıb.",
     "reload": "Yenidən yüklə"
   },
   "freeTier": {
@@ -1457,7 +1457,7 @@
     "storeDetail": "Quraşdırma .exe faylından istifadə etməyin. O, ayrı məlumatlı ikinci tətbiq quraşdırır.",
     "openStore": "Store-u aç",
     "checksOffTitle": "Yeniləmə yoxlamaları söndürülüb",
-    "checksOffDetail": "Serverdə FREELLMAPI_UPDATE_CHECK=off təyin edilib.",
+    "checksOffDetail": "Serverdə ai-orb_UPDATE_CHECK=off təyin edilib.",
     "checksOffSwitch": "Server ayarı tərəfindən söndürülüb."
   },
   "search": {
@@ -1542,7 +1542,7 @@
   },
   "agentLink": {
     "title": "Agent qoşun",
-    "body": "Bu kompüterdəki {client} FreeLLMAPI routerinizdən istifadə etmək istəyir.",
+    "body": "Bu kompüterdəki {client} ai-orb routerinizdən istifadə etmək istəyir.",
     "code": "Agentinizin eyni kodu göstərdiyini yoxlayın:",
     "access": "Təsdiq ona vahid API açarınızı verir və MCP serverini yandırır. O, provayder açarlarınızı görə bilmir.",
     "approve": "Təsdiqlə",

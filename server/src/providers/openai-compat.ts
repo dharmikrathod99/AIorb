@@ -5,7 +5,7 @@ import type {
   ChatCompletionChunk,
   ChatToolCall,
   Platform,
-} from '@freellmapi/shared/types.js';
+} from '@ai-orb/shared/types.js';
 import { BaseProvider, providerHttpError, readErrorBody, type CompletionOptions, type KeyValidationResult } from './base.js';
 import { extendedBodyParams, resolveMaxTokens } from '../lib/sampling-params.js';
 import { rescueInlineToolCalls } from '../lib/tool-call-rescue.js';
@@ -13,7 +13,7 @@ import { extractThinkFromMessage } from '../lib/think-tags.js';
 import { repairToolArguments, toolSchemaMap } from '../lib/tool-args.js';
 import { invalidToolCallReasons, isToolArgumentValidationEnabled } from '../lib/tool-validate.js';
 import { recordQuotaObservation, recordQuotaObservationsFromResponse, type QuotaObservationContext } from '../services/provider-quota.js';
-import type { QuotaMetric } from '@freellmapi/shared/types.js';
+import type { QuotaMetric } from '@ai-orb/shared/types.js';
 import { providerTimeoutMs } from '../lib/provider-timeout.js';
 import { isAbortLikeError } from '../lib/error-classify.js';
 import { contentToString } from '../lib/content.js';
@@ -426,7 +426,7 @@ export class OpenAICompatProvider extends BaseProvider {
    * in the same body are arrays too. */
   protected requestIdentity(_options?: CompletionOptions): Record<string, unknown> {
     if (!isNousEndpoint(this.baseUrl)) return {};
-    return { tags: [`user=${process.env.NOUS_USER_TAG?.trim() || 'freellmapi'}`] };
+    return { tags: [`user=${process.env.NOUS_USER_TAG?.trim() || 'ai-orb'}`] };
   }
 
   /** Requesty's Leanstral route rejects greedy sampling when temperature=0.

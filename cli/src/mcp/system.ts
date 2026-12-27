@@ -39,7 +39,7 @@ function run(command: string, args: string[], timeoutMs: number): Promise<number
 }
 
 async function openUrl(url: string): Promise<boolean> {
-  if (process.env.FREELLMAPI_NO_BROWSER || !/^https?:\/\//.test(url)) return false;
+  if (process.env.ai-orb_NO_BROWSER || !/^https?:\/\//.test(url)) return false;
   // rundll32 rather than `start`, which would hand the URL's & to cmd.
   const [command, args] = process.platform === 'darwin' ? ['open', [url]] as const
     : process.platform === 'win32' ? ['rundll32', ['url.dll,FileProtocolHandler', url]] as const
@@ -77,17 +77,17 @@ export function readDockerInstall(directory: string): DockerInstall | undefined 
 }
 
 export const INSTALLER_URL = process.platform === 'win32'
-  ? 'https://freellmapi.co/install.ps1'
-  : 'https://freellmapi.co/install.sh';
+  ? 'https://ai-orb.co/install.ps1'
+  : 'https://ai-orb.co/install.sh';
 
 async function startInstaller(port: number, hostBind: string): Promise<InstallJob> {
   const response = await fetch(INSTALLER_URL, { signal: AbortSignal.timeout(20_000) });
   const script = await response.text();
   // A captive portal or an error page must not reach the shell.
-  if (!response.ok || !script.includes('ghcr.io/tashfeenahmed/freellmapi')) {
+  if (!response.ok || !script.includes('ghcr.io/tashfeenahmed/ai-orb')) {
     throw new Error(`Could not download the installer from ${INSTALLER_URL}. Check the connection and try again.`);
   }
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'freellmapi-install-'));
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-orb-install-'));
   const windows = process.platform === 'win32';
   const file = path.join(directory, windows ? 'install.ps1' : 'install.sh');
   fs.writeFileSync(file, script, { mode: 0o600 });
@@ -132,6 +132,6 @@ export const realSystem: System = {
   openUrl,
   containerEngine,
   portInUse,
-  dockerInstall: () => readDockerInstall(process.env.FREELLMAPI_DIR || path.join(os.homedir(), 'freellmapi')),
+  dockerInstall: () => readDockerInstall(process.env.ai-orb_DIR || path.join(os.homedir(), 'ai-orb')),
   startInstaller,
 };

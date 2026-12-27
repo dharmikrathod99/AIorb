@@ -97,7 +97,7 @@ function claude(ctx: GenerateContext): Generation {
           ? ` Your largest tool-capable model takes ${larger}; add --context-window max to use it`
             + ` (prompts above ${window} then go only to those larger models).`
           : ''),
-      'For zero-persistence credentials, prefer: freellmapi launch',
+      'For zero-persistence credentials, prefer: ai-orb launch',
     ],
   };
 }
@@ -108,11 +108,11 @@ function codex(ctx: GenerateContext): Generation {
   const model = primaryModel(ctx.models, ctx.requestedModelId, ctx.requestedModel);
   const compact = Math.max(16_000, Math.floor(contextWindow(model) * 0.9));
   const providerTable = [
-    '[model_providers.freellmapi]',
-    'name = "FreeLLMAPI"',
+    '[model_providers.ai-orb]',
+    'name = "ai-orb"',
     `base_url = ${JSON.stringify(v1Url(ctx.url))}`,
     'wire_api = "responses"',
-    'env_key = "FREELLMAPI_API_KEY"',
+    'env_key = "ai-orb_API_KEY"',
     'requires_openai_auth = false',
   ];
   // Codex reads exactly one file, ~/.codex/config.toml. Named profiles are
@@ -120,25 +120,25 @@ function codex(ctx: GenerateContext): Generation {
   // `codex --profile NAME`; separate per-profile files are never read.
   const content = ctx.profile === 'default'
     ? [
-      '# freellmapi:start',
+      '# ai-orb:start',
       `model = ${JSON.stringify(model.id)}`,
-      'model_provider = "freellmapi"',
+      'model_provider = "ai-orb"',
       `model_context_window = ${contextWindow(model)}`,
       `model_auto_compact_token_limit = ${compact}`,
       'tool_output_token_limit = 20000',
       '',
       ...providerTable,
-      '# freellmapi:end',
+      '# ai-orb:end',
       '',
     ]
     : [
-      '# freellmapi:start',
+      '# ai-orb:start',
       ...providerTable,
       '',
       `[profiles.${/^[A-Za-z0-9_-]+$/.test(ctx.profile) ? ctx.profile : JSON.stringify(ctx.profile)}]`,
       `model = ${JSON.stringify(model.id)}`,
-      'model_provider = "freellmapi"',
-      '# freellmapi:end',
+      'model_provider = "ai-orb"',
+      '# ai-orb:end',
       '',
     ];
   return {
@@ -148,7 +148,7 @@ function codex(ctx: GenerateContext): Generation {
       content: content.join('\n'),
     },
     // `env_key` makes Codex fail with "Missing environment variable:
-    // `FREELLMAPI_API_KEY`" whenever the variable is not exported — always the
+    // `ai-orb_API_KEY`" whenever the variable is not exported — always the
     // case for the ChatGPT/Codex desktop app and IDE extensions, which never see
     // shell exports. Codex loads $CODEX_HOME/.env (~/.codex/.env) at startup
     // before resolving `env_key`, so the key lives there, out of config.toml.
@@ -156,7 +156,7 @@ function codex(ctx: GenerateContext): Generation {
       path: envPath,
       format: 'env',
       sensitive: true,
-      content: `FREELLMAPI_API_KEY=${ctx.apiKey}\n`,
+      content: `ai-orb_API_KEY=${ctx.apiKey}\n`,
     }],
     notes: [
       ...clientNotes(ctx.detectedClient ?? detectChatGptClient()),
@@ -165,7 +165,7 @@ function codex(ctx: GenerateContext): Generation {
         ? []
         : [`Activate this profile with: codex --profile ${ctx.profile}`]),
       `Selected ${model.id} with a ${contextWindow(model)} token context window.`,
-      'To go back to your earlier Codex settings: npx freellmapi setup-codex --undo',
+      'To go back to your earlier Codex settings: npx ai-orb setup-codex --undo',
     ],
   };
 }
@@ -177,7 +177,7 @@ function cline(ctx: GenerateContext): Generation {
   // beside the built-in `openai-compatible` one rather than replacing it.
   const provider = ctx.profile === 'default'
     ? 'openai-compatible'
-    : `freellmapi-${ctx.profile.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`;
+    : `ai-orb-${ctx.profile.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`;
   return {
     files: [{
       path: path.join(ctx.homeDir, '.cline', 'data', 'settings', 'providers.json'),
@@ -221,14 +221,14 @@ function continueDev(ctx: GenerateContext): Generation {
   // The entry name is what mergeContinueYaml matches on re-runs, so the
   // default keeps the unquoted literal existing installs were written with;
   // a named profile's display name can carry any character and is quoted.
-  const entryName = ctx.profile === 'default' ? 'FreeLLMAPI' : `FreeLLMAPI (${ctx.profile})`;
+  const entryName = ctx.profile === 'default' ? 'ai-orb' : `ai-orb (${ctx.profile})`;
   const entryNameYaml = ctx.profile === 'default' ? entryName : yamlString(entryName);
   return {
     files: [{
       path: path.join(ctx.homeDir, '.continue', 'config.yaml'),
       format: 'yaml',
       content: [
-        '# freellmapi:start',
+        '# ai-orb:start',
         `name: ${entryNameYaml}`,
         'version: 1.0.0',
         'schema: v1',
@@ -237,12 +237,12 @@ function continueDev(ctx: GenerateContext): Generation {
         '    provider: openai',
         `    model: ${yamlString(model.id)}`,
         `    apiBase: ${yamlString(v1Url(ctx.url))}`,
-        '    apiKey: ${{ secrets.FREELLMAPI_API_KEY }}',
+        '    apiKey: ${{ secrets.ai-orb_API_KEY }}',
         '    capabilities:',
         '      - tool_use',
         '    defaultCompletionOptions:',
         `      contextLength: ${contextWindow(model)}`,
-        '# freellmapi:end',
+        '# ai-orb:end',
         '',
       ].join('\n'),
     },
@@ -255,7 +255,7 @@ function continueDev(ctx: GenerateContext): Generation {
       path: path.join(ctx.homeDir, '.continue', '.env'),
       format: 'env',
       sensitive: true,
-      content: `FREELLMAPI_API_KEY=${ctx.apiKey}\n`,
+      content: `ai-orb_API_KEY=${ctx.apiKey}\n`,
     }],
     notes: [
       'The key is in ~/.continue/.env (read by the Continue CLI and the IDE extensions); config.yaml references it as a secret.',
@@ -281,11 +281,11 @@ function aider(ctx: GenerateContext): Generation {
       format: 'yaml',
       sensitive: true,
       content: [
-        '# freellmapi:start',
+        '# ai-orb:start',
         `openai-api-base: ${yamlString(v1Url(ctx.url))}`,
         `openai-api-key: ${yamlString(ctx.apiKey)}`,
         `model: ${yamlString(`openai/${model.id}`)}`,
-        '# freellmapi:end',
+        '# ai-orb:end',
         '',
       ].join('\n'),
     }],
@@ -306,7 +306,7 @@ function aider(ctx: GenerateContext): Generation {
 //
 // The key goes into OpenCode's own credential store, auth.json under its data
 // dir (`$XDG_DATA_HOME/opencode`, else `~/.local/share/opencode` — on Windows
-// too), keyed by the provider id. It used to travel as `{env:FREELLMAPI_API_KEY}`
+// too), keyed by the provider id. It used to travel as `{env:ai-orb_API_KEY}`
 // in the config, which only works when the process making the request inherits
 // that variable: a PowerShell `$env:` lasts one window, and the OpenCode desktop
 // app never sees a shell export at all. Worse, the unset placeholder resolves to
@@ -319,24 +319,24 @@ function aider(ctx: GenerateContext): Generation {
 // OpenCode 2.4 moved its credentials into its own database and no longer reads
 // auth.json for a custom provider such as ours, so a key there alone left every
 // request on "Invalid API key" (field report, Dec 2026). The key therefore also
-// goes into provider.freellmapi.options.apiKey as a literal value: every
+// goes into provider.ai-orb.options.apiKey as a literal value: every
 // OpenCode version reads that field, and a literal key (unlike the old env
 // placeholder) never resolves to empty. auth.json is still written for older
 // versions and for `/connect`. Because the config now holds the key, it is
 // written as a sensitive file (0600).
-// OpenCode merges several config files, and a `provider.freellmapi.options`
+// OpenCode merges several config files, and a `provider.ai-orb.options`
 // key in any of them beats the auth.json key written below: a global
 // opencode.jsonc or config.json, or a project opencode.json in the folder
 // OpenCode starts in ("Launch in terminal" starts it in the home folder). A key
 // typed there by hand earlier (often the fla_ licence key) or an old
-// `{env:FREELLMAPI_API_KEY}` placeholder kept every request on "Invalid API
+// `{env:ai-orb_API_KEY}` placeholder kept every request on "Invalid API
 // key" while Connect reported success. So Connect also clears our provider's
 // apiKey and baseURL from each of those files that sets them; a file that
 // does not exist or does not mention them is left alone.
 export function staleOpencodeOverrides(
   configHome: string,
   homeDir: string,
-  providerId = 'freellmapi',
+  providerId = 'ai-orb',
 ): string[] {
   const candidates = [
     path.join(configHome, 'opencode', 'opencode.jsonc'),
@@ -363,8 +363,8 @@ function opencode(ctx: GenerateContext): Generation {
   // session state, so a named profile becomes a second provider beside the
   // default one rather than replacing it.
   const provider = ctx.profile === 'default'
-    ? 'freellmapi'
-    : `freellmapi-${ctx.profile.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`;
+    ? 'ai-orb'
+    : `ai-orb-${ctx.profile.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`;
   const configHome = process.env.XDG_CONFIG_HOME?.trim() || path.join(ctx.homeDir, '.config');
   const dataHome = process.env.XDG_DATA_HOME?.trim() || path.join(ctx.homeDir, '.local', 'share');
   const roster = catalogModels(ctx.models);
@@ -385,7 +385,7 @@ function opencode(ctx: GenerateContext): Generation {
           provider: {
             [provider]: {
               npm: '@ai-sdk/openai-compatible',
-              name: ctx.profile === 'default' ? 'FreeLLMAPI' : `FreeLLMAPI (${ctx.profile})`,
+              name: ctx.profile === 'default' ? 'ai-orb' : `ai-orb (${ctx.profile})`,
               options: {
                 baseURL: v1Url(ctx.url),
                 apiKey: ctx.apiKey,
@@ -414,7 +414,7 @@ function opencode(ctx: GenerateContext): Generation {
       'The key is stored in OpenCode\'s config and auth.json, so it works with old and new OpenCode versions (CLI or desktop app) and needs no environment variable.',
       `If you start OpenCode inside a project folder that has its own opencode.json with a ${provider} entry, remove that entry: it overrides this setup.`,
       ctx.profile === 'default'
-        ? `freellmapi/${model.id} is now the default model.`
+        ? `ai-orb/${model.id} is now the default model.`
         : `Added ${provider}/${model.id}. The default model is unchanged. Pick it with /models, or run: opencode run -m ${provider}/${model.id} "Say hello"`,
     ],
   };
@@ -430,8 +430,8 @@ function goose(ctx: GenerateContext): Generation {
   // A named profile is a second custom-provider file beside the default one;
   // the config.yaml selection block is only written for the default.
   const provider = ctx.profile === 'default'
-    ? 'freellmapi'
-    : `freellmapi-${ctx.profile.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`;
+    ? 'ai-orb'
+    : `ai-orb-${ctx.profile.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`;
   // GOOSE_MODEL names the default, so it belongs in the provider's list too;
   // `auto` is filtered out of the plain roster and goes back at the front.
   const roster = catalogModels(ctx.models);
@@ -451,9 +451,9 @@ function goose(ctx: GenerateContext): Generation {
         value: {
           name: provider,
           engine: 'openai',
-          display_name: ctx.profile === 'default' ? 'FreeLLMAPI' : `FreeLLMAPI (${ctx.profile})`,
-          description: 'FreeLLMAPI OpenAI-compatible gateway',
-          api_key_env: 'FREELLMAPI_API_KEY',
+          display_name: ctx.profile === 'default' ? 'ai-orb' : `ai-orb (${ctx.profile})`,
+          description: 'ai-orb OpenAI-compatible gateway',
+          api_key_env: 'ai-orb_API_KEY',
           base_url: v1Url(ctx.url),
           models,
           supports_streaming: true,
@@ -466,18 +466,18 @@ function goose(ctx: GenerateContext): Generation {
         path: path.join(dir, 'config.yaml'),
         format: 'yaml' as const,
         content: [
-          '# freellmapi:start',
-          'GOOSE_PROVIDER: freellmapi',
+          '# ai-orb:start',
+          'GOOSE_PROVIDER: ai-orb',
           `GOOSE_MODEL: ${yamlString(model.id)}`,
-          '# freellmapi:end',
+          '# ai-orb:end',
           '',
         ].join('\n'),
       }] : []),
     ],
     notes: [
       ctx.profile === 'default'
-        ? 'Export FREELLMAPI_API_KEY before starting Goose.'
-        : `Added the ${provider} provider. The default provider is unchanged. Pick it with goose configure, or set GOOSE_PROVIDER=${provider}. Export FREELLMAPI_API_KEY before starting Goose.`,
+        ? 'Export ai-orb_API_KEY before starting Goose.'
+        : `Added the ${provider} provider. The default provider is unchanged. Pick it with goose configure, or set GOOSE_PROVIDER=${provider}. Export ai-orb_API_KEY before starting Goose.`,
     ],
   };
 }
@@ -498,12 +498,12 @@ function qwen(ctx: GenerateContext): Generation {
   // id of our own also needs its protocol named in `providerProtocol`.
   const provider = ctx.profile === 'default'
     ? 'openai'
-    : `freellmapi-${ctx.profile.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`;
+    : `ai-orb-${ctx.profile.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`;
   const roster = catalogModels(ctx.models);
   const models = [model, ...roster.filter(entry => entry.id !== model.id)].map(entry => ({
     id: entry.id,
     name: entry.name ?? entry.id,
-    envKey: 'FREELLMAPI_API_KEY',
+    envKey: 'ai-orb_API_KEY',
     baseUrl: v1Url(ctx.url),
     generationConfig: {
       contextWindowSize: contextWindow(entry),
@@ -525,14 +525,14 @@ function qwen(ctx: GenerateContext): Generation {
         },
         // `openai` is shared with the user's own OpenAI-compatible models.
         arrays: {
-          [`modelProviders.${provider}`]: { ownedBy: { envKey: 'FREELLMAPI_API_KEY' }, oldKey: 'models' },
+          [`modelProviders.${provider}`]: { ownedBy: { envKey: 'ai-orb_API_KEY' }, oldKey: 'models' },
         },
       },
       {
         path: path.join(dir, '.env'),
         format: 'env',
         sensitive: true,
-        content: `FREELLMAPI_API_KEY=${ctx.apiKey}\n`,
+        content: `ai-orb_API_KEY=${ctx.apiKey}\n`,
       },
     ],
     notes: [
@@ -558,8 +558,8 @@ function roo(ctx: GenerateContext): Generation {
   // file whose currentApiConfigName is activated), so a named profile gets
   // its own suffixed pair of import files beside the default ones.
   const provider = ctx.profile === 'default'
-    ? 'freellmapi'
-    : `freellmapi-${ctx.profile.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`;
+    ? 'ai-orb'
+    : `ai-orb-${ctx.profile.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`;
   const importPath = path.join(ctx.homeDir, '.roo', `${provider}.json`);
   const cliImportPath = path.join(ctx.homeDir, '.roo', `${provider}-cli.json`);
   const cliProfile = {
@@ -642,7 +642,7 @@ function kilo(ctx: GenerateContext): Generation {
   // default profile.
   const provider = ctx.profile === 'default'
     ? 'openai-compatible'
-    : `freellmapi-${ctx.profile.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`;
+    : `ai-orb-${ctx.profile.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`;
   // Kilo refuses to start (`Model not found: openai-compatible/auto`) unless
   // the selected model is in the provider's map, so the default goes first.
   const roster = catalogModels(ctx.models);
@@ -670,7 +670,7 @@ function kilo(ctx: GenerateContext): Generation {
             // catalog) through the AI SDK package named here.
             ...(ctx.profile === 'default' ? {} : { npm: '@ai-sdk/openai-compatible' }),
             options: {
-              apiKey: '{env:FREELLMAPI_API_KEY}',
+              apiKey: '{env:ai-orb_API_KEY}',
               baseURL: v1Url(ctx.url),
             },
             models,
@@ -679,7 +679,7 @@ function kilo(ctx: GenerateContext): Generation {
       },
     }],
     notes: [
-      'Export FREELLMAPI_API_KEY before starting Kilo; global config is trusted for {env:…} expansion.',
+      'Export ai-orb_API_KEY before starting Kilo; global config is trusted for {env:…} expansion.',
       ctx.profile === 'default'
         ? `One-shot check: kilo run "Say hello" — openai-compatible/${model.id} is the default model.`
         : `Added ${provider}/${model.id}. The default model is unchanged. Try it with: kilo run -m ${provider}/${model.id} "Say hello"`,
@@ -698,8 +698,8 @@ function crush(ctx: GenerateContext): Generation {
   // A named profile is a second provider entry; the large/small selection is
   // only claimed for the default profile.
   const provider = ctx.profile === 'default'
-    ? 'freellmapi'
-    : `freellmapi-${ctx.profile.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`;
+    ? 'ai-orb'
+    : `ai-orb-${ctx.profile.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`;
   const roster = catalogModels(ctx.models);
   const models = [model, ...roster.filter(entry => entry.id !== model.id)].map(entry => ({
     id: entry.id,
@@ -722,26 +722,26 @@ function crush(ctx: GenerateContext): Generation {
         ...(ctx.profile === 'default'
           ? {
             models: {
-              large: { provider: 'freellmapi', model: model.id },
-              small: { provider: 'freellmapi', model: model.id },
+              large: { provider: 'ai-orb', model: model.id },
+              small: { provider: 'ai-orb', model: model.id },
             },
           }
           : {}),
         providers: {
           [provider]: {
-            name: ctx.profile === 'default' ? 'FreeLLMAPI' : `FreeLLMAPI (${ctx.profile})`,
+            name: ctx.profile === 'default' ? 'ai-orb' : `ai-orb (${ctx.profile})`,
             type: 'openai-compat',
             base_url: v1Url(ctx.url),
-            api_key: '$FREELLMAPI_API_KEY',
+            api_key: '$ai-orb_API_KEY',
             models,
           },
         },
       },
     }],
     notes: [
-      'Export FREELLMAPI_API_KEY before starting Crush.',
+      'Export ai-orb_API_KEY before starting Crush.',
       ctx.profile === 'default'
-        ? `freellmapi/${model.id} is now the large and small model.`
+        ? `ai-orb/${model.id} is now the large and small model.`
         : `Added the ${provider} provider. The large and small models are unchanged. Pick ${provider}/${model.id} in Crush's Switch Model dialog.`,
     ],
   };
@@ -766,8 +766,8 @@ function dsh(ctx: GenerateContext): Generation {
   // name it) and must be lowercase; a named profile becomes a second route
   // beside the default one rather than replacing it.
   const route = ctx.profile === 'default'
-    ? 'freellmapi'
-    : `freellmapi-${ctx.profile.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`;
+    ? 'ai-orb'
+    : `ai-orb-${ctx.profile.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`;
   const roster = catalogModels(ctx.models);
   const entries = [model, ...roster.filter(entry => entry.id !== model.id)]
     .map(entry => ({
@@ -780,8 +780,8 @@ function dsh(ctx: GenerateContext): Generation {
     'llm-pi-ai': {
       providers: {
         [route]: {
-          displayName: ctx.profile === 'default' ? 'FreeLLMAPI' : `FreeLLMAPI (${ctx.profile})`,
-          apiKeyEnv: 'FREELLMAPI_API_KEY',
+          displayName: ctx.profile === 'default' ? 'ai-orb' : `ai-orb (${ctx.profile})`,
+          apiKeyEnv: 'ai-orb_API_KEY',
           api: 'openai-completions',
           baseURL: v1Url(ctx.url),
           models: entries,
@@ -815,7 +815,7 @@ function dsh(ctx: GenerateContext): Generation {
         path: path.join(home, '.env'),
         format: 'env',
         sensitive: true,
-        content: `FREELLMAPI_API_KEY=${ctx.apiKey}\n`,
+        content: `ai-orb_API_KEY=${ctx.apiKey}\n`,
       },
       { path: path.join(home, 'cordis.patch.yml'), format: 'yaml-entries', value: settings },
     ],
@@ -859,8 +859,8 @@ function mimo(ctx: GenerateContext): Generation {
   // A named profile becomes a second provider beside the default one; the
   // top-level default model is only claimed for the default profile.
   const provider = ctx.profile === 'default'
-    ? 'freellmapi'
-    : `freellmapi-${ctx.profile.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`;
+    ? 'ai-orb'
+    : `ai-orb-${ctx.profile.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`;
   const roster = catalogModels(ctx.models);
   const modelEntries = Object.fromEntries(
     [model, ...roster.filter(entry => entry.id !== model.id)].map(entry => [entry.id, {
@@ -877,10 +877,10 @@ function mimo(ctx: GenerateContext): Generation {
         provider: {
           [provider]: {
             npm: '@ai-sdk/openai-compatible',
-            name: ctx.profile === 'default' ? 'FreeLLMAPI' : `FreeLLMAPI (${ctx.profile})`,
+            name: ctx.profile === 'default' ? 'ai-orb' : `ai-orb (${ctx.profile})`,
             options: {
               baseURL: v1Url(ctx.url),
-              apiKey: '{env:FREELLMAPI_API_KEY}',
+              apiKey: '{env:ai-orb_API_KEY}',
             },
             models: modelEntries,
           },
@@ -890,7 +890,7 @@ function mimo(ctx: GenerateContext): Generation {
     }],
     notes: [
       'Install MiMo Code with: curl -fsSL https://mimo.xiaomi.com/install | bash',
-      'Export FREELLMAPI_API_KEY before starting MiMo Code.',
+      'Export ai-orb_API_KEY before starting MiMo Code.',
       ctx.profile === 'default'
         ? `Start it with \`mimo\` — ${provider}/${model.id} is the default model.`
         : `Added ${provider}/${model.id}. The default model is unchanged. Pick it with /model, or run: mimo run -m ${provider}/${model.id} "Say hello"`,
@@ -907,10 +907,10 @@ function mimo(ctx: GenerateContext): Generation {
 // gateway with a per-user live catalog is. `api: openai-completions` is the
 // adapter for a /v1/chat/completions backend; OpenClaw already strips the
 // developer role and attribution headers for a custom origin, so no `compat`
-// switches are needed. The key travels as `${FREELLMAPI_API_KEY}`, OpenClaw's
+// switches are needed. The key travels as `${ai-orb_API_KEY}`, OpenClaw's
 // own env substitution, and the value lands in $OPENCLAW_STATE_DIR/.env (0600),
 // the global env file OpenClaw loads on its own — so the route works with
-// nothing exported. The default model is `freellmapi/<id>` under
+// nothing exported. The default model is `ai-orb/<id>` under
 // `agents.defaults.model.primary`; the patch keeps any `fallbacks` already
 // declared beside it.
 function openclawStateDir(homeDir: string): string {
@@ -927,8 +927,8 @@ function openclaw(ctx: GenerateContext): Generation {
   // by session state, so it is permanent; a named profile becomes a second
   // provider beside the default one rather than replacing it.
   const provider = ctx.profile === 'default'
-    ? 'freellmapi'
-    : `freellmapi-${ctx.profile.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`;
+    ? 'ai-orb'
+    : `ai-orb-${ctx.profile.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`;
   const roster = catalogModels(ctx.models);
   const entries = [model, ...roster.filter(entry => entry.id !== model.id)]
     .map(entry => ({
@@ -953,7 +953,7 @@ function openclaw(ctx: GenerateContext): Generation {
             providers: {
               [provider]: {
                 baseUrl: v1Url(ctx.url),
-                apiKey: '${FREELLMAPI_API_KEY}',
+                apiKey: '${ai-orb_API_KEY}',
                 api: 'openai-completions',
                 // OpenClaw attaches its own `openclaw/<version>` identity only
                 // to endpoints it recognises; a custom origin gets the bare
@@ -971,7 +971,7 @@ function openclaw(ctx: GenerateContext): Generation {
         path: path.join(stateDir, '.env'),
         format: 'env',
         sensitive: true,
-        content: `FREELLMAPI_API_KEY=${ctx.apiKey}\n`,
+        content: `ai-orb_API_KEY=${ctx.apiKey}\n`,
       },
     ],
     notes: [
@@ -990,7 +990,7 @@ function openclaw(ctx: GenerateContext): Generation {
 // endpoint: OPENAI_BASE_URL is deliberately ignored for anything but
 // api.openai.com, and OPENAI_API_KEY is only sent to OpenAI hosts. So the
 // gateway goes into the `model` block as `provider: custom` with `base_url`,
-// and the key travels as `api_key: "${FREELLMAPI_API_KEY}"` — Hermes's own
+// and the key travels as `api_key: "${ai-orb_API_KEY}"` — Hermes's own
 // substitution — with the value in $HERMES_HOME/.env (0600), the file Hermes
 // loads on its own, so nothing needs exporting. A fresh install ships
 // `model: ""` (a "not configured" sentinel); replacing it with the mapping is
@@ -1003,7 +1003,7 @@ function hermes(ctx: GenerateContext): Generation {
   const home = process.env.HERMES_HOME?.trim() || (process.platform === 'win32'
     ? path.join(process.env.LOCALAPPDATA || path.join(ctx.homeDir, 'AppData', 'Local'), 'hermes')
     : path.join(ctx.homeDir, '.hermes'));
-  const provider = `freellmapi-${ctx.profile.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`;
+  const provider = `ai-orb-${ctx.profile.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`;
   // Hermes only identifies itself to hosts it knows; a custom endpoint gets the
   // bare openai-python user agent. `default_headers` is its documented way to
   // override that, and it is what lets the gateway's analytics name the client.
@@ -1014,7 +1014,7 @@ function hermes(ctx: GenerateContext): Generation {
         provider: 'custom',
         default: model.id,
         base_url: v1Url(ctx.url),
-        api_key: '${FREELLMAPI_API_KEY}',
+        api_key: '${ai-orb_API_KEY}',
         api_mode: 'chat_completions',
         context_length: contextWindow(model),
         default_headers: headers,
@@ -1027,9 +1027,9 @@ function hermes(ctx: GenerateContext): Generation {
     : {
       providers: {
         [provider]: {
-          name: `FreeLLMAPI (${ctx.profile})`,
+          name: `ai-orb (${ctx.profile})`,
           api: v1Url(ctx.url),
-          api_key: '${FREELLMAPI_API_KEY}',
+          api_key: '${ai-orb_API_KEY}',
           transport: 'chat_completions',
           default_model: model.id,
           context_length: contextWindow(model),
@@ -1044,7 +1044,7 @@ function hermes(ctx: GenerateContext): Generation {
         path: path.join(home, '.env'),
         format: 'env',
         sensitive: true,
-        content: `FREELLMAPI_API_KEY=${ctx.apiKey}\n`,
+        content: `ai-orb_API_KEY=${ctx.apiKey}\n`,
       },
     ],
     notes: [
@@ -1074,8 +1074,8 @@ function pi(ctx: GenerateContext): Generation {
   const model = primaryModel(ctx.models, ctx.requestedModelId);
   const dir = piAgentDir(ctx.homeDir);
   const provider = ctx.profile === 'default'
-    ? 'freellmapi'
-    : `freellmapi-${ctx.profile.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`;
+    ? 'ai-orb'
+    : `ai-orb-${ctx.profile.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`;
   const roster = catalogModels(ctx.models);
   const entries = [model, ...roster.filter(entry => entry.id !== model.id)]
     .map(entry => ({
@@ -1096,7 +1096,7 @@ function pi(ctx: GenerateContext): Generation {
     value: {
       providers: {
         [provider]: {
-          name: ctx.profile === 'default' ? 'FreeLLMAPI' : `FreeLLMAPI (${ctx.profile})`,
+          name: ctx.profile === 'default' ? 'ai-orb' : `ai-orb (${ctx.profile})`,
           baseUrl: v1Url(ctx.url),
           api: 'openai-completions',
           apiKey: ctx.apiKey,
@@ -1153,8 +1153,8 @@ function reasonix(ctx: GenerateContext): Generation {
   // A provider name is what every `provider/model` ref and saved session points
   // at, so a named profile becomes a second entry rather than replacing it.
   const provider = ctx.profile === 'default'
-    ? 'freellmapi'
-    : `freellmapi-${ctx.profile.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`;
+    ? 'ai-orb'
+    : `ai-orb-${ctx.profile.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`;
   const roster = catalogModels(ctx.models);
   const models = [model, ...roster.filter(entry => entry.id !== model.id)].map(entry => entry.id);
   return {
@@ -1166,12 +1166,12 @@ function reasonix(ctx: GenerateContext): Generation {
           ...(ctx.profile === 'default' ? [`default_model = ${JSON.stringify(`${provider}/${model.id}`)}`, ''] : []),
           '[[providers]]',
           `name = ${JSON.stringify(provider)}`,
-          `display_name = ${JSON.stringify(ctx.profile === 'default' ? 'FreeLLMAPI' : `FreeLLMAPI (${ctx.profile})`)}`,
+          `display_name = ${JSON.stringify(ctx.profile === 'default' ? 'ai-orb' : `ai-orb (${ctx.profile})`)}`,
           'kind = "openai"',
           `base_url = ${JSON.stringify(v1Url(ctx.url))}`,
           `models = [${models.map(id => JSON.stringify(id)).join(', ')}]`,
           `default = ${JSON.stringify(model.id)}`,
-          'api_key_env = "FREELLMAPI_API_KEY"',
+          'api_key_env = "ai-orb_API_KEY"',
           `context_window = ${contextWindow(model)}`,
           // Without a price Reasonix bills unknown models at a guessed rate;
           // the gateway's models are free.
@@ -1182,7 +1182,7 @@ function reasonix(ctx: GenerateContext): Generation {
         path: path.join(home, '.env'),
         format: 'env',
         sensitive: true,
-        content: `FREELLMAPI_API_KEY=${ctx.apiKey}\n`,
+        content: `ai-orb_API_KEY=${ctx.apiKey}\n`,
       },
     ],
     notes: [
@@ -1219,8 +1219,8 @@ function zcode(ctx: GenerateContext): Generation {
   // Like every other generator, a named profile is a second provider entry so
   // both routes coexist in ZCode's model picker.
   const provider = ctx.profile === 'default'
-    ? 'freellmapi'
-    : `freellmapi-${ctx.profile.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`;
+    ? 'ai-orb'
+    : `ai-orb-${ctx.profile.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`;
   const ids = [model, ...catalogModels(ctx.models).filter(entry => entry.id !== model.id)];
   return {
     files: [{
@@ -1240,7 +1240,7 @@ function zcode(ctx: GenerateContext): Generation {
             providerRules: [{
               providerId: provider,
               templateId: null,
-              providerName: ctx.profile === 'default' ? 'FreeLLMAPI' : `FreeLLMAPI (${ctx.profile})`,
+              providerName: ctx.profile === 'default' ? 'ai-orb' : `ai-orb (${ctx.profile})`,
               enabled: true,
               config: {
                 group: 'standard-personal',
@@ -1298,8 +1298,8 @@ function zeroConfigFile(homeDir: string): string {
 function zero(ctx: GenerateContext): Generation {
   const model = primaryModel(ctx.models, ctx.requestedModelId);
   const provider = ctx.profile === 'default'
-    ? 'freellmapi'
-    : `freellmapi-${ctx.profile.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`;
+    ? 'ai-orb'
+    : `ai-orb-${ctx.profile.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`;
   const value: Record<string, unknown> = {
     ...(ctx.profile === 'default' ? { activeProvider: provider } : {}),
     providers: [{
@@ -1308,7 +1308,7 @@ function zero(ctx: GenerateContext): Generation {
       baseURL: v1Url(ctx.url),
       apiKey: ctx.apiKey,
       model: model.id,
-      description: ctx.profile === 'default' ? 'FreeLLMAPI' : `FreeLLMAPI (${ctx.profile})`,
+      description: ctx.profile === 'default' ? 'ai-orb' : `ai-orb (${ctx.profile})`,
     }],
   };
   return {
@@ -1355,10 +1355,10 @@ function dyad(ctx: GenerateContext): Generation {
     files: [],
     notes: [
       'In Dyad open Settings → AI Providers → Add custom provider and enter:',
-      'Provider ID: freellmapi',
-      'Display Name: FreeLLMAPI',
+      'Provider ID: ai-orb',
+      'Display Name: ai-orb',
       `API Base URL: ${v1Url(ctx.url)}`,
-      `Open the FreeLLMAPI provider, choose Setup API Key, and paste: ${ctx.apiKey || '<unified-key>'}`,
+      `Open the ai-orb provider, choose Setup API Key, and paste: ${ctx.apiKey || '<unified-key>'}`,
       `Under Models choose Add Custom Model with Model ID ${model.id} (or Import Models to pick from the live list).`,
       'Max Output Tokens and Context Window can stay empty. Then pick the model in the chat model picker.',
     ],
@@ -1373,8 +1373,8 @@ function atomcode(ctx: GenerateContext): Generation {
   // named profile is a second account/model pair beside the default one; the
   // default_model selection is only claimed for the default profile.
   const provider = ctx.profile === 'default'
-    ? 'freellmapi'
-    : `freellmapi-${ctx.profile.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`;
+    ? 'ai-orb'
+    : `ai-orb-${ctx.profile.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`;
   return {
     files: [{
       path: path.join(configDir, 'config.toml'),
@@ -1440,7 +1440,7 @@ const metadata = [
   ['zero', 'Zero', 'code', 'file', 'OpenAI Chat', '/v1', 'setup-zero', 'https://github.com/Twigpine/zero', zero],
   ['dyad', 'Dyad', 'code', 'guide', 'OpenAI Chat', '/v1', 'setup-dyad', 'https://www.dyad.sh/docs', dyad],
   ['cursor', 'Cursor', 'code', 'guide', 'OpenAI Chat', '/v1', 'setup-cursor', 'https://docs.cursor.com', cursor],
-  ['generic', 'Generic OpenAI client', 'agent', 'guide', 'OpenAI Chat', '/v1', 'setup-generic', 'https://github.com/tashfeenahmed/freellmapi', generic],
+  ['generic', 'Generic OpenAI client', 'agent', 'guide', 'OpenAI Chat', '/v1', 'setup-generic', 'https://github.com/tashfeenahmed/ai-orb', generic],
 ] as const;
 
 export const tools: ToolDefinition[] = metadata.map(([

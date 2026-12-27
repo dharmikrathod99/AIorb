@@ -22,7 +22,7 @@ export interface GeneratedFile {
   format: 'json' | 'toml' | 'yaml' | 'yaml-entries' | 'env' | 'text';
   /** Structured patch, deep-merged into the existing document (json, yaml). */
   value?: Record<string, unknown>;
-  /** Literal text, merged as a marked `# freellmapi:start/end` block (toml, yaml, env). */
+  /** Literal text, merged as a marked `# ai-orb:start/end` block (toml, yaml, env). */
   content?: string;
   sensitive?: boolean;
   /** false: do not keep a copy of the previous file. */

@@ -12,8 +12,8 @@ const PROTOCOL_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05
 
 const SETUP_PROMPT = {
   name: 'setup',
-  title: 'Set up FreeLLMAPI',
-  description: 'Install FreeLLMAPI, add free provider keys and test it, step by step.',
+  title: 'Set up ai-orb',
+  description: 'Install ai-orb, add free provider keys and test it, step by step.',
 };
 
 interface Message { jsonrpc?: string; id?: string | number | null; method?: string; params?: any }
@@ -46,7 +46,7 @@ export function createHandler(deps: Deps): (message: Message) => Promise<object 
         return ok({
           protocolVersion: PROTOCOL_VERSIONS.includes(params.protocolVersion) ? params.protocolVersion : PROTOCOL_VERSIONS[0],
           capabilities: { tools: {}, prompts: {} },
-          serverInfo: { name: 'freellmapi', title: 'FreeLLMAPI', version: packageVersion() },
+          serverInfo: { name: 'ai-orb', title: 'ai-orb', version: packageVersion() },
           instructions: INSTRUCTIONS,
         });
       }
@@ -77,7 +77,7 @@ export function createHandler(deps: Deps): (message: Message) => Promise<object 
         if (params.name !== SETUP_PROMPT.name) return fail(-32602, `Unknown prompt: ${params.name}`);
         return ok({
           description: SETUP_PROMPT.description,
-          messages: [{ role: 'user', content: { type: 'text', text: 'Set up FreeLLMAPI for me. Use the freellmapi tools: start with setup_status and follow each next step until I can use a free model.' } }],
+          messages: [{ role: 'user', content: { type: 'text', text: 'Set up ai-orb for me. Use the ai-orb tools: start with setup_status and follow each next step until I can use a free model.' } }],
         });
       default:
         return fail(-32601, `Method not found: ${message.method}`);
@@ -110,7 +110,7 @@ export async function serve(deps: Deps, input: Readable, output: Writable): Prom
 
 export async function runMcpServer(options: McpOptions): Promise<void> {
   if (process.stdin.isTTY) {
-    process.stderr.write('This is an MCP server: your agent starts it. To add it to Claude Code:\n  claude mcp add freellmapi -- npx -y freellmapi mcp\nOther agents: https://freellmapi.co/mcp\n');
+    process.stderr.write('This is an MCP server: your agent starts it. To add it to Claude Code:\n  claude mcp add ai-orb -- npx -y ai-orb mcp\nOther agents: https://ai-orb.co/mcp\n');
   }
   await serve({ ...options, system: realSystem }, process.stdin, process.stdout);
 }

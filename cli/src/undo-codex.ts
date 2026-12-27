@@ -10,7 +10,7 @@ import {
 } from './config-files.js';
 import type { GeneratedFile } from './types.js';
 
-// Taking FreeLLMAPI back out of Codex's settings (#2554).
+// Taking ai-orb back out of Codex's settings (#2554).
 //
 // ~/.codex/config.toml is shared: the Codex CLI, its editor extensions and the
 // ChatGPT desktop app all read it. Restoring the backup file whole would throw
@@ -21,23 +21,23 @@ import type { GeneratedFile } from './types.js';
 const OWNED_KEYS = new Set([
   'model', 'model_provider', 'model_context_window', 'model_auto_compact_token_limit', 'tool_output_token_limit',
 ]);
-const PROVIDER_TABLE = 'model_providers.freellmapi';
+const PROVIDER_TABLE = 'model_providers.ai-orb';
 
-const isMarker = (line: string): boolean => /^[ \t]*# freellmapi:(?:start|end)[ \t]*$/.test(line);
+const isMarker = (line: string): boolean => /^[ \t]*# ai-orb:(?:start|end)[ \t]*$/.test(line);
 const selectsUs = (statements: string[][]): boolean => statements.some(statement =>
-  tomlKey(statement[0]) === 'model_provider' && /=\s*(?:"freellmapi"|'freellmapi')/.test(statement[0]));
+  tomlKey(statement[0]) === 'model_provider' && /=\s*(?:"ai-orb"|'ai-orb')/.test(statement[0]));
 
 export function codexHomeDir(homeDir: string, codexHome?: string): string {
   return codexHome ? path.resolve(codexHome) : path.join(homeDir, '.codex');
 }
 
-/** Whether these settings still name FreeLLMAPI anywhere. */
-export function codexUsesFreellmapi(config: string): boolean {
+/** Whether these settings still name ai-orb anywhere. */
+export function codexUsesai-orb(config: string): boolean {
   const [root, ...tables] = tomlBlocks(config.split(/\r?\n/));
   return selectsUs(tomlStatements(root)) || tables.some(block => tomlTableHeader(block[0]) === PROVIDER_TABLE);
 }
 
-/** `config` without FreeLLMAPI, with the values from `original` (the settings
+/** `config` without ai-orb, with the values from `original` (the settings
  *  as they were before setup) put back where setup had replaced them. */
 export function removeCodexSetup(config: string, original = ''): string {
   const lines = config.split(/\r?\n/);
@@ -89,7 +89,7 @@ export function removeCodexSetup(config: string, original = ''): string {
   return text ? `${text}\n` : '';
 }
 
-/** The newest backup from before FreeLLMAPI was set up, if one is left. */
+/** The newest backup from before ai-orb was set up, if one is left. */
 function originalConfig(configPath: string): string {
   const prefix = `${path.basename(configPath)}.backup-`;
   let names: string[];
@@ -102,7 +102,7 @@ function originalConfig(configPath: string): string {
   for (const name of names.sort().reverse()) {
     try {
       const text = fs.readFileSync(path.join(path.dirname(configPath), name), 'utf8');
-      if (!codexUsesFreellmapi(text)) return text;
+      if (!codexUsesai-orb(text)) return text;
     } catch {
       // Unreadable backup: an older one may still do.
     }
@@ -120,7 +120,7 @@ function read(file: string): string {
 }
 
 export function isCodexConnected(codexHome: string): boolean {
-  return codexUsesFreellmapi(read(path.join(codexHome, 'config.toml')));
+  return codexUsesai-orb(read(path.join(codexHome, 'config.toml')));
 }
 
 /** Undo setup-codex. Returns the files it looked at; `changed` is false for all
@@ -131,17 +131,17 @@ export function undoCodexSetup(codexHome: string, dryRun: boolean): ApplyResult[
   const config = read(configPath);
   const env = read(envPath);
   const files: GeneratedFile[] = [];
-  if (codexUsesFreellmapi(config)) {
+  if (codexUsesai-orb(config)) {
     files.push({ path: configPath, format: 'text', content: removeCodexSetup(config, originalConfig(configPath)) });
   }
-  if (/^FREELLMAPI_API_KEY=/m.test(env)) {
+  if (/^ai-orb_API_KEY=/m.test(env)) {
     files.push({
       path: envPath,
       format: 'text',
       sensitive: true,
       // A backup would only keep the key around.
       backup: false,
-      content: env.replace(/^FREELLMAPI_API_KEY=.*(?:\r?\n|$)/gm, ''),
+      content: env.replace(/^ai-orb_API_KEY=.*(?:\r?\n|$)/gm, ''),
     });
   }
   return applyGeneratedFiles(files, dryRun);

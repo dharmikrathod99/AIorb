@@ -4,7 +4,7 @@ import { resolveRequestId } from '../lib/client-context.js';
 import { Router } from 'express';
 import type { Request, Response } from 'express';
 import { z } from 'zod';
-import type { ChatMessage, ChatToolCall, TokenUsage } from '@freellmapi/shared/types.js';
+import type { ChatMessage, ChatToolCall, TokenUsage } from '@ai-orb/shared/types.js';
 import { type RouteResult, type ResolvedChain, type ChainRow, routeRequest, resolveRoutingChain, resolveModelGroupCandidates, resolveStickyPreference, hasEnabledToolsModel, routingReserveTokens, failureAttributionFor } from '../services/router.js';
 import { secondsUntilNextMonth, nextMonthResetAt } from '../services/key-budget.js';
 import { runEmbeddings, EmbeddingsError, clientEmbeddingInputType } from '../services/embeddings.js';
@@ -45,7 +45,7 @@ import { routedViaValue, safeHeaderValue } from '../lib/header-value.js';
 import { applyTokenBudget, tokenBudgetMessage } from '../lib/guardrails.js';
 import { samplingParamSchemaFields, pickSamplingParams, supportedParametersForPlatforms } from '../lib/sampling-params.js';
 import { enforceJsonContent } from '../lib/structured-output.js';
-import type { Platform } from '@freellmapi/shared/types.js';
+import type { Platform } from '@ai-orb/shared/types.js';
 import { inferQuotaPoolKey, type QuotaObservationContext } from '../services/provider-quota.js';
 import { isUnifyEnabled, getModelGroups, resolveRequestedIdForDispatch } from '../services/model-groups.js';
 import { advertisedContextWindow, agentContextWindow, autoMaxContextWindow, buildModelListing, matchesCapabilityFilters, parseCapabilityFilters, readyNowFilter, wantsReadyOnlyListing, type CapabilityFilters, type NormalizedModel } from '../services/model-listing.js';
@@ -59,7 +59,7 @@ import { emptyCompletionError, isReasoningOnlyEmptyCompletion } from '../lib/emp
 export const proxyRouter = Router();
 
 // Virtual "auto" model. Clients like Hermes require a non-empty `model` field
-// on every request, but freellmapi's whole point is to pick the model itself.
+// on every request, but ai-orb's whole point is to pick the model itself.
 // Requesting this id means "let the router decide" — identical to omitting
 // `model` entirely.
 const AUTO_MODEL_ID = 'auto';
@@ -550,7 +550,7 @@ function buildCatalogEntries(filters: {
         id: a.id,
         object: 'model' as const,
         created: 0,
-        owned_by: 'freellmapi',
+        owned_by: 'ai-orb',
         name: a.displayName,
         context_window: autoContextWindow,
         context_length: autoContextWindow,
@@ -595,7 +595,7 @@ function buildCatalogEntries(filters: {
     id: AUTO_MODEL_ID,
     object: 'model',
     created: 0,
-    owned_by: 'freellmapi',
+    owned_by: 'ai-orb',
     name: 'Auto (router picks the best available model)',
     context_window: autoContextWindow,
     // `context_length` is OpenRouter's field name and the one most
@@ -604,7 +604,7 @@ function buildCatalogEntries(filters: {
     context_length: autoContextWindow,
     // The largest prompt auto can still serve for a tool-calling request
     // (#2122, #2087). Additive and opt-in: clients size to context_window by
-    // default; `freellmapi setup-claude --context-window max` sizes to this.
+    // default; `ai-orb setup-claude --context-window max` sizes to this.
     max_context_window: autoMaxContextWindow(),
     available: true,
     unavailable_reason: null,
@@ -613,7 +613,7 @@ function buildCatalogEntries(filters: {
     id: FUSION_MODEL_ID,
     object: 'model',
     created: 0,
-    owned_by: 'freellmapi',
+    owned_by: 'ai-orb',
     name: 'Fusion (panel of models answer in parallel, a judge synthesizes one answer)',
     context_window: autoContextWindow,
     context_length: autoContextWindow,
@@ -635,7 +635,7 @@ function buildCatalogEntries(filters: {
         id: `auto:${p.name.toLowerCase()}`,
         object: 'model',
         created: 0,
-        owned_by: 'freellmapi',
+        owned_by: 'ai-orb',
         name: `Auto: ${p.name} (named fallback chain)`,
         context_window: ctx,
         context_length: ctx,
@@ -2531,7 +2531,7 @@ proxyRouter.post('/chat/completions', async (req: Request, res: Response) => {
   // store and replayed as SSE rather than JSON (see below).
   // Sponsored turns should never be replayed to a different authenticated user.
   const kadoOptions = clientModel === 'kado' ? { kadoSubject: createHmac('sha256', getUnifiedApiKey())
-    .update('freellmapi:kado:v1:' + (auth.kind === 'profile' ? 'profile:' + auth.profileId : 'local-owner')).digest('hex') } : {};
+    .update('ai-orb:kado:v1:' + (auth.kind === 'profile' ? 'profile:' + auth.profileId : 'local-owner')).digest('hex') } : {};
   const cacheKey = (requestedModel !== 'kado' && cacheActive(cacheDirective) && isCacheableTemperature(temperature))
     ? computeCacheKey({
         model: requestedModel, messages, temperature, top_p, max_tokens, tools, tool_choice, parallel_tool_calls,

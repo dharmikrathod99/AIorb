@@ -1,13 +1,13 @@
 {
-  "name": "freellmapi-desktop",
+  "name": "ai-orb-desktop",
   "version": "0.16.84",
-  "description": "FreeLLMAPI desktop app: local OpenAI-compatible LLM router",
+  "description": "ai-orb desktop app: local OpenAI-compatible LLM router",
   "author": {
     "name": "Tash Ahmed",
     "email": "tashfene@gmail.com",
     "url": "https://github.com/tashfeenahmed"
   },
-  "homepage": "https://freellmapi.co/",
+  "homepage": "https://ai-orb.co/",
   "private": true,
   "type": "module",
   "main": "build/main.mjs",

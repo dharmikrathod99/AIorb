@@ -60,7 +60,7 @@
     "emailChanged": "Agbanwela ozi-e.",
     "passwordReset": "Atọghatala okwuntughe. Biko banye.",
     "resetCodeDockerHint": "Ị na-agba na Docker? Koodu ahụ dị na ndekọ kọntetina: docker logs <container>.",
-    "desktopSessionFailed": "Dashboard enweghị ike ịbanye na sava mpaghara. Mechie FreeLLMAPI ma mepee ya ọzọ.",
+    "desktopSessionFailed": "Dashboard enweghị ike ịbanye na sava mpaghara. Mechie ai-orb ma mepee ya ọzọ.",
     "signInWithSso": "Sign in with {provider}",
     "orContinueWithPassword": "or continue with email",
     "reverifyWithSso": "Re-verify with {provider}",
@@ -123,7 +123,7 @@
     "sectionPreview": "Nlele",
     "generalDescription": "Asụsụ na ọdịdị nke dashboard a.",
     "startAtLogin": "Malite na mbido sistemụ",
-    "startAtLoginHelp": "Mịlọ FreeLLMAPI ozugbo mgbe ị banyere na kọmputa gị.",
+    "startAtLoginHelp": "Mịlọ ai-orb ozugbo mgbe ị banyere na kọmputa gị.",
     "advancedDescription": "Oke na mgbanwe nchekwa maka usoro mpịkọta.",
     "compressionTitle": "Mpịkọta prompt",
     "compressionDescription": "Belata nha arịrịọ tupu ntụzịaka ma na-echekwa koodu, njehie, ụzọ, ọnụọgụgụ, na nkọwa ngwaọrụ.",
@@ -175,14 +175,14 @@
     "notGitInstall": "Nwụnye a enweghị ozi commit.",
     "checkFailed": "Enweghị ike ịlele mmelite.",
     "autoUpdateCheck": "Nyocha mmelite akpaaka",
-    "restartAfterUpdate": "Malitegharịa FreeLLMAPI mgbe build ahụ gwụchara.",
+    "restartAfterUpdate": "Malitegharịa ai-orb mgbe build ahụ gwụchara.",
     "downloadUpdate": "Budata mmelite",
     "downloadingUpdate": "Na-ebudata… {percent}%",
     "restartToUpdate": "Malitegharịa ka imelite",
-    "updateReadyHint": "Ebudatala. FreeLLMAPI na-echekwa data gị, malitegharịa ma mepee ụdị ọhụrụ.",
+    "updateReadyHint": "Ebudatala. ai-orb na-echekwa data gị, malitegharịa ma mepee ụdị ọhụrụ.",
     "updateInstallFailed": "Enweghị ike itinye mmelite ahụ.",
     "updateNow": "Melite ugbu a",
-    "updatingContainer": "Na-adọta onyonyo ọhụrụ ma na-amalitegharị. Ibe a ga-ebugharị mgbe FreeLLMAPI lọghachiri.",
+    "updatingContainer": "Na-adọta onyonyo ọhụrụ ma na-amalitegharị. Ibe a ga-ebugharị mgbe ai-orb lọghachiri.",
     "updateNowFailed": "Onye mmelite anabataghị arịrịọ ahụ. Lelee ma akpa watchtower na-arụ ọrụ.",
     "injectSystemDate": "System date in prompt",
     "injectSystemDateHelp": "Prepend today’s UTC date (YYYY-MM-DD) to the system prompt so models query web search for current information. Skipped if the caller already includes a date. Off or Web search is recommended to preserve prompt caching.",
@@ -216,7 +216,7 @@
     "monthlyTokenBudget": "Ego mmefu ego kwa ọnwa",
     "remaining": "fọdụrụnụ",
     "used": "eji",
-    "usedScopeHint": "Arịrịọ nkata kemgbe mmalite ọnwa kalenda a, naanị na ụdị nwere oke kwa ọnwa e bipụtara. Ụdị niile ọnụ jiri {total}. A naghị agụ okporo ụzọ ị na-ezigara onye na-enye ọrụ na-abụghị site na FreeLLMAPI.",
+    "usedScopeHint": "Arịrịọ nkata kemgbe mmalite ọnwa kalenda a, naanị na ụdị nwere oke kwa ọnwa e bipụtara. Ụdị niile ọnụ jiri {total}. A naghị agụ okporo ụzọ ị na-ezigara onye na-enye ọrụ na-abụghị site na ai-orb.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -946,13 +946,13 @@
     "wrapped": {
       "button": "Wrapped 2026",
       "new": "ỌHỤRỤ",
-      "title": "FreeLLMAPI Wrapped",
+      "title": "ai-orb Wrapped",
       "retry": "Nwaa ọzọ",
       "error": "Enweghị ike ibunye nchịkọta Wrapped.",
       "emptyTitle": "Enweghị ọrụ ọ bụla ugbu a",
       "video": {
         "heading": "Mepụta Wrapped {year} gị",
-        "intro": "Obere vidiyo na foto nke afọ gị, ya na egwu. Sava anyị na-emepụta ya ma nye gị njikọ nzuzo na freellmapi.co. Ọ na-ewe nkeji ole na ole.",
+        "intro": "Obere vidiyo na foto nke afọ gị, ya na egwu. Sava anyị na-emepụta ya ma nye gị njikọ nzuzo na ai-orb.co. Ọ na-ewe nkeji ole na ole.",
         "sendTotals": "Ngụkọta arịrịọ na token",
         "sendDaily": "Arịrịọ kwa ụbọchị",
         "sendTop": "Ụdị na ndị na-eweta 5 kachasị elu",
@@ -1323,7 +1323,7 @@
     "endpoint": "Njedebe",
     "documentation": "Akwụkwọ ntuziaka",
     "connect": {
-      "button": "Jikọọ na FreeLLMAPI",
+      "button": "Jikọọ na ai-orb",
       "details": "Nkọwa nhazi",
       "gateway": "Ọnụ ụzọ mpaghara",
       "saved": "Echekwara nhazi",
@@ -1339,7 +1339,7 @@
       "all": "Ndị ejenti",
       "find": "Search",
       "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
-      "shared": "Ngwa ChatGPT nke kọmputa na-eji otu ntọala a, ya mere ọ ga-agbanwekwa gaa na FreeLLMAPI. Ị nwere ike ịmegharị nke a ebe a mgbe ọ bụla.",
+      "shared": "Ngwa ChatGPT nke kọmputa na-eji otu ntọala a, ya mere ọ ga-agbanwekwa gaa na ai-orb. Ị nwere ike ịmegharị nke a ebe a mgbe ọ bụla.",
       "undone": "Ntọala gị nke mbụ alọghachila. Malitegharịa {name} na ngwa ChatGPT nke kọmputa ma ọ bụrụ na ha meghere."
     },
     "descriptions": {
@@ -1371,7 +1371,7 @@
   "update": {
     "available": "New version available",
     "dismiss": "Dismiss",
-    "newBuild": "Etinyela ụdị FreeLLMAPI ọhụrụ.",
+    "newBuild": "Etinyela ụdị ai-orb ọhụrụ.",
     "reload": "Bugharịa"
   },
   "freeTier": {
@@ -1457,7 +1457,7 @@
     "storeDetail": "Ejila setup .exe. Ọ na-etinye ngwa nke abụọ nwere data dị iche.",
     "openStore": "Mepee Store",
     "checksOffTitle": "Agbanyụrụ nlele mmelite",
-    "checksOffDetail": "Sava setịrị FREELLMAPI_UPDATE_CHECK=off.",
+    "checksOffDetail": "Sava setịrị ai-orb_UPDATE_CHECK=off.",
     "checksOffSwitch": "Ntọala sava gbanyụrụ ya."
   },
   "search": {
@@ -1542,7 +1542,7 @@
   },
   "agentLink": {
     "title": "Jikọọ ejenti",
-    "body": "{client} na kọmputa a chọrọ iji rawụta FreeLLMAPI gị.",
+    "body": "{client} na kọmputa a chọrọ iji rawụta ai-orb gị.",
     "code": "Lelee na ejenti gị na-egosi otu koodu ahụ:",
     "access": "Ịkwado na-enye ya igodo API gị jikọrọ ọnụ ma na-agbanye sava MCP. Ọ gaghị ahụ igodo ndị na-eweta gị.",
     "approve": "Kwado",

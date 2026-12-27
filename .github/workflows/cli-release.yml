@@ -1,7 +1,7 @@
 name: CLI release
 
-# Publishes the `freellmapi` CLI to npm. Closes #671 — the README and
-# docs/clients/01-agent-clients.md have always documented `npx freellmapi setup-claude`, but the
+# Publishes the `ai-orb` CLI to npm. Closes #671 — the README and
+# docs/clients/01-agent-clients.md have always documented `npx ai-orb setup-claude`, but the
 # package was never pushed to the registry, so every one of those commands died
 # with npm E404.
 #
@@ -23,7 +23,7 @@ name: CLI release
 #
 # One-time setup on npmjs.com (Package settings → Trusted Publisher):
 #   Organization or user: tashfeenahmed
-#   Repository:           freellmapi
+#   Repository:           ai-orb
 #   Workflow filename:    cli-release.yml
 # Trusted publishing cannot bootstrap a package that does not exist yet — npm
 # has no package settings page to configure until the first version is up — so
@@ -68,12 +68,12 @@ jobs:
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           # `npm view` exits non-zero for an unpublished name/version; an empty
           # result is the signal to publish, not an error.
-          PUBLISHED=$(npm view "freellmapi@$VERSION" version 2>/dev/null || true)
+          PUBLISHED=$(npm view "ai-orb@$VERSION" version 2>/dev/null || true)
           if [ -n "$PUBLISHED" ]; then
-            echo "freellmapi@$VERSION is already on the registry — nothing to do."
+            echo "ai-orb@$VERSION is already on the registry — nothing to do."
             echo "should-publish=false" >> "$GITHUB_OUTPUT"
           else
-            echo "freellmapi@$VERSION is not published yet."
+            echo "ai-orb@$VERSION is not published yet."
             echo "should-publish=true" >> "$GITHUB_OUTPUT"
           fi
 
@@ -96,10 +96,10 @@ jobs:
           mkdir -p "$WORKDIR" && cd "$WORKDIR"
           npm init -y >/dev/null
           npm install "$RUNNER_TEMP/$TARBALL" >/dev/null
-          npx freellmapi --help
-          npx freellmapi list >/dev/null
+          npx ai-orb --help
+          npx ai-orb list >/dev/null
           # The MCP server is loaded on demand, so --help cannot catch a missing file.
-          echo '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | npx freellmapi mcp | grep -q '"setup_status"'
+          echo '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | npx ai-orb mcp | grep -q '"setup_status"'
 
       # No NODE_AUTH_TOKEN: the OIDC credential comes from id-token: write.
       # Provenance is attached automatically under trusted publishing.
@@ -107,7 +107,7 @@ jobs:
         if: steps.version.outputs.should-publish == 'true'
         run: npm publish --access public -w cli
 
-      # Lists `npx freellmapi mcp` in the official MCP registry (cli/server.json).
+      # Lists `npx ai-orb mcp` in the official MCP registry (cli/server.json).
       # Checked against the registry, not npm, so a failed listing can be retried
       # by running the workflow again. Login is the same OIDC credential.
       - name: List in the MCP registry
@@ -117,7 +117,7 @@ jobs:
           PUBLISHER_SHA256: 19c312e8ca959461cdcd66dd64439a0cbfba0ba0ad546faf9ab2b69d66955821
         run: |
           set -euo pipefail
-          STATUS=$(curl -s -o /dev/null -w '%{http_code}' "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.tashfeenahmed%2Ffreellmapi/versions/$VERSION")
+          STATUS=$(curl -s -o /dev/null -w '%{http_code}' "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.tashfeenahmed%2Fai-orb/versions/$VERSION")
           if [ "$STATUS" = 200 ]; then echo "$VERSION is already listed."; exit 0; fi
           cd "$RUNNER_TEMP"
           curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/download/$PUBLISHER_VERSION/mcp-publisher_linux_amd64.tar.gz" -o publisher.tar.gz
@@ -125,7 +125,7 @@ jobs:
           tar xzf publisher.tar.gz mcp-publisher
           # The registry reads mcpName from npm, which can lag a new version.
           for _ in $(seq 1 20); do
-            npm view "freellmapi@$VERSION" version >/dev/null 2>&1 && break
+            npm view "ai-orb@$VERSION" version >/dev/null 2>&1 && break
             sleep 6
           done
           ./mcp-publisher login github-oidc
@@ -136,7 +136,7 @@ jobs:
         run: |
           V="${{ steps.version.outputs.version }}"
           if [ "${{ steps.version.outputs.should-publish }}" = "true" ]; then
-            echo "Published freellmapi@$V" >> "$GITHUB_STEP_SUMMARY"
+            echo "Published ai-orb@$V" >> "$GITHUB_STEP_SUMMARY"
           else
-            echo "freellmapi@$V is already on the registry — skipped." >> "$GITHUB_STEP_SUMMARY"
+            echo "ai-orb@$V is already on the registry — skipped." >> "$GITHUB_STEP_SUMMARY"
           fi

@@ -1,4 +1,4 @@
-# FreeLLMAPI documentation
+# ai-orb documentation
 
 Pick a language:
 

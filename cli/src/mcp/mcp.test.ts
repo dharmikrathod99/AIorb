@@ -13,7 +13,7 @@ import { createHandler, serve } from './server.js';
 import { canonicalRoot, loadState, saveGatewayKey, statePath } from './state.js';
 import { readDockerInstall, type System } from './system.js';
 
-const KEY = 'freellmapi-secret-unified-key';
+const KEY = 'ai-orb-secret-unified-key';
 
 // A router small enough to read: the endpoints the MCP uses, with switches.
 interface FakeRouter {
@@ -56,8 +56,8 @@ async function fakeRouter(): Promise<FakeRouter> {
       if (name === 'healthcheck') return reply({ available_models: router.models.length, catalog: { tier: router.tier } });
       if (name === 'provider_health') return reply(router.providers);
       if (name === 'list_models') return reply({ models: router.models });
-      if (name === 'ask_freellmapi') {
-        if (args.model === 'nope') return reply('FreeLLMAPI inference failed (404): model nope not found', true);
+      if (name === 'ask_ai-orb') {
+        if (args.model === 'nope') return reply('ai-orb inference failed (404): model nope not found', true);
         return reply({ answer: 'I am ready.', model: args.model, routed_via: router.routedVia });
       }
       return reply({ called: name });
@@ -78,7 +78,7 @@ const provider = (n = 1, status = 'healthy', models = 3) => ({ keys: { [status]:
 const model = (id: string, ...platforms: string[]) => ({ id, name: id, context_window: 1000, available: true, platforms, supports_tools: true });
 
 beforeEach(async () => {
-  home = fs.mkdtempSync(path.join(os.tmpdir(), 'freellmapi-mcp-'));
+  home = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-orb-mcp-'));
   router = await fakeRouter();
   opened = [];
   system = {
@@ -93,7 +93,7 @@ beforeEach(async () => {
 afterEach(() => { router.close(); fs.rmSync(home, { recursive: true, force: true }); vi.unstubAllEnvs(); });
 
 // The catalog service is public; tests must not call it.
-const fetchImpl: typeof fetch = (input, init) => (String(input).startsWith('https://api.freellmapi.co')
+const fetchImpl: typeof fetch = (input, init) => (String(input).startsWith('https://api.ai-orb.co')
   ? Promise.resolve(new Response(JSON.stringify({ lead: { newModels: 327 } })))
   : fetch(input, init));
 
@@ -119,7 +119,7 @@ describe('protocol', () => {
     const { result }: any = await handle({ id: 2, method: 'tools/list' });
     expect(result.tools.map((tool: any) => tool.name)).toEqual([
       'setup_status', 'install_router', 'link_router', 'suggest_providers', 'add_provider_key', 'test_router', 'connect_agent',
-      'premium_info', 'ask_freellmapi', 'list_models', 'quota_outlook', 'usage_summary',
+      'premium_info', 'ask_ai-orb', 'list_models', 'quota_outlook', 'usage_summary',
     ]);
     for (const tool of result.tools) {
       expect(tool.inputSchema.additionalProperties).toBe(false);
@@ -336,19 +336,19 @@ describe('Premium', () => {
     expect((await call('premium_info')).data.what_stays_the_same).toContain('free limits');
     router.tier = 'live';
     expect((await call('premium_info')).data).toMatchObject({ this_router_has_premium: true });
-    expect((await call('ask_freellmapi', { prompt: 'x', model: 'nope' })).text).toContain('premium_info');
+    expect((await call('ask_ai-orb', { prompt: 'x', model: 'nope' })).text).toContain('premium_info');
   });
 });
 
-describe('ask_freellmapi', () => {
+describe('ask_ai-orb', () => {
   it('offers reasoning_effort and passes it on to the router', async () => {
     const { handle, call } = connect({ apiKey: KEY });
     const { result }: any = await handle({ id: 2, method: 'tools/list' });
-    const ask = result.tools.find((tool: any) => tool.name === 'ask_freellmapi');
+    const ask = result.tools.find((tool: any) => tool.name === 'ask_ai-orb');
     expect(ask.inputSchema.properties.reasoning_effort.enum).toEqual(['none', 'minimal', 'low', 'medium', 'high']);
 
-    await call('ask_freellmapi', { prompt: 'x', reasoning_effort: 'low' });
-    const sent = router.requests.filter(request => request.body?.params?.name === 'ask_freellmapi');
+    await call('ask_ai-orb', { prompt: 'x', reasoning_effort: 'low' });
+    const sent = router.requests.filter(request => request.body?.params?.name === 'ask_ai-orb');
     expect(sent.map(request => request.body.params.arguments)).toEqual([{ prompt: 'x', reasoning_effort: 'low' }]);
   });
 });

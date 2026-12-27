@@ -68,9 +68,9 @@ function parseTimeout(value: string): number {
 
 export function parseArgs(argv: string[]): { command?: string; options: CliOptions } {
   const options: CliOptions = {
-    url: process.env.FREELLMAPI_URL || 'http://localhost:3001',
-    apiKey: process.env.FREELLMAPI_API_KEY,
-    token: process.env.FREELLMAPI_DASHBOARD_TOKEN,
+    url: process.env.ai-orb_URL || 'http://localhost:3001',
+    apiKey: process.env.ai-orb_API_KEY,
+    token: process.env.ai-orb_DASHBOARD_TOKEN,
     profile: 'default',
     dryRun: false,
     args: [],
@@ -153,7 +153,7 @@ async function readStdin(): Promise<string> {
   const hint = setTimeout(() => {
     process.stderr.write(
       'Waiting for the provider key on stdin (input is not hidden). End it with Ctrl+D (Ctrl+Z, Enter on Windows), '
-      + 'or pass --key / FREELLMAPI_PROVIDER_KEY instead.\n',
+      + 'or pass --key / ai-orb_PROVIDER_KEY instead.\n',
     );
   }, 1000);
   hint.unref?.();
@@ -170,23 +170,23 @@ async function readStdin(): Promise<string> {
   return text;
 }
 
-// A provider key may come from FREELLMAPI_PROVIDER_KEY or piped stdin, so scripts
+// A provider key may come from ai-orb_PROVIDER_KEY or piped stdin, so scripts
 // never put it in argv.
 async function promptForKey(provider = false): Promise<string> {
   if (provider) {
-    const supplied = process.env.FREELLMAPI_PROVIDER_KEY?.trim() || (process.stdin.isTTY ? '' : await readStdin());
+    const supplied = process.env.ai-orb_PROVIDER_KEY?.trim() || (process.stdin.isTTY ? '' : await readStdin());
     if (supplied) return supplied;
   }
   if (!process.stdin.isTTY) {
     throw new Error(
       provider
-        ? 'No provider key supplied. Pass --key, set FREELLMAPI_PROVIDER_KEY, pipe it on stdin, or use an interactive terminal for hidden input.'
-        : 'No API key supplied. Pass --api-key or set FREELLMAPI_API_KEY.',
+        ? 'No provider key supplied. Pass --key, set ai-orb_PROVIDER_KEY, pipe it on stdin, or use an interactive terminal for hidden input.'
+        : 'No API key supplied. Pass --api-key or set ai-orb_API_KEY.',
     );
   }
   // Imported lazily, not statically: `node:readline/promises` only exists on
   // Node >=17.4, and a static import of it crashes the whole CLI at load time
-  // on older runtimes (#1283) — `npx freellmapi --help` died with
+  // on older runtimes (#1283) — `npx ai-orb --help` died with
   // ERR_UNKNOWN_BUILTIN_MODULE before main() or the engines check could say
   // anything useful. Deferring it means only the interactive key prompt needs
   // a modern Node; every other command degrades to the readable error below.
@@ -208,7 +208,7 @@ async function promptForKey(provider = false): Promise<string> {
   rl.on('SIGINT', cancel);
   rl.on('close', cancel);
   try {
-    const answer = rl.question(provider ? 'Provider API key: ' : 'FreeLLMAPI unified API key: ', {
+    const answer = rl.question(provider ? 'Provider API key: ' : 'ai-orb unified API key: ', {
       signal: controller.signal,
     });
     muted = true;
@@ -241,8 +241,8 @@ async function catalog(url: string, apiKey: string, availableOnly = true): Promi
       : undefined;
     const reason = cause ?? (error instanceof Error ? error.message : String(error));
     throw new Error(
-      `Could not reach the FreeLLMAPI gateway at ${rootUrl(url)} (${reason}). `
-      + 'Check that the server is running, or point the CLI at it with --url or FREELLMAPI_URL.',
+      `Could not reach the ai-orb gateway at ${rootUrl(url)} (${reason}). `
+      + 'Check that the server is running, or point the CLI at it with --url or ai-orb_URL.',
     );
   }
   if (!response.ok) {
@@ -309,7 +309,7 @@ export function resolvePinnedModel(
   // to be told which roster the verdict below came from.
   if (rosters.degradedReason) {
     warn(
-      `freellmapi: could not fetch the unfiltered model catalog (${rosters.degradedReason}). `
+      `ai-orb: could not fetch the unfiltered model catalog (${rosters.degradedReason}). `
       + `Checking '${requested}' against the available-only roster instead — a model that `
       + 'exists but is out of quota may be reported as unknown.\n',
     );
@@ -321,7 +321,7 @@ export function resolvePinnedModel(
   // we should make silently.
   if (resolved.unavailable) {
     warn(
-      `freellmapi: '${resolved.id}' is registered but not currently available `
+      `ai-orb: '${resolved.id}' is registered but not currently available `
       + '(out of quota, cooling down, or its key is disabled). Launching anyway.\n',
     );
   }
@@ -330,10 +330,10 @@ export function resolvePinnedModel(
 
 function help(): string {
   return [
-    'FreeLLMAPI coding-agent setup and provider key management',
+    'ai-orb coding-agent setup and provider key management',
     '',
     'Usage:',
-    '  freellmapi <command> [--url URL] [--api-key KEY] [--profile NAME] [--model ID] [--dry-run]',
+    '  ai-orb <command> [--url URL] [--api-key KEY] [--profile NAME] [--model ID] [--dry-run]',
     '',
     'Commands:',
     ...tools.map(tool => `  ${tool.command.padEnd(17)} ${tool.name}`),
@@ -345,12 +345,12 @@ function help(): string {
     '                    (both launch commands pass other arguments to the agent;',
     '                    put them after -- to pass a flag this CLI also uses, e.g. --model)',
     '  list              List supported coding agents',
-    '  mcp               Run the setup MCP server: your agent installs, links and tests FreeLLMAPI',
+    '  mcp               Run the setup MCP server: your agent installs, links and tests ai-orb',
     '  mcp-login         Save the unified API key for the MCP server (remote or older routers)',
     '  keys              Add, list, remove, or test provider keys (keys --help)',
     '',
     'Environment:',
-    '  FREELLMAPI_URL, FREELLMAPI_API_KEY, FREELLMAPI_DASHBOARD_TOKEN (keys only)',
+    '  ai-orb_URL, ai-orb_API_KEY, ai-orb_DASHBOARD_TOKEN (keys only)',
   ].join('\n');
 }
 
@@ -400,8 +400,8 @@ export async function applySetup(
     // A named profile is its own provider id; its run must not rewrite the
     // default provider's stored key.
     const providerId = options.profile === 'default'
-      ? 'freellmapi'
-      : `freellmapi-${options.profile.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`;
+      ? 'ai-orb'
+      : `ai-orb-${options.profile.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`;
     const note = credentialSyncNote(syncOpencodeCredential(
       opencodeDbPath(context.homeDir),
       apiKey,
@@ -435,11 +435,11 @@ async function setup(command: string, options: CliOptions): Promise<void> {
 }
 
 /** `setup-codex --undo`. Needs no gateway and no key: it must still work after
- *  FreeLLMAPI itself has been uninstalled. */
+ *  ai-orb itself has been uninstalled. */
 function undoCodex(options: CliOptions): number {
   const files = undoCodexSetup(codexHomeDir(os.homedir(), process.env.CODEX_HOME || undefined), options.dryRun);
   if (!files.some(file => file.changed)) {
-    process.stdout.write('Codex does not use FreeLLMAPI. Nothing to undo.\n');
+    process.stdout.write('Codex does not use ai-orb. Nothing to undo.\n');
     return 0;
   }
   for (const result of files) {
@@ -451,7 +451,7 @@ function undoCodex(options: CliOptions): number {
     process.stdout.write(`Updated ${result.path}\n`);
     if (result.backupPath) process.stdout.write(`Backup: ${result.backupPath}\n`);
   }
-  if (!options.dryRun) process.stdout.write('\nCodex no longer uses FreeLLMAPI. Restart Codex and the ChatGPT desktop app if they are open.\n');
+  if (!options.dryRun) process.stdout.write('\nCodex no longer uses ai-orb. Restart Codex and the ChatGPT desktop app if they are open.\n');
   return 0;
 }
 
@@ -518,7 +518,7 @@ export function claudeLaunchEnv(
     if (!fs.existsSync(directory)) {
       throw new Error(
         `Claude profile '${options.profile}' has no configuration directory at ${directory}. `
-        + `Create it with: freellmapi setup-claude --profile ${options.profile}`,
+        + `Create it with: ai-orb setup-claude --profile ${options.profile}`,
       );
     }
     env.CLAUDE_CONFIG_DIR = directory;
@@ -573,13 +573,13 @@ async function launchClaude(options: CliOptions): Promise<number> {
 
 export function codexArgs(url: string, selected: string): string[] {
   return [
-    '-c', 'model_provider="freellmapi"',
+    '-c', 'model_provider="ai-orb"',
     '-c', `model=${JSON.stringify(selected)}`,
-    '-c', 'model_providers.freellmapi.name="FreeLLMAPI"',
-    '-c', `model_providers.freellmapi.base_url=${JSON.stringify(`${rootUrl(url)}/v1`)}`,
-    '-c', 'model_providers.freellmapi.wire_api="responses"',
-    '-c', 'model_providers.freellmapi.env_key="FREELLMAPI_API_KEY"',
-    '-c', 'model_providers.freellmapi.requires_openai_auth=false',
+    '-c', 'model_providers.ai-orb.name="ai-orb"',
+    '-c', `model_providers.ai-orb.base_url=${JSON.stringify(`${rootUrl(url)}/v1`)}`,
+    '-c', 'model_providers.ai-orb.wire_api="responses"',
+    '-c', 'model_providers.ai-orb.env_key="ai-orb_API_KEY"',
+    '-c', 'model_providers.ai-orb.requires_openai_auth=false',
   ];
 }
 
@@ -590,7 +590,7 @@ async function launchCodex(options: CliOptions): Promise<number> {
     resolvePinnedModel(options.model, rosters)
     ?? resolveLaunchModel(undefined, rosters.available, rosters.full)
   ).id;
-  const env = { ...process.env, FREELLMAPI_API_KEY: apiKey };
+  const env = { ...process.env, ai-orb_API_KEY: apiKey };
   // The provider overrides first, then the user's arguments exactly as given.
   const args = [...codexArgs(options.url, selected), ...options.args];
   return runChild('codex', args, env);
@@ -665,7 +665,7 @@ export async function main(argv = process.argv.slice(2)): Promise<number> {
     const { runMcpServer } = await import('./mcp/server.js');
     await runMcpServer({
       // Only a URL the user gave; the default is a guess the server makes itself.
-      url: own.some(arg => arg.split('=', 1)[0] === '--url') || process.env.FREELLMAPI_URL ? options.url : undefined,
+      url: own.some(arg => arg.split('=', 1)[0] === '--url') || process.env.ai-orb_URL ? options.url : undefined,
       apiKey: options.apiKey,
       applySetup,
     });
@@ -698,19 +698,19 @@ export function unsupportedNodeVersion(
 ): string | null {
   if (!version || !Number.isFinite(major)) return null; // Non-Node runtimes: don't guess.
   if (major >= 20) return null;
-  return `freellmapi requires Node.js 20 or newer (found ${version}). Install one from https://nodejs.org and re-run.`;
+  return `ai-orb requires Node.js 20 or newer (found ${version}). Install one from https://nodejs.org and re-run.`;
 }
 
 if (isDirectExecution()) {
   const unsupported = unsupportedNodeVersion();
   if (unsupported) {
-    process.stderr.write(`freellmapi: ${unsupported}\n`);
+    process.stderr.write(`ai-orb: ${unsupported}\n`);
     process.exitCode = 1;
   } else {
     main().then(
       code => { process.exitCode = code; },
       error => {
-        process.stderr.write(`freellmapi: ${error instanceof Error ? error.message : String(error)}\n`);
+        process.stderr.write(`ai-orb: ${error instanceof Error ? error.message : String(error)}\n`);
         process.exitCode = 1;
       },
     );

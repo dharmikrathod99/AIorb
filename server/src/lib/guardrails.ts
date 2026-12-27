@@ -23,7 +23,7 @@
 //     further. The wall-clock retry budget remains the real time bound, so
 //     raising this only matters when hops fail fast.
 //
-// Ported from @coffcoe's fork (coffcoe/freellmapi@e5024d53) and adapted to the
+// Ported from @coffcoe's fork (coffcoe/ai-orb@e5024d53) and adapted to the
 // unified fallback loop: the original patched each surface's copy of the retry
 // loop; here the breaker is wired once in runFallbackLoop and the budget is a
 // shared pre-flight helper each surface renders in its own wire format.

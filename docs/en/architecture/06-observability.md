@@ -89,7 +89,7 @@ the cache. Streamed frames omit it (the header carries it there).
 
 `requests.caller` records the surface: today every inference path writes `http`
 (the OpenAI-compatible proxy, `/v1/responses`, `/v1/messages`, the Ollama and
-Gemini wires, fusion sub-calls, and `ask_freellmapi`). The MCP inference tool
+Gemini wires, fusion sub-calls, and `ask_ai-orb`). The MCP inference tool
 deliberately loops through the same local `/v1/chat/completions` route, so it
 inherits identical routing, fallback, cache, token accounting, and error
 handling instead of maintaining a second inference implementation. The other
@@ -135,7 +135,7 @@ One row per attempt:
 | `Bearer <token>` | `Bearer [redacted]` |
 | `x-api-key: <key>` | `x-api-key: [redacted-key]` |
 | `x-goog-api-key: <key>` | `x-goog-api-key: [redacted-key]` |
-| Known provider key prefixes (`sk-`, `gsk_`, `AIza…`, `hf_`, `freellmapi-`, …) | `[redacted-key]` |
+| Known provider key prefixes (`sk-`, `gsk_`, `AIza…`, `hf_`, `ai-orb-`, …) | `[redacted-key]` |
 | `api_key=`, `token=`, `secret=`, `password=`, `encryption_key=`, … in query strings, env dumps and JSON bodies | `<name>=[redacted-key]` |
 | JWTs, dotted composite keys, 32+ character alphanumeric runs | `[redacted-token]` |
 

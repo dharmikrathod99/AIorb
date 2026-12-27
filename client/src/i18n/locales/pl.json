@@ -60,7 +60,7 @@
     "emailChanged": "E-mail został zmieniony.",
     "passwordReset": "Hasło zresetowane. Zaloguj się ponownie.",
     "resetCodeDockerHint": "Serwer działa w kontenerze Docker? Kod znajduje się w logu kontenera: docker logs <container>.",
-    "desktopSessionFailed": "Panel nie mógł zalogować się do lokalnego serwera. Zamknij FreeLLMAPI i otwórz go ponownie.",
+    "desktopSessionFailed": "Panel nie mógł zalogować się do lokalnego serwera. Zamknij ai-orb i otwórz go ponownie.",
     "signInWithSso": "Zaloguj się przez {provider}",
     "orContinueWithPassword": "lub kontynuuj przez e-mail",
     "reverifyWithSso": "Potwierdź ponownie przez {provider}",
@@ -123,7 +123,7 @@
     "sectionPreview": "Podgląd",
     "generalDescription": "Język i wygląd tego panelu.",
     "startAtLogin": "Uruchamiaj przy starcie systemu",
-    "startAtLoginHelp": "Automatycznie uruchamiaj FreeLLMAPI po zalogowaniu się do komputera.",
+    "startAtLoginHelp": "Automatycznie uruchamiaj ai-orb po zalogowaniu się do komputera.",
     "advancedDescription": "Progi i zabezpieczenia potoku kompresji.",
     "compressionTitle": "Kompresja promptów",
     "compressionDescription": "Zmniejszaj rozmiar żądań przed routingiem, zachowując kod, błędy, ścieżki, liczby i definicje narzędzi.",
@@ -175,14 +175,14 @@
     "notGitInstall": "Ta instalacja nie zawiera informacji o commicie.",
     "checkFailed": "Nie udało się sprawdzić dostępności aktualizacji.",
     "autoUpdateCheck": "Automatyczne sprawdzanie aktualizacji",
-    "restartAfterUpdate": "Uruchom ponownie FreeLLMAPI po zakończeniu kompilacji.",
+    "restartAfterUpdate": "Uruchom ponownie ai-orb po zakończeniu kompilacji.",
     "downloadUpdate": "Pobierz aktualizację",
     "downloadingUpdate": "Pobieranie… {percent}%",
     "restartToUpdate": "Uruchom ponownie, aby zaktualizować",
-    "updateReadyHint": "Pobrano. FreeLLMAPI tworzy kopię zapasową danych, uruchamia się ponownie i otwiera nową wersję.",
+    "updateReadyHint": "Pobrano. ai-orb tworzy kopię zapasową danych, uruchamia się ponownie i otwiera nową wersję.",
     "updateInstallFailed": "Nie udało się zainstalować aktualizacji.",
     "updateNow": "Aktualizuj teraz",
-    "updatingContainer": "Pobieranie nowego obrazu i ponowne uruchamianie. Strona odświeży się, gdy FreeLLMAPI wróci.",
+    "updatingContainer": "Pobieranie nowego obrazu i ponowne uruchamianie. Strona odświeży się, gdy ai-orb wróci.",
     "updateNowFailed": "Aktualizator nie przyjął żądania. Sprawdź, czy kontener watchtower działa.",
     "injectSystemDate": "System date in prompt",
     "injectSystemDateHelp": "Prepend today’s UTC date (YYYY-MM-DD) to the system prompt so models query web search for current information. Skipped if the caller already includes a date. Off or Web search is recommended to preserve prompt caching.",
@@ -216,7 +216,7 @@
     "monthlyTokenBudget": "Miesięczny budżet tokenów",
     "remaining": "pozostałe",
     "used": "używany",
-    "usedScopeHint": "Żądania czatu od początku tego miesiąca kalendarzowego, tylko dla modeli z opublikowanym miesięcznym limitem. Wszystkie modele razem zużyły {total}. Ruch wysyłany do dostawcy poza FreeLLMAPI nie jest liczony.",
+    "usedScopeHint": "Żądania czatu od początku tego miesiąca kalendarzowego, tylko dla modeli z opublikowanym miesięcznym limitem. Wszystkie modele razem zużyły {total}. Ruch wysyłany do dostawcy poza ai-orb nie jest liczony.",
     "legendRemainingTitle": "Pozostało / budżet miesięczny dla {name} ({platform})",
     "noPublishedQuota": "+{count} bez opublikowanego limitu",
     "noPublishedQuotaTitle": "Te modele nie mają udokumentowanego miesięcznego budżetu tokenów, więc nie ma czego pokazać jako pozostałe.",
@@ -946,13 +946,13 @@
     "wrapped": {
       "button": "Wrapped 2026",
       "new": "NOWOŚĆ",
-      "title": "FreeLLMAPI Wrapped",
+      "title": "ai-orb Wrapped",
       "retry": "Ponów",
       "error": "Nie udało się wczytać podsumowania Wrapped.",
       "emptyTitle": "Brak aktywności",
       "video": {
         "heading": "Utwórz swój Wrapped {year}",
-        "intro": "Krótkie wideo i zdjęcia z Twojego roku, z muzyką. Nasz serwer je tworzy i daje Ci prywatny link w freellmapi.co. Trwa to kilka minut.",
+        "intro": "Krótkie wideo i zdjęcia z Twojego roku, z muzyką. Nasz serwer je tworzy i daje Ci prywatny link w ai-orb.co. Trwa to kilka minut.",
         "sendTotals": "Łączna liczba zapytań i tokenów",
         "sendDaily": "Zapytania dziennie",
         "sendTop": "Top 5 modeli i dostawców",
@@ -1323,7 +1323,7 @@
     "endpoint": "Punkt końcowy",
     "documentation": "Dokumentacja",
     "connect": {
-      "button": "Połącz z FreeLLMAPI",
+      "button": "Połącz z ai-orb",
       "details": "Szczegóły konfiguracji",
       "gateway": "Lokalna brama",
       "saved": "Zapisano konfigurację",
@@ -1339,7 +1339,7 @@
       "all": "Agenci",
       "find": "Search",
       "cursor": "Edytor pisany pod AI; działa przez chmurę Cursora, więc potrzebuje publicznego adresu URL.",
-      "shared": "Aplikacja ChatGPT na komputer używa tych samych ustawień, więc też przełączy się na FreeLLMAPI. Możesz to tutaj cofnąć w każdej chwili.",
+      "shared": "Aplikacja ChatGPT na komputer używa tych samych ustawień, więc też przełączy się na ai-orb. Możesz to tutaj cofnąć w każdej chwili.",
       "undone": "Przywrócono poprzednie ustawienia. Uruchom ponownie {name} i aplikację ChatGPT na komputer, jeśli są otwarte."
     },
     "descriptions": {
@@ -1371,7 +1371,7 @@
   "update": {
     "available": "New version available",
     "dismiss": "Dismiss",
-    "newBuild": "Zainstalowano nowszą wersję FreeLLMAPI.",
+    "newBuild": "Zainstalowano nowszą wersję ai-orb.",
     "reload": "Odśwież"
   },
   "freeTier": {
@@ -1457,7 +1457,7 @@
     "storeDetail": "Nie używaj instalatora .exe. Instaluje on drugą aplikację z osobnymi danymi.",
     "openStore": "Otwórz Store",
     "checksOffTitle": "Sprawdzanie aktualizacji jest wyłączone",
-    "checksOffDetail": "Serwer ustawia FREELLMAPI_UPDATE_CHECK=off.",
+    "checksOffDetail": "Serwer ustawia ai-orb_UPDATE_CHECK=off.",
     "checksOffSwitch": "Wyłączone przez ustawienie serwera."
   },
   "search": {
@@ -1542,7 +1542,7 @@
   },
   "agentLink": {
     "title": "Połącz agenta",
-    "body": "{client} na tym komputerze chce korzystać z Twojego routera FreeLLMAPI.",
+    "body": "{client} na tym komputerze chce korzystać z Twojego routera ai-orb.",
     "code": "Sprawdź, czy Twój agent pokazuje ten sam kod:",
     "access": "Po zatwierdzeniu otrzyma Twój ujednolicony klucz API, a serwer MCP zostanie włączony. Nie widzi Twoich kluczy dostawców.",
     "approve": "Zatwierdź",

@@ -60,7 +60,7 @@
     "emailChanged": "Имейлът е сменен.",
     "passwordReset": "Паролата е нулирана. Влезте отново.",
     "resetCodeDockerHint": "Работите в Docker? Кодът е в лога на контейнера: docker logs <container>.",
-    "desktopSessionFailed": "Таблото не успя да влезе в локалния сървър. Затворете FreeLLMAPI и го отворете отново.",
+    "desktopSessionFailed": "Таблото не успя да влезе в локалния сървър. Затворете ai-orb и го отворете отново.",
     "signInWithSso": "Sign in with {provider}",
     "orContinueWithPassword": "or continue with email",
     "reverifyWithSso": "Re-verify with {provider}",
@@ -123,7 +123,7 @@
     "sectionPreview": "Преглед",
     "generalDescription": "Език и външен вид на този панел.",
     "startAtLogin": "Стартиране при стартиране на системата",
-    "startAtLoginHelp": "Автоматично стартирайте FreeLLMAPI при влизане в компютъра си.",
+    "startAtLoginHelp": "Автоматично стартирайте ai-orb при влизане в компютъра си.",
     "advancedDescription": "Прагове и предпазители на веригата за компресия.",
     "compressionTitle": "Компресия на промпта",
     "compressionDescription": "Намалете размера на заявката преди маршрутизиране, като запазите код, грешки, пътища, числа и дефиниции на инструменти.",
@@ -175,14 +175,14 @@
     "notGitInstall": "Тази инсталация не съдържа информация за commit.",
     "checkFailed": "Актуализациите не можаха да бъдат проверени.",
     "autoUpdateCheck": "Автоматична проверка за актуализации",
-    "restartAfterUpdate": "Рестартирайте FreeLLMAPI след завършване на компилацията.",
+    "restartAfterUpdate": "Рестартирайте ai-orb след завършване на компилацията.",
     "downloadUpdate": "Изтегли актуализацията",
     "downloadingUpdate": "Изтегляне… {percent}%",
     "restartToUpdate": "Рестартирай за актуализиране",
-    "updateReadyHint": "Изтеглено. FreeLLMAPI архивира данните ви, рестартира и отваря новата версия.",
+    "updateReadyHint": "Изтеглено. ai-orb архивира данните ви, рестартира и отваря новата версия.",
     "updateInstallFailed": "Актуализацията не можа да се инсталира.",
     "updateNow": "Актуализирай сега",
-    "updatingContainer": "Изтегля се новият образ и се рестартира. Страницата ще се презареди, когато FreeLLMAPI се върне.",
+    "updatingContainer": "Изтегля се новият образ и се рестартира. Страницата ще се презареди, когато ai-orb се върне.",
     "updateNowFailed": "Актуализаторът не прие заявката. Проверете дали контейнерът watchtower работи.",
     "injectSystemDate": "System date in prompt",
     "injectSystemDateHelp": "Prepend today’s UTC date (YYYY-MM-DD) to the system prompt so models query web search for current information. Skipped if the caller already includes a date. Off or Web search is recommended to preserve prompt caching.",
@@ -216,7 +216,7 @@
     "monthlyTokenBudget": "Месечен бюджет за жетони",
     "remaining": "Останали",
     "used": "Употребявана",
-    "usedScopeHint": "Заявки за чат от началото на този календарен месец, само за модели с публикувана месечна квота. Всички модели заедно са използвали {total}. Трафикът, който изпращате до доставчик извън FreeLLMAPI, не се отчита.",
+    "usedScopeHint": "Заявки за чат от началото на този календарен месец, само за модели с публикувана месечна квота. Всички модели заедно са използвали {total}. Трафикът, който изпращате до доставчик извън ai-orb, не се отчита.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -946,13 +946,13 @@
     "wrapped": {
       "button": "Wrapped 2026",
       "new": "НОВО",
-      "title": "FreeLLMAPI Wrapped",
+      "title": "ai-orb Wrapped",
       "retry": "Опитай пак",
       "error": "Обобщението Wrapped не можа да се зареди.",
       "emptyTitle": "Все още няма активност",
       "video": {
         "heading": "Създайте своя Wrapped {year}",
-        "intro": "Кратко видео и снимки от вашата година, с музика. Нашият сървър го създава и ви дава личен линк във freellmapi.co. Отнема няколко минути.",
+        "intro": "Кратко видео и снимки от вашата година, с музика. Нашият сървър го създава и ви дава личен линк във ai-orb.co. Отнема няколко минути.",
         "sendTotals": "Общо заявки и токени",
         "sendDaily": "Заявки на ден",
         "sendTop": "Топ 5 модела и доставчици",
@@ -1323,7 +1323,7 @@
     "endpoint": "Крайна точка",
     "documentation": "Документация",
     "connect": {
-      "button": "Свързване с FreeLLMAPI",
+      "button": "Свързване с ai-orb",
       "details": "Подробности за настройката",
       "gateway": "Локален шлюз",
       "saved": "Конфигурацията е запазена",
@@ -1339,7 +1339,7 @@
       "all": "Агенти",
       "find": "Search",
       "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
-      "shared": "Настолното приложение ChatGPT използва същите настройки, затова и то преминава към FreeLLMAPI. Можете да отмените това тук по всяко време.",
+      "shared": "Настолното приложение ChatGPT използва същите настройки, затова и то преминава към ai-orb. Можете да отмените това тук по всяко време.",
       "undone": "Предишните ви настройки са върнати. Рестартирайте {name} и настолното приложение ChatGPT, ако са отворени."
     },
     "descriptions": {
@@ -1371,7 +1371,7 @@
   "update": {
     "available": "New version available",
     "dismiss": "Dismiss",
-    "newBuild": "Инсталирана е по-нова версия на FreeLLMAPI.",
+    "newBuild": "Инсталирана е по-нова версия на ai-orb.",
     "reload": "Презареди"
   },
   "freeTier": {
@@ -1457,7 +1457,7 @@
     "storeDetail": "Не използвайте инсталатора .exe. Той инсталира второ приложение с отделни данни.",
     "openStore": "Отвори Store",
     "checksOffTitle": "Проверката за актуализации е изключена",
-    "checksOffDetail": "Сървърът задава FREELLMAPI_UPDATE_CHECK=off.",
+    "checksOffDetail": "Сървърът задава ai-orb_UPDATE_CHECK=off.",
     "checksOffSwitch": "Изключено от настройката на сървъра."
   },
   "search": {
@@ -1542,7 +1542,7 @@
   },
   "agentLink": {
     "title": "Свързване на агент",
-    "body": "{client} на този компютър иска да използва вашия рутер FreeLLMAPI.",
+    "body": "{client} на този компютър иска да използва вашия рутер ai-orb.",
     "code": "Проверете дали агентът ви показва същия код:",
     "access": "Одобрението му дава вашия единен API ключ и включва MCP сървъра. Той не може да вижда ключовете ви за доставчици.",
     "approve": "Одобряване",

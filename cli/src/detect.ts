@@ -69,14 +69,14 @@ export function clientNotes(client: DetectedClient | undefined): string[] {
   }
   if (client.kind === 'desktop') {
     return [
-      `ChatGPT desktop app detected at ${client.desktopPath}. It reads the same settings as the Codex CLI, so it uses FreeLLMAPI too after a restart.`,
+      `ChatGPT desktop app detected at ${client.desktopPath}. It reads the same settings as the Codex CLI, so it uses ai-orb too after a restart.`,
       'The generated configuration targets the Codex CLI — install it with: npm install -g @openai/codex',
     ];
   }
   if (client.kind === 'both') {
     return [
       `Codex CLI detected at ${client.cliPath}; the configuration above applies to it.`,
-      'The ChatGPT desktop app reads the same settings, so it uses FreeLLMAPI too after a restart.',
+      'The ChatGPT desktop app reads the same settings, so it uses ai-orb too after a restart.',
     ];
   }
   return [`Codex CLI detected at ${client.cliPath}; the configuration above applies to it.`];

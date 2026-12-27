@@ -8,8 +8,8 @@ import { getSavedProxyRateLimit, proxyRateLimitSchema, saveProxyRateLimit } from
 import { loadConfig } from '../lib/config.js';
 import { passesReauth } from '../lib/reauth.js';
 import { assessProxyUrl } from '../lib/url-guard.js';
-import type { Platform } from '@freellmapi/shared/types.js';
-import type { ProxyMode } from '@freellmapi/shared/types.js';
+import type { Platform } from '@ai-orb/shared/types.js';
+import type { ProxyMode } from '@ai-orb/shared/types.js';
 import { getSavedFusionConfig, setSavedFusionConfig, savedFusionConfigSchema, getFusionMaxK } from '../services/fusion.js';
 import { isUnifyEnabled, setUnifyEnabled, getUnifyOverrides, setUnifyOverrides, unifyOverridesSchema } from '../services/model-groups.js';
 import { getClaudeModelMap, refusesUnmappedClaudeNames, setClaudeModelMap, setRefusesUnmappedClaudeNames } from '../services/anthropic-map.js';
@@ -112,7 +112,7 @@ settingsRouter.put('/models-ready-only', (req: Request, res: Response) => {
 
 // Opt-in graceful mid-stream close for /v1/chat/completions (#2370). Off
 // unless the operator turns it on: see lib/graceful-midstream.ts. A stored
-// value wins over FREELLMAPI_GRACEFUL_MIDSTREAM_CLOSE, so the desktop app,
+// value wins over ai-orb_GRACEFUL_MIDSTREAM_CLOSE, so the desktop app,
 // which inherits no shell environment, can still turn it on.
 const gracefulMidstreamCloseSchema = z.object({ enabled: z.boolean() }).strict();
 

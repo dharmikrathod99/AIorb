@@ -2,7 +2,7 @@
 // purpose: a new user needs three to five keys, and the dashboard lists all the
 // others. Every `url` must match the dashboard's (providers.test.ts checks).
 // The notes repeat what each provider says about its free tier; see
-// https://freellmapi.co/free-llm-api-no-credit-card for the sources.
+// https://ai-orb.co/free-llm-api-no-credit-card for the sources.
 
 export interface SuggestedProvider {
   platform: string;

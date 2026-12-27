@@ -1,4 +1,4 @@
-import type { ModelListRow } from '@freellmapi/shared/types.js';
+import type { ModelListRow } from '@ai-orb/shared/types.js';
 import { getDb, getSetting, setSetting } from '../db/index.js';
 import { isUnifyEnabled, getModelGroups } from './model-groups.js';
 import { CONTEXT_WINDOW_SAFETY_FACTOR, hasUsableKeyForModel, resolveRoutingChain, routableKeyIdsForModel, withWalkReads } from './router.js';
@@ -240,7 +240,7 @@ export function agentContextWindow(
  * This is NOT what `auto` advertises as `context_window` (#1717 chose the
  * upper median, so sessions stay where most of the pool can serve them); it
  * is the opt-in ceiling a client may size to when the user asks for the
- * largest window (`freellmapi setup-claude --context-window max`). Null when
+ * largest window (`ai-orb setup-claude --context-window max`). Null when
  * nothing qualifies.
  */
 export function autoMaxContextWindow(): number | null {
@@ -320,7 +320,7 @@ function listModels(): ModelListing {
       allListed.push({
         id: g.canonicalId,
         name: g.groupLabel,
-        ownedBy: 'freellmapi',
+        ownedBy: 'ai-orb',
         available,
         enabled: 1,
         contextWindow: advertisedContextWindow(servableContextWindow(infos.map(i => i.context_window))),

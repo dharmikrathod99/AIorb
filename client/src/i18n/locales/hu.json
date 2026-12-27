@@ -60,7 +60,7 @@
     "emailChanged": "Az e-mail-cím módosult.",
     "passwordReset": "A jelszó visszaállt. Jelentkezzen be.",
     "resetCodeDockerHint": "Docker alatt fut? A kód a konténer naplójában található: docker logs <container>.",
-    "desktopSessionFailed": "Az irányítópult nem tudott bejelentkezni a helyi szerverre. Lépjen ki a FreeLLMAPI alkalmazásból, és nyissa meg újra.",
+    "desktopSessionFailed": "Az irányítópult nem tudott bejelentkezni a helyi szerverre. Lépjen ki a ai-orb alkalmazásból, és nyissa meg újra.",
     "signInWithSso": "Sign in with {provider}",
     "orContinueWithPassword": "or continue with email",
     "reverifyWithSso": "Re-verify with {provider}",
@@ -123,7 +123,7 @@
     "sectionPreview": "Előnézet",
     "generalDescription": "A vezérlőpult nyelve és megjelenése.",
     "startAtLogin": "Indítás rendszerindításkor",
-    "startAtLoginHelp": "Automatikusan indítsa el a FreeLLMAPI-t, amikor bejelentkezik a számítógépére.",
+    "startAtLoginHelp": "Automatikusan indítsa el a ai-orb-t, amikor bejelentkezik a számítógépére.",
     "advancedDescription": "A tömörítési folyamat küszöbértékei és biztonsági kapcsolói.",
     "compressionTitle": "Prompt-tömörítés",
     "compressionDescription": "Csökkenti a kérés méretét az útválasztás előtt, megőrizve a kódot, a hibákat, az elérési utakat, a számokat és az eszközdefiníciókat.",
@@ -175,14 +175,14 @@
     "notGitInstall": "Ez a telepítés nem tartalmaz commitinformációkat.",
     "checkFailed": "Nem sikerült ellenőrizni a frissítéseket.",
     "autoUpdateCheck": "Automatikus frissítésellenőrzés",
-    "restartAfterUpdate": "A build befejezése után indítsa újra a FreeLLMAPI-t.",
+    "restartAfterUpdate": "A build befejezése után indítsa újra a ai-orb-t.",
     "downloadUpdate": "Frissítés letöltése",
     "downloadingUpdate": "Letöltés… {percent}%",
     "restartToUpdate": "Újraindítás a frissítéshez",
-    "updateReadyHint": "Letöltve. A FreeLLMAPI biztonsági mentést készít az adatairól, újraindul, és megnyitja az új verziót.",
+    "updateReadyHint": "Letöltve. A ai-orb biztonsági mentést készít az adatairól, újraindul, és megnyitja az új verziót.",
     "updateInstallFailed": "A frissítést nem sikerült telepíteni.",
     "updateNow": "Frissítés most",
-    "updatingContainer": "Az új image letöltése és újraindítás. Az oldal újratöltődik, amikor a FreeLLMAPI visszatér.",
+    "updatingContainer": "Az új image letöltése és újraindítás. Az oldal újratöltődik, amikor a ai-orb visszatér.",
     "updateNowFailed": "A frissítő nem fogadta el a kérést. Ellenőrizze, hogy fut-e a watchtower konténer.",
     "injectSystemDate": "System date in prompt",
     "injectSystemDateHelp": "Prepend today’s UTC date (YYYY-MM-DD) to the system prompt so models query web search for current information. Skipped if the caller already includes a date. Off or Web search is recommended to preserve prompt caching.",
@@ -216,7 +216,7 @@
     "monthlyTokenBudget": "Havi token költségvetés",
     "remaining": "Maradék",
     "used": "Használt",
-    "usedScopeHint": "Csevegési kérések e naptári hónap eleje óta, csak a közzétett havi kvótával rendelkező modelleken. Az összes modell együtt {total} tokent használt. A FreeLLMAPI-n kívül a szolgáltatónak küldött forgalom nem számít bele.",
+    "usedScopeHint": "Csevegési kérések e naptári hónap eleje óta, csak a közzétett havi kvótával rendelkező modelleken. Az összes modell együtt {total} tokent használt. A ai-orb-n kívül a szolgáltatónak küldött forgalom nem számít bele.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -946,13 +946,13 @@
     "wrapped": {
       "button": "2026 Wrapped",
       "new": "ÚJ",
-      "title": "FreeLLMAPI Wrapped",
+      "title": "ai-orb Wrapped",
       "retry": "Újra",
       "error": "Nem sikerült betölteni a Wrapped összefoglalót.",
       "emptyTitle": "Még nincs aktivitás",
       "video": {
         "heading": "Készítsd el a {year}-es Wrappedet",
-        "intro": "Rövid videó és fotók az évedről, zenével. A szerverünk elkészíti, és ad egy privát linket a freellmapi.co oldalon. Néhány percig tart.",
+        "intro": "Rövid videó és fotók az évedről, zenével. A szerverünk elkészíti, és ad egy privát linket a ai-orb.co oldalon. Néhány percig tart.",
         "sendTotals": "Kérések és tokenek összesen",
         "sendDaily": "Kérések naponta",
         "sendTop": "Top 5 modell és szolgáltató",
@@ -1323,7 +1323,7 @@
     "endpoint": "Végpont",
     "documentation": "Dokumentáció",
     "connect": {
-      "button": "Kapcsolódás a FreeLLMAPI-hoz",
+      "button": "Kapcsolódás a ai-orb-hoz",
       "details": "Beállítás részletei",
       "gateway": "Helyi átjáró",
       "saved": "Beállítások mentve",
@@ -1339,7 +1339,7 @@
       "all": "Ügynökök",
       "find": "Search",
       "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
-      "shared": "A ChatGPT asztali alkalmazás ugyanezeket a beállításokat használja, ezért az is átvált a FreeLLMAPI-ra. Ezt itt bármikor visszavonhatod.",
+      "shared": "A ChatGPT asztali alkalmazás ugyanezeket a beállításokat használja, ezért az is átvált a ai-orb-ra. Ezt itt bármikor visszavonhatod.",
       "undone": "A korábbi beállításaid visszaálltak. Indítsd újra a(z) {name} és a ChatGPT asztali alkalmazást, ha nyitva vannak."
     },
     "descriptions": {
@@ -1371,7 +1371,7 @@
   "update": {
     "available": "New version available",
     "dismiss": "Dismiss",
-    "newBuild": "A FreeLLMAPI újabb verziója van telepítve.",
+    "newBuild": "A ai-orb újabb verziója van telepítve.",
     "reload": "Újratöltés"
   },
   "freeTier": {
@@ -1457,7 +1457,7 @@
     "storeDetail": "Ne használja a telepítő .exe fájlt. Egy második alkalmazást telepít külön adatokkal.",
     "openStore": "Store megnyitása",
     "checksOffTitle": "A frissítések keresése ki van kapcsolva",
-    "checksOffDetail": "A szerver beállítása FREELLMAPI_UPDATE_CHECK=off.",
+    "checksOffDetail": "A szerver beállítása ai-orb_UPDATE_CHECK=off.",
     "checksOffSwitch": "A szerver beállítása kikapcsolta."
   },
   "search": {
@@ -1542,7 +1542,7 @@
   },
   "agentLink": {
     "title": "Ügynök csatlakoztatása",
-    "body": "A(z) {client} ezen a számítógépen használni szeretné a FreeLLMAPI routerét.",
+    "body": "A(z) {client} ezen a számítógépen használni szeretné a ai-orb routerét.",
     "code": "Ellenőrizze, hogy az ügynöke ugyanezt a kódot mutatja-e:",
     "access": "A jóváhagyással megkapja az egységes API-kulcsát, és bekapcsol az MCP-kiszolgáló. A szolgáltatói kulcsait nem láthatja.",
     "approve": "Jóváhagyás",

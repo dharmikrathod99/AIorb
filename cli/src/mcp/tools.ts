@@ -18,7 +18,7 @@ export interface SetupOptions {
 }
 
 export interface McpOptions {
-  /** Set only when the user chose a router (--url or FREELLMAPI_URL). */
+  /** Set only when the user chose a router (--url or ai-orb_URL). */
   url?: string;
   apiKey?: string;
   applySetup(command: string, options: SetupOptions, apiKey: string, warn?: (message: string) => void):
@@ -42,10 +42,10 @@ export interface Tool {
   run(args: Record<string, unknown>): Promise<unknown>;
 }
 
-const CATALOG_META_URL = 'https://api.freellmapi.co/v1/meta';
-const PRICING_URL = 'https://freellmapi.co/pricing?utm_source=mcp&utm_medium=setup_mcp&utm_campaign=premium';
-const DOCS_URL = 'https://freellmapi.co/mcp';
-const RELEASES_URL = 'https://github.com/tashfeenahmed/freellmapi/releases/latest';
+const CATALOG_META_URL = 'https://api.ai-orb.co/v1/meta';
+const PRICING_URL = 'https://ai-orb.co/pricing?utm_source=mcp&utm_medium=setup_mcp&utm_campaign=premium';
+const DOCS_URL = 'https://ai-orb.co/mcp';
+const RELEASES_URL = 'https://github.com/tashfeenahmed/ai-orb/releases/latest';
 const MS_STORE_URL = 'https://apps.microsoft.com/detail/9PBN6G8K2B7F';
 /** Enough keys that one provider's limit does not stop the user. */
 const GOOD_KEY_COUNT = 3;
@@ -76,7 +76,7 @@ export function createTools(deps: Deps, clientName: () => string): Record<string
 
   async function requireRouter(): Promise<string> {
     const root = await findRouter();
-    if (!root) throw new Error(`No running FreeLLMAPI router found${chosenUrl ? ` at ${chosenUrl}` : ''}. Call setup_status for the next step.`);
+    if (!root) throw new Error(`No running ai-orb router found${chosenUrl ? ` at ${chosenUrl}` : ''}. Call setup_status for the next step.`);
     return root;
   }
 
@@ -149,7 +149,7 @@ export function createTools(deps: Deps, clientName: () => string): Record<string
             ? 'The installer failed. Read install.log, fix the cause with the user, then call install_router again.'
             : chosenUrl
               ? `Nothing answers at ${chosenUrl}, the address in this MCP server's settings. Ask the user to start that router or correct the address.`
-              : 'FreeLLMAPI is not running on this computer. Ask the user whether it is already installed: if so, ask them to start it. If not, call install_router.',
+              : 'ai-orb is not running on this computer. Ask the user whether it is already installed: if so, ask them to start it. If not, call install_router.',
       };
     }
 
@@ -196,7 +196,7 @@ export function createTools(deps: Deps, clientName: () => string): Record<string
           ? `The user has not added a provider key yet. ${usable.length ? 'A few shared models already answer, but the better ones need a key. ' : ''}Call suggest_providers and help them add the first one.`
           : own.length < GOOD_KEY_COUNT
             ? `The user has keys for ${own.length} provider${own.length === 1 ? '' : 's'}. Call test_router if that is not done yet. Then offer to add more with suggest_providers: with ${GOOD_KEY_COUNT} or more, requests keep going when one provider reaches its limit.`
-            : 'Setup is complete. Call test_router if that is not done yet. ask_freellmapi sends work to the free models. connect_agent can make them the main model of a coding agent, only if the user asks.',
+            : 'Setup is complete. Call test_router if that is not done yet. ask_ai-orb sends work to the free models. connect_agent can make them the main model of a coding agent, only if the user asks.',
     };
   }
 
@@ -205,7 +205,7 @@ export function createTools(deps: Deps, clientName: () => string): Record<string
     // Running the Docker installer again is also how a Docker install updates.
     const installed = args.method === 'docker' ? system.dockerInstall() : undefined;
     if (running && running !== `http://127.0.0.1:${installed?.port}`) {
-      return { already_running: running, next_step: 'FreeLLMAPI is already running. Call setup_status.' };
+      return { already_running: running, next_step: 'ai-orb is already running. Call setup_status.' };
     }
     if (job?.state === 'running') return { install: { state: 'running', log: job.log }, next_step: 'The installer is already running. Call setup_status.' };
 
@@ -249,8 +249,8 @@ export function createTools(deps: Deps, clientName: () => string): Record<string
           `It updates the existing Docker install on port ${port} to the newest version. Settings, keys and history stay. Requests fail for a few seconds while it restarts.`,
         ] : [
           `Download the installer from ${INSTALLER_URL} and run it.`,
-          'It creates the folder freellmapi in the home folder, with a settings file and a new encryption key.',
-          `It downloads the image ghcr.io/tashfeenahmed/freellmapi and starts it on http://127.0.0.1:${port}, reachable only from this computer.`,
+          'It creates the folder ai-orb in the home folder, with a settings file and a new encryption key.',
+          `It downloads the image ghcr.io/tashfeenahmed/ai-orb and starts it on http://127.0.0.1:${port}, reachable only from this computer.`,
         ],
         next_step: 'Tell the user what will happen. If they agree, call again with confirm: true and the same port.',
       };
@@ -261,7 +261,7 @@ export function createTools(deps: Deps, clientName: () => string): Record<string
 
   async function linkRouter(): Promise<unknown> {
     const root = await requireRouter();
-    const byHand = `The user can link by hand instead, in their own terminal: npx freellmapi mcp-login --url ${root}   It asks for the unified API key (dashboard, Keys, API key tab) without showing it. Do not ask for the key in the chat.`;
+    const byHand = `The user can link by hand instead, in their own terminal: npx ai-orb mcp-login --url ${root}   It asks for the unified API key (dashboard, Keys, API key tab) without showing it. Do not ask for the key in the chat.`;
     const request = await startLink(root, clientName(), fetchImpl);
     if (!request) {
       return { linked: false, problem: 'This router is an older version that cannot approve links.', next_step: `Suggest an update: with Docker, call install_router with method "docker"; the desktop app updates from its tray menu. ${byHand}` };
@@ -331,7 +331,7 @@ export function createTools(deps: Deps, clientName: () => string): Record<string
     }
     let reply: any;
     try {
-      reply = await router('ask_freellmapi', { prompt: 'Reply with one short sentence that says you are ready.', model, timeout_ms: 45_000 }, 50_000);
+      reply = await router('ask_ai-orb', { prompt: 'Reply with one short sentence that says you are ready.', model, timeout_ms: 45_000 }, 50_000);
     } catch (error) {
       if (error instanceof GatewayError && error.reason !== 'failed') throw error;
       return {
@@ -388,15 +388,15 @@ export function createTools(deps: Deps, clientName: () => string): Record<string
         : !changed.length
           ? `${agent.name} already uses this router.`
           : confirmed
-            ? `Done. New ${agent.name} sessions use FreeLLMAPI. The backups restore the old settings.`
-            : `This makes FreeLLMAPI the main model source of ${agent.name}, so free models answer instead of its current ones. Existing settings are kept and backed up. Tell the user, and call again with confirm: true only if they agree.`,
+            ? `Done. New ${agent.name} sessions use ai-orb. The backups restore the old settings.`
+            : `This makes ai-orb the main model source of ${agent.name}, so free models answer instead of its current ones. Existing settings are kept and backed up. Tell the user, and call again with confirm: true only if they agree.`,
     };
   }
 
   async function askModel(args: Record<string, unknown>): Promise<unknown> {
     try {
       const timeout = typeof args.timeout_ms === 'number' ? args.timeout_ms : 300_000;
-      return await router('ask_freellmapi', args, timeout + 10_000);
+      return await router('ask_ai-orb', args, timeout + 10_000);
     } catch (error) {
       if (error instanceof GatewayError && text(args.model) && /model/i.test(error.message) && /unknown|not found|no such|does not exist|isn't|not (?:a |in )/i.test(error.message)) {
         throw new Error(`${error.message}\nUse list_models to see what this router has. If the model is very new, premium_info explains when new models arrive.`);
@@ -428,15 +428,15 @@ export function createTools(deps: Deps, clientName: () => string): Record<string
 
   return {
     setup_status: {
-      title: 'Check FreeLLMAPI setup',
-      description: 'Start here, and call it after each step. Shows whether the FreeLLMAPI router runs, whether this agent is linked, which providers have keys, and the next step. Waits up to 40 seconds for a pending approval or installation.',
+      title: 'Check ai-orb setup',
+      description: 'Start here, and call it after each step. Shows whether the ai-orb router runs, whether this agent is linked, which providers have keys, and the next step. Waits up to 40 seconds for a pending approval or installation.',
       inputSchema: none,
       annotations: READ_ONLY,
       run: status,
     },
     install_router: {
-      title: 'Install FreeLLMAPI',
-      description: 'Install the FreeLLMAPI router on this computer. Without a method it checks the computer and recommends one. Without confirm it only says what it would do. Method "docker" on an existing Docker install updates it.',
+      title: 'Install ai-orb',
+      description: 'Install the ai-orb router on this computer. Without a method it checks the computer and recommends one. Without confirm it only says what it would do. Method "docker" on an existing Docker install updates it.',
       inputSchema: {
         type: 'object', additionalProperties: false,
         properties: {
@@ -449,7 +449,7 @@ export function createTools(deps: Deps, clientName: () => string): Record<string
       run: installRouter,
     },
     link_router: {
-      title: 'Link this agent to FreeLLMAPI',
+      title: 'Link this agent to ai-orb',
       description: 'Connect this agent to the running router. Opens a dashboard page where the user compares a code and approves. The key goes straight to this MCP server and never appears in the conversation.',
       inputSchema: none,
       annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
@@ -473,7 +473,7 @@ export function createTools(deps: Deps, clientName: () => string): Record<string
       run: addProviderKey,
     },
     test_router: {
-      title: 'Test FreeLLMAPI',
+      title: 'Test ai-orb',
       description: 'Send one short request through the router and report which provider answered. With provider, tests that provider\'s key. Uses one free request.',
       inputSchema: {
         type: 'object', additionalProperties: false,
@@ -483,8 +483,8 @@ export function createTools(deps: Deps, clientName: () => string): Record<string
       run: testRouter,
     },
     connect_agent: {
-      title: 'Use FreeLLMAPI as an agent\'s main model',
-      description: 'Change a coding agent\'s settings so that FreeLLMAPI\'s free models answer in it instead of its current ones. Not needed for ask_freellmapi. Use only when the user asks for it. Without confirm it only lists the files it would change. Backs up every file. Omit agent to list the supported ones.',
+      title: 'Use ai-orb as an agent\'s main model',
+      description: 'Change a coding agent\'s settings so that ai-orb\'s free models answer in it instead of its current ones. Not needed for ask_ai-orb. Use only when the user asks for it. Without confirm it only lists the files it would change. Backs up every file. Omit agent to list the supported ones.',
       inputSchema: {
         type: 'object', additionalProperties: false,
         properties: {
@@ -498,7 +498,7 @@ export function createTools(deps: Deps, clientName: () => string): Record<string
       run: connectAgent,
     },
     premium_info: {
-      title: 'About FreeLLMAPI Premium',
+      title: 'About ai-orb Premium',
       description: 'What Premium adds, how far the free catalog is behind today, the price and the link. Use when the user asks about Premium, newer models, or a model that list_models does not have.',
       inputSchema: none,
       annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
@@ -514,9 +514,9 @@ export function createTools(deps: Deps, clientName: () => string): Record<string
         };
       },
     },
-    ask_freellmapi: {
+    ask_ai-orb: {
       title: 'Ask a free model',
-      description: 'Send a task to a free model through FreeLLMAPI and return its answer. Use when the user wants a free or different model to do something, or a second opinion. The model sees only the prompt you send, not this conversation or any files.',
+      description: 'Send a task to a free model through ai-orb and return its answer. Use when the user wants a free or different model to do something, or a second opinion. The model sees only the prompt you send, not this conversation or any files.',
       inputSchema: {
         type: 'object', additionalProperties: false, required: ['prompt'],
         properties: {
@@ -564,10 +564,10 @@ export function createTools(deps: Deps, clientName: () => string): Record<string
   };
 }
 
-export const INSTRUCTIONS = `FreeLLMAPI is a router that runs on the user's computer and pools the free tiers of many LLM providers behind one key. This server sets it up and then sends work to it.
+export const INSTRUCTIONS = `ai-orb is a router that runs on the user's computer and pools the free tiers of many LLM providers behind one key. This server sets it up and then sends work to it.
 
 To set it up, call setup_status and follow its next_step, one step at a time, until it says setup is complete. Explain each step to the user in a sentence before you do it. The user does the sign-ups, passwords and payments.
 
 Never ask for an API key, password or license key in the conversation. Keys go into the dashboard, which these tools open.
 
-Once linked, ask_freellmapi sends a task to a free model. It does not change which model you are. Docs: ${DOCS_URL}`;
+Once linked, ask_ai-orb sends a task to a free model. It does not change which model you are. Docs: ${DOCS_URL}`;

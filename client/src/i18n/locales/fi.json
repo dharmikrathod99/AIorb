@@ -60,7 +60,7 @@
     "emailChanged": "Sähköposti vaihdettu.",
     "passwordReset": "Salasana palautettu. Kirjaudu sisään.",
     "resetCodeDockerHint": "Onko käytössä Docker? Koodi on kontin lokissa: docker logs <container>.",
-    "desktopSessionFailed": "Hallintapaneeli ei voinut kirjautua paikalliselle palvelimelle. Sulje FreeLLMAPI ja avaa se uudelleen.",
+    "desktopSessionFailed": "Hallintapaneeli ei voinut kirjautua paikalliselle palvelimelle. Sulje ai-orb ja avaa se uudelleen.",
     "signInWithSso": "Sign in with {provider}",
     "orContinueWithPassword": "or continue with email",
     "reverifyWithSso": "Re-verify with {provider}",
@@ -123,7 +123,7 @@
     "sectionPreview": "Esikatselu",
     "generalDescription": "Tämän hallintapaneelin kieli ja ulkoasu.",
     "startAtLogin": "Käynnistä järjestelmän käynnistyessä",
-    "startAtLoginHelp": "Käynnistä FreeLLMAPI automaattisesti, kun kirjaudut tietokoneelle.",
+    "startAtLoginHelp": "Käynnistä ai-orb automaattisesti, kun kirjaudut tietokoneelle.",
     "advancedDescription": "Pakkausputken raja-arvot ja turvakytkimet.",
     "compressionTitle": "Promptien pakkaus",
     "compressionDescription": "Pienennä pyynnön kokoa ennen reititystä säilyttäen koodin, virheet, polut, numerot ja työkalumääritykset.",
@@ -175,14 +175,14 @@
     "notGitInstall": "Tämä asennus ei sisällä commit-tietoja.",
     "checkFailed": "Päivitysten tarkistaminen epäonnistui.",
     "autoUpdateCheck": "Automaattinen päivitystarkistus",
-    "restartAfterUpdate": "Käynnistä FreeLLMAPI uudelleen koonnin valmistuttua.",
+    "restartAfterUpdate": "Käynnistä ai-orb uudelleen koonnin valmistuttua.",
     "downloadUpdate": "Lataa päivitys",
     "downloadingUpdate": "Ladataan… {percent} %",
     "restartToUpdate": "Käynnistä uudelleen päivittääksesi",
-    "updateReadyHint": "Ladattu. FreeLLMAPI varmuuskopioi tietosi, käynnistyy uudelleen ja avaa uuden version.",
+    "updateReadyHint": "Ladattu. ai-orb varmuuskopioi tietosi, käynnistyy uudelleen ja avaa uuden version.",
     "updateInstallFailed": "Päivitystä ei voitu asentaa.",
     "updateNow": "Päivitä nyt",
-    "updatingContainer": "Ladataan uutta imagea ja käynnistetään uudelleen. Sivu latautuu uudelleen, kun FreeLLMAPI palaa.",
+    "updatingContainer": "Ladataan uutta imagea ja käynnistetään uudelleen. Sivu latautuu uudelleen, kun ai-orb palaa.",
     "updateNowFailed": "Päivittäjä ei hyväksynyt pyyntöä. Tarkista, että watchtower-kontti on käynnissä.",
     "injectSystemDate": "System date in prompt",
     "injectSystemDateHelp": "Prepend today’s UTC date (YYYY-MM-DD) to the system prompt so models query web search for current information. Skipped if the caller already includes a date. Off or Web search is recommended to preserve prompt caching.",
@@ -216,7 +216,7 @@
     "monthlyTokenBudget": "Kuukausittainen token-budjetti",
     "remaining": "jäljelle jääminen",
     "used": "käytetty",
-    "usedScopeHint": "Chat-pyynnöt tämän kalenterikuukauden alusta, vain malleissa, joilla on julkaistu kuukausikiintiö. Kaikki mallit yhteensä käyttivät {total}. Liikennettä, jonka lähetät palveluntarjoajalle FreeLLMAPI:n ulkopuolella, ei lasketa.",
+    "usedScopeHint": "Chat-pyynnöt tämän kalenterikuukauden alusta, vain malleissa, joilla on julkaistu kuukausikiintiö. Kaikki mallit yhteensä käyttivät {total}. Liikennettä, jonka lähetät palveluntarjoajalle ai-orb:n ulkopuolella, ei lasketa.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -946,13 +946,13 @@
     "wrapped": {
       "button": "2026 Wrapped",
       "new": "UUSI",
-      "title": "FreeLLMAPI Wrapped",
+      "title": "ai-orb Wrapped",
       "retry": "Yritä uudelleen",
       "error": "Wrapped-yhteenvedon lataus epäonnistui.",
       "emptyTitle": "Ei vielä toimintaa",
       "video": {
         "heading": "Tee oma Wrapped {year}",
-        "intro": "Lyhyt video ja kuvia vuodestasi musiikin kera. Palvelimemme tekee sen ja antaa sinulle yksityisen linkin osoitteessa freellmapi.co. Se kestää muutaman minuutin.",
+        "intro": "Lyhyt video ja kuvia vuodestasi musiikin kera. Palvelimemme tekee sen ja antaa sinulle yksityisen linkin osoitteessa ai-orb.co. Se kestää muutaman minuutin.",
         "sendTotals": "Pyyntöjen ja tokenien kokonaismäärät",
         "sendDaily": "Pyynnöt päivässä",
         "sendTop": "5 suosituinta mallia ja palveluntarjoajaa",
@@ -1323,7 +1323,7 @@
     "endpoint": "Päätepiste",
     "documentation": "Dokumentaatio",
     "connect": {
-      "button": "Yhdistä FreeLLMAPIin",
+      "button": "Yhdistä ai-orbin",
       "details": "Asetusten tiedot",
       "gateway": "Paikallinen yhdyskäytävä",
       "saved": "Asetukset tallennettu",
@@ -1339,7 +1339,7 @@
       "all": "Agentit",
       "find": "Search",
       "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
-      "shared": "ChatGPT-työpöytäsovellus käyttää samoja asetuksia, joten sekin siirtyy FreeLLMAPIin. Voit kumota tämän täällä milloin tahansa.",
+      "shared": "ChatGPT-työpöytäsovellus käyttää samoja asetuksia, joten sekin siirtyy ai-orbin. Voit kumota tämän täällä milloin tahansa.",
       "undone": "Aiemmat asetuksesi on palautettu. Käynnistä {name} ja ChatGPT-työpöytäsovellus uudelleen, jos ne ovat auki."
     },
     "descriptions": {
@@ -1371,7 +1371,7 @@
   "update": {
     "available": "New version available",
     "dismiss": "Dismiss",
-    "newBuild": "FreeLLMAPI:n uudempi versio on asennettu.",
+    "newBuild": "ai-orb:n uudempi versio on asennettu.",
     "reload": "Lataa uudelleen"
   },
   "freeTier": {
@@ -1457,7 +1457,7 @@
     "storeDetail": "Älä käytä asennusohjelmaa .exe. Se asentaa toisen sovelluksen, jolla on erilliset tiedot.",
     "openStore": "Avaa Store",
     "checksOffTitle": "Päivitysten tarkistus on pois päältä",
-    "checksOffDetail": "Palvelimella on asetus FREELLMAPI_UPDATE_CHECK=off.",
+    "checksOffDetail": "Palvelimella on asetus ai-orb_UPDATE_CHECK=off.",
     "checksOffSwitch": "Palvelimen asetus on poistanut tämän käytöstä."
   },
   "search": {
@@ -1542,7 +1542,7 @@
   },
   "agentLink": {
     "title": "Yhdistä agentti",
-    "body": "{client} tällä tietokoneella haluaa käyttää FreeLLMAPI-reititintäsi.",
+    "body": "{client} tällä tietokoneella haluaa käyttää ai-orb-reititintäsi.",
     "code": "Tarkista, että agenttisi näyttää saman koodin:",
     "access": "Hyväksyminen antaa sille yhtenäisen API-avaimesi ja kytkee MCP-palvelimen päälle. Se ei näe palveluntarjoajien avaimiasi.",
     "approve": "Hyväksy",

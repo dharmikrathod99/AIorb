@@ -43,7 +43,7 @@ function reportMissingFiles(): void {
     if (missing.length === 0) return;
     console.warn(
       `[dashboard] ${missing.length} dashboard file(s) missing from ${clientDistDir}: ${missing.join(', ')}. ` +
-        'Reinstall FreeLLMAPI; if they go missing again, check the antivirus quarantine.',
+        'Reinstall ai-orb; if they go missing again, check the antivirus quarantine.',
     );
   } catch {
     // a diagnostic must never be the thing that breaks startup
@@ -116,7 +116,7 @@ export function watchDashboardHealth(win: BrowserWindow): void {
     const { response } = await dialog.showMessageBox(win, {
       signal: asking.signal,
       type: 'warning',
-      title: 'FreeLLMAPI',
+      title: 'ai-orb',
       message: dt(locale, noPicture ? 'dashboardNoPicture' : 'dashboardNotLoaded'),
       detail: dt(locale, 'dashboardNotLoadedDetail', { path: logFilePath() }),
       buttons: [dt(locale, 'openLogs'), dt(locale, 'tryAgain'), dt(locale, 'close'),

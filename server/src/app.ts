@@ -300,7 +300,7 @@ export function createApp(config?: Config) {
   app.use('/api/auth', authRouter);
   app.use('/api/admin', adminRouter);
 
-  // Linking an agent on this computer (the setup MCP, `npx freellmapi mcp`).
+  // Linking an agent on this computer (the setup MCP, `npx ai-orb mcp`).
   // Start and poll run without a session but only for same-machine callers;
   // viewing and approving a request need a signed-in dashboard.
   app.use('/api/agent-link', agentLinkRouter);

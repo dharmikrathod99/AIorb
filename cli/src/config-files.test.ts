@@ -16,17 +16,17 @@ afterEach(() => {
 
 describe('safe config writes', () => {
   it('writes a fresh env file without a leading blank line', () => {
-    const rendered = renderFile({ path: '/unused', format: 'env', content: 'FREELLMAPI_API_KEY=k\n' }, '');
-    expect(rendered).toBe('FREELLMAPI_API_KEY=k\n');
-    expect(renderFile({ path: '/unused', format: 'env', content: 'FREELLMAPI_API_KEY=k\n' }, rendered)).toBe(rendered);
+    const rendered = renderFile({ path: '/unused', format: 'env', content: 'ai-orb_API_KEY=k\n' }, '');
+    expect(rendered).toBe('ai-orb_API_KEY=k\n');
+    expect(renderFile({ path: '/unused', format: 'env', content: 'ai-orb_API_KEY=k\n' }, rendered)).toBe(rendered);
   });
 
   it('appends a new env key without leaving a blank line before it', () => {
     const merged = renderFile(
-      { path: '/unused/.env', format: 'env', content: 'FREELLMAPI_API_KEY=k\n' },
+      { path: '/unused/.env', format: 'env', content: 'ai-orb_API_KEY=k\n' },
       'DEEPSEEK_API_KEY=sk-keep\n',
     );
-    expect(merged).toBe('DEEPSEEK_API_KEY=sk-keep\nFREELLMAPI_API_KEY=k\n');
+    expect(merged).toBe('DEEPSEEK_API_KEY=sk-keep\nai-orb_API_KEY=k\n');
   });
 
   it('merges keyed JSON arrays per owner instead of replacing them (ZCode)', () => {
@@ -35,32 +35,32 @@ describe('safe config writes', () => {
       config: {
         providerConfigRules: { providerRules: [
           { providerId: 'local', providerName: 'Mine' },
-          { providerId: 'freellmapi', providerName: 'Old' },
+          { providerId: 'ai-orb', providerName: 'Old' },
         ] },
         modelConfigRules: {
-          providerModelRules: [{ providerId: 'local', modelId: 'm' }, { providerId: 'freellmapi', modelId: 'gone' }],
-          manualProviderModelRules: [{ providerId: 'freellmapi', modelId: 'fast' }, { providerId: 'local', modelId: 'x' }],
+          providerModelRules: [{ providerId: 'local', modelId: 'm' }, { providerId: 'ai-orb', modelId: 'gone' }],
+          manualProviderModelRules: [{ providerId: 'ai-orb', modelId: 'fast' }, { providerId: 'local', modelId: 'x' }],
         },
-        providerOrder: ['local', 'freellmapi'],
+        providerOrder: ['local', 'ai-orb'],
       },
     }, null, 2);
     const file = {
       path: '/unused/provider_config.json',
       format: 'json' as const,
       arrays: {
-        'config.providerConfigRules.providerRules': { ownedBy: { providerId: 'freellmapi' } },
-        'config.modelConfigRules.providerModelRules': { ownedBy: { providerId: 'freellmapi' } },
-        'config.modelConfigRules.manualProviderModelRules': { ownedBy: { providerId: 'freellmapi' } },
+        'config.providerConfigRules.providerRules': { ownedBy: { providerId: 'ai-orb' } },
+        'config.modelConfigRules.providerModelRules': { ownedBy: { providerId: 'ai-orb' } },
+        'config.modelConfigRules.manualProviderModelRules': { ownedBy: { providerId: 'ai-orb' } },
         'config.providerOrder': { union: true as const },
       },
       value: {
         config: {
-          providerConfigRules: { providerRules: [{ providerId: 'freellmapi', providerName: 'FreeLLMAPI' }] },
+          providerConfigRules: { providerRules: [{ providerId: 'ai-orb', providerName: 'ai-orb' }] },
           modelConfigRules: {
-            providerModelRules: [{ providerId: 'freellmapi', modelId: 'fast' }],
+            providerModelRules: [{ providerId: 'ai-orb', modelId: 'fast' }],
             manualProviderModelRules: [],
           },
-          providerOrder: ['freellmapi'],
+          providerOrder: ['ai-orb'],
         },
       },
     };
@@ -68,28 +68,28 @@ describe('safe config writes', () => {
     const merged = parse(once).config;
     expect(merged.providerConfigRules.providerRules).toEqual([
       { providerId: 'local', providerName: 'Mine' },
-      { providerId: 'freellmapi', providerName: 'FreeLLMAPI' },
+      { providerId: 'ai-orb', providerName: 'ai-orb' },
     ]);
     expect(merged.modelConfigRules.providerModelRules).toEqual([
       { providerId: 'local', modelId: 'm' },
-      { providerId: 'freellmapi', modelId: 'fast' },
+      { providerId: 'ai-orb', modelId: 'fast' },
     ]);
     expect(merged.modelConfigRules.manualProviderModelRules).toEqual([{ providerId: 'local', modelId: 'x' }]);
-    expect(merged.providerOrder).toEqual(['local', 'freellmapi']);
+    expect(merged.providerOrder).toEqual(['local', 'ai-orb']);
     expect(renderFile(file, once)).toBe(once);
   });
 
   it('renders a fresh Continue config idempotently', () => {
     const generated = [
-      '# freellmapi:start',
-      'name: FreeLLMAPI',
+      '# ai-orb:start',
+      'name: ai-orb',
       'version: 1.0.0',
       'schema: v1',
       'models:',
-      '  - name: FreeLLMAPI',
+      '  - name: ai-orb',
       '    provider: openai',
       '    model: coder',
-      '# freellmapi:end',
+      '# ai-orb:end',
       '',
     ].join('\n');
     const first = renderFile({
@@ -103,7 +103,7 @@ describe('safe config writes', () => {
       content: generated,
     }, first);
     expect(second).toBe(first);
-    expect(first).not.toContain('freellmapi:start');
+    expect(first).not.toContain('ai-orb:start');
     expect(first.match(/^models:$/gm)).toHaveLength(1);
   });
 
@@ -123,14 +123,14 @@ describe('safe config writes', () => {
     const rendered = renderFile({
       path: '/unused',
       format: 'json',
-      value: { provider: { freellmapi: true } },
+      value: { provider: { ai-orb: true } },
     }, existing);
     expect(rendered).toContain('// user configuration');
     expect(rendered).toContain('// keep the chosen theme');
     expect(rendered).toContain('/* keep the unrelated provider */');
     expect(parse(rendered)).toEqual({
       theme: 'dark',
-      provider: { other: true, freellmapi: true },
+      provider: { other: true, ai-orb: true },
     });
   });
 
@@ -149,15 +149,15 @@ describe('safe config writes', () => {
       '',
     ].join('\n');
     const generated = [
-      '# freellmapi:start',
-      'name: FreeLLMAPI',
+      '# ai-orb:start',
+      'name: ai-orb',
       'version: 1.0.0',
       'schema: v1',
       'models:',
-      '  - name: FreeLLMAPI',
+      '  - name: ai-orb',
       '    provider: openai',
       '    model: coder',
-      '# freellmapi:end',
+      '# ai-orb:end',
       '',
     ].join('\n');
     const first = renderFile({
@@ -174,7 +174,7 @@ describe('safe config writes', () => {
     expect(first).toContain('# personal config');
     expect(first).toContain('name: Personal');
     expect(first).toContain('  - name: Existing');
-    expect(first).toContain('  - name: FreeLLMAPI');
+    expect(first).toContain('  - name: ai-orb');
     expect(first).toContain('rules:\n  - Keep this rule');
     expect(first.match(/^models:$/gm)).toHaveLength(1);
   });
@@ -186,21 +186,21 @@ describe('safe config writes', () => {
   ])('keeps a Continue config with %s valid after the merge', (_label, modelsLines) => {
     const existing = ['name: Personal', 'version: 2.0.0', 'schema: v1', ...modelsLines, ''].join('\n');
     const generated = [
-      '# freellmapi:start',
-      'name: FreeLLMAPI',
+      '# ai-orb:start',
+      'name: ai-orb',
       'version: 1.0.0',
       'schema: v1',
       'models:',
-      '  - name: FreeLLMAPI',
+      '  - name: ai-orb',
       '    provider: openai',
       '    model: coder',
-      '# freellmapi:end',
+      '# ai-orb:end',
       '',
     ].join('\n');
     const file = { path: '/unused', format: 'yaml' as const, content: generated };
     const first = renderFile(file, existing);
     const parsed = parseYaml(first) as { models: Array<{ name: string; model?: string }> };
-    const expected = modelsLines.some(line => line.includes('Existing')) ? ['Existing', 'FreeLLMAPI'] : ['FreeLLMAPI'];
+    const expected = modelsLines.some(line => line.includes('Existing')) ? ['Existing', 'ai-orb'] : ['ai-orb'];
     expect(parsed.models.map(model => model.name)).toEqual(expected);
     expect(parsed.models.at(-1)?.model).toBe('coder');
     expect(renderFile(file, first)).toBe(first);
@@ -210,19 +210,19 @@ describe('safe config writes', () => {
     ['on one line', ['models: [{name: Existing, provider: ollama}]']],
     ['over several lines', ['models: [', '  {name: Existing, provider: ollama},', ']']],
   ])('leaves a Continue config alone when its models are an inline list %s', (_label, modelsLines) => {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'freellmapi-inline-models-'));
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-orb-inline-models-'));
     const target = path.join(dir, 'config.yaml');
     const existing = ['name: Personal', 'version: 2.0.0', 'schema: v1', ...modelsLines, ''].join('\n');
     const generated = [
-      '# freellmapi:start',
-      'name: FreeLLMAPI',
+      '# ai-orb:start',
+      'name: ai-orb',
       'version: 1.0.0',
       'schema: v1',
       'models:',
-      '  - name: FreeLLMAPI',
+      '  - name: ai-orb',
       '    provider: openai',
       '    model: coder',
-      '# freellmapi:end',
+      '# ai-orb:end',
       '',
     ].join('\n');
     try {
@@ -242,7 +242,7 @@ describe('safe config writes', () => {
       'version: 2.0.0',
       'schema: v1',
       'models:',
-      '- name: FreeLLMAPI',
+      '- name: ai-orb',
       '  provider: openai',
       '  model: old',
       '- name: Existing',
@@ -250,44 +250,44 @@ describe('safe config writes', () => {
       '',
     ].join('\n');
     const generated = [
-      '# freellmapi:start',
-      'name: FreeLLMAPI',
+      '# ai-orb:start',
+      'name: ai-orb',
       'version: 1.0.0',
       'schema: v1',
       'models:',
-      '  - name: FreeLLMAPI',
+      '  - name: ai-orb',
       '    provider: openai',
       '    model: current',
-      '# freellmapi:end',
+      '# ai-orb:end',
       '',
     ].join('\n');
     const rendered = renderFile({ path: '/unused', format: 'yaml', content: generated }, existing);
     const parsed = parseYaml(rendered) as { models: Array<{ name: string; model?: string }> };
     expect(parsed.models).toEqual([
-      { name: 'FreeLLMAPI', provider: 'openai', model: 'current' },
+      { name: 'ai-orb', provider: 'openai', model: 'current' },
       { name: 'Existing', provider: 'ollama' },
     ]);
   });
 
   it('merges a named Continue profile beside the default entry and re-runs idempotently', () => {
     const generated = [
-      '# freellmapi:start',
-      'name: "FreeLLMAPI (work)"',
+      '# ai-orb:start',
+      'name: "ai-orb (work)"',
       'version: 1.0.0',
       'schema: v1',
       'models:',
-      '  - name: "FreeLLMAPI (work)"',
+      '  - name: "ai-orb (work)"',
       '    provider: openai',
       '    model: coder',
-      '# freellmapi:end',
+      '# ai-orb:end',
       '',
     ].join('\n');
     const existing = [
-      'name: FreeLLMAPI',
+      'name: ai-orb',
       'version: 1.0.0',
       'schema: v1',
       'models:',
-      '  - name: FreeLLMAPI',
+      '  - name: ai-orb',
       '    provider: openai',
       '    model: coder',
       '',
@@ -304,8 +304,8 @@ describe('safe config writes', () => {
     }, first);
     expect(second).toBe(first);
     // The named entry is added beside, never in place of, the default one.
-    expect(first).toContain('  - name: FreeLLMAPI\n    provider: openai\n    model: coder');
-    expect(first).toContain('  - name: "FreeLLMAPI (work)"\n    provider: openai\n    model: coder');
+    expect(first).toContain('  - name: ai-orb\n    provider: openai\n    model: coder');
+    expect(first).toContain('  - name: "ai-orb (work)"\n    provider: openai\n    model: coder');
     expect(first.match(/^models:$/gm)).toHaveLength(1);
   });
 
@@ -315,10 +315,10 @@ describe('safe config writes', () => {
       'version: 2.0.0',
       'schema: v1',
       'models:',
-      '- name: FreeLLMAPI',
+      '- name: ai-orb',
       '  provider: openai',
       '  model: default-model',
-      '- name: "FreeLLMAPI (work)"',
+      '- name: "ai-orb (work)"',
       '  provider: openai',
       '  model: old',
       '- name: Existing',
@@ -326,15 +326,15 @@ describe('safe config writes', () => {
       '',
     ].join('\n');
     const generated = [
-      '# freellmapi:start',
-      'name: "FreeLLMAPI (work)"',
+      '# ai-orb:start',
+      'name: "ai-orb (work)"',
       'version: 1.0.0',
       'schema: v1',
       'models:',
-      '  - name: "FreeLLMAPI (work)"',
+      '  - name: "ai-orb (work)"',
       '    provider: openai',
       '    model: current',
-      '# freellmapi:end',
+      '# ai-orb:end',
       '',
     ].join('\n');
     const file = { path: '/unused', format: 'yaml' as const, content: generated };
@@ -342,8 +342,8 @@ describe('safe config writes', () => {
     const parsed = parseYaml(rendered) as { name: string; models: Array<{ name: string; model?: string }> };
     expect(parsed.name).toBe('Personal');
     expect(parsed.models).toEqual([
-      { name: 'FreeLLMAPI', provider: 'openai', model: 'default-model' },
-      { name: 'FreeLLMAPI (work)', provider: 'openai', model: 'current' },
+      { name: 'ai-orb', provider: 'openai', model: 'default-model' },
+      { name: 'ai-orb (work)', provider: 'openai', model: 'current' },
       { name: 'Existing', provider: 'ollama' },
     ]);
     expect(renderFile(file, rendered)).toBe(rendered);
@@ -358,24 +358,24 @@ describe('safe config writes', () => {
       '  - name: Existing',
       '    provider: ollama',
       '    model: qwen',
-      '# freellmapi:start',
+      '# ai-orb:start',
       'models:',
-      '  - name: FreeLLMAPI',
+      '  - name: ai-orb',
       '    provider: openai',
       '    model: old',
-      '# freellmapi:end',
+      '# ai-orb:end',
       '',
     ].join('\n');
     const generated = [
-      '# freellmapi:start',
-      'name: FreeLLMAPI',
+      '# ai-orb:start',
+      'name: ai-orb',
       'version: 1.0.0',
       'schema: v1',
       'models:',
-      '  - name: FreeLLMAPI',
+      '  - name: ai-orb',
       '    provider: openai',
       '    model: current',
-      '# freellmapi:end',
+      '# ai-orb:end',
       '',
     ].join('\n');
     const rendered = renderFile({
@@ -395,10 +395,10 @@ describe('safe config writes', () => {
   it('replaces generated YAML scalar keys without creating duplicates', () => {
     const existing = '# user config\nGOOSE_PROVIDER: old\nGOOSE_MODEL: old\nkeep: true\n';
     const generated = [
-      '# freellmapi:start',
-      'GOOSE_PROVIDER: freellmapi',
+      '# ai-orb:start',
+      'GOOSE_PROVIDER: ai-orb',
       'GOOSE_MODEL: coder',
-      '# freellmapi:end',
+      '# ai-orb:end',
       '',
     ].join('\n');
     const first = renderFile({
@@ -430,7 +430,7 @@ describe('safe config writes', () => {
       '    anthropic:',
       '      # keep me',
       '      apiKeyEnv: ANTHROPIC_API_KEY',
-      '    freellmapi:',
+      '    ai-orb:',
       '      baseURL: http://old:1/v1',
       '      models:',
       '        - id: stale',
@@ -447,14 +447,14 @@ describe('safe config writes', () => {
       value: {
         'llm-pi-ai': {
           providers: {
-            freellmapi: {
+            ai-orb: {
               baseURL: 'http://localhost:3001/v1',
               models: [{ id: 'auto' }],
             },
           },
         },
         'agent-default-model': {
-          provider: 'freellmapi',
+          provider: 'ai-orb',
           model: 'auto',
           reasoningEffort: undefined,
         },
@@ -467,7 +467,7 @@ describe('safe config writes', () => {
     expect(once).toContain('baseURL: http://localhost:3001/v1');
     expect(once).not.toContain('http://old:1/v1');
     expect(once).not.toContain('stale');
-    expect(once).toContain('provider: freellmapi');
+    expect(once).toContain('provider: ai-orb');
     expect(once).not.toContain('reasoningEffort');
     expect(once).toContain('other: { a: 1 }');
     expect(renderFile(file, once)).toBe(once);
@@ -499,7 +499,7 @@ describe('safe config writes', () => {
       'model = "old"',
       'model_provider = "old"',
       '',
-      '[model_providers.freellmapi]',
+      '[model_providers.ai-orb]',
       'name = "Old"',
       'base_url = "https://old.invalid/v1"',
       '',
@@ -508,14 +508,14 @@ describe('safe config writes', () => {
       '',
     ].join('\n');
     const generated = [
-      '# freellmapi:start',
+      '# ai-orb:start',
       'model = "coder"',
-      'model_provider = "freellmapi"',
+      'model_provider = "ai-orb"',
       '',
-      '[model_providers.freellmapi]',
-      'name = "FreeLLMAPI"',
+      '[model_providers.ai-orb]',
+      'name = "ai-orb"',
       'base_url = "http://localhost:3000/v1"',
-      '# freellmapi:end',
+      '# ai-orb:end',
       '',
     ].join('\n');
     const first = renderFile({
@@ -532,7 +532,7 @@ describe('safe config writes', () => {
     expect(first).toContain('# personal config');
     expect(first).toContain('[mcp_servers.personal]\ncommand = "keep-me"');
     expect(first.match(/^model =/gm)).toHaveLength(1);
-    expect(first.match(/^\[model_providers\.freellmapi\]$/gm)).toHaveLength(1);
+    expect(first.match(/^\[model_providers\.ai-orb\]$/gm)).toHaveLength(1);
   });
 
   it('keeps generated root TOML keys in the root region when the file ends in a table', () => {
@@ -546,14 +546,14 @@ describe('safe config writes', () => {
       '',
     ].join('\n');
     const generated = [
-      '# freellmapi:start',
+      '# ai-orb:start',
       'model = "coder"',
-      'model_provider = "freellmapi"',
+      'model_provider = "ai-orb"',
       '',
-      '[model_providers.freellmapi]',
-      'name = "FreeLLMAPI"',
+      '[model_providers.ai-orb]',
+      'name = "ai-orb"',
       'base_url = "http://localhost:3000/v1"',
-      '# freellmapi:end',
+      '# ai-orb:end',
       '',
     ].join('\n');
     const first = renderFile({
@@ -573,7 +573,7 @@ describe('safe config writes', () => {
     const lines = first.split('\n');
     const firstHeader = lines.findIndex(line => /^\[[^\]]+\]$/.test(line));
     const modelLine = lines.findIndex(line => line === 'model = "coder"');
-    const providerLine = lines.findIndex(line => line === 'model_provider = "freellmapi"');
+    const providerLine = lines.findIndex(line => line === 'model_provider = "ai-orb"');
     expect(firstHeader).toBeGreaterThan(-1);
     expect(modelLine).toBeGreaterThan(-1);
     expect(modelLine).toBeLessThan(firstHeader);
@@ -581,7 +581,7 @@ describe('safe config writes', () => {
     expect(providerLine).toBeLessThan(firstHeader);
     expect(first).toContain('sandbox_mode = "workspace-write"');
     expect(first).toContain('[mcp_servers.personal]\ncommand = "keep-me"\nargs = ["--serve"]');
-    expect(first).toContain('[model_providers.freellmapi]');
+    expect(first).toContain('[model_providers.ai-orb]');
   });
 
   it('only strips root TOML keys that the generated root region sets', () => {
@@ -594,12 +594,12 @@ describe('safe config writes', () => {
       '',
     ].join('\n');
     const generated = [
-      '# freellmapi:start',
+      '# ai-orb:start',
       'model = "coder"',
       '',
-      '[model_providers.freellmapi]',
-      'name = "FreeLLMAPI"',
-      '# freellmapi:end',
+      '[model_providers.ai-orb]',
+      'name = "ai-orb"',
+      '# ai-orb:end',
       '',
     ].join('\n');
     const first = renderFile({
@@ -616,15 +616,15 @@ describe('safe config writes', () => {
 
   describe('a generated TOML table the user has edited (#2386)', () => {
     const generated = [
-      '# freellmapi:start',
+      '# ai-orb:start',
       'model = "coder"',
-      'model_provider = "freellmapi"',
+      'model_provider = "ai-orb"',
       '',
-      '[model_providers.freellmapi]',
-      'name = "FreeLLMAPI"',
+      '[model_providers.ai-orb]',
+      'name = "ai-orb"',
       'base_url = "http://localhost:3000/v1"',
-      'env_key = "FREELLMAPI_API_KEY"',
-      '# freellmapi:end',
+      'env_key = "ai-orb_API_KEY"',
+      '# ai-orb:end',
       '',
     ].join('\n');
     const render = (existing: string, content = generated) => (
@@ -633,7 +633,7 @@ describe('safe config writes', () => {
 
     it('updates our keys and keeps the user\'s keys, comments and nested tables', () => {
       const existing = [
-        '[model_providers.freellmapi] # gateway',
+        '[model_providers.ai-orb] # gateway',
         'name = "Old"',
         '# my catalog',
         'model_catalog_url = "http://localhost:3000/v1/codex/models"',
@@ -641,7 +641,7 @@ describe('safe config writes', () => {
         'query_params = { a = "#1", b = "]" }',
         '',
         '# headers for the proxy',
-        '[model_providers.freellmapi.http_headers]',
+        '[model_providers.ai-orb.http_headers]',
         'X-Team = "mine"',
         '',
         '# other tools',
@@ -651,28 +651,28 @@ describe('safe config writes', () => {
       ].join('\n');
       const first = render(existing);
       expect(first).toBe([
-        '# freellmapi:start',
+        '# ai-orb:start',
         'model = "coder"',
-        'model_provider = "freellmapi"',
-        '# freellmapi:end',
+        'model_provider = "ai-orb"',
+        '# ai-orb:end',
         '',
         '# headers for the proxy',
-        '[model_providers.freellmapi.http_headers]',
+        '[model_providers.ai-orb.http_headers]',
         'X-Team = "mine"',
         '',
         '# other tools',
         '[mcp_servers.personal]',
         'command = "keep-me"',
         '',
-        '# freellmapi:start',
-        '[model_providers.freellmapi] # gateway',
-        'name = "FreeLLMAPI"',
+        '# ai-orb:start',
+        '[model_providers.ai-orb] # gateway',
+        'name = "ai-orb"',
         '# my catalog',
         'model_catalog_url = "http://localhost:3000/v1/codex/models"',
         'base_url = "http://localhost:3000/v1" # home server',
         'query_params = { a = "#1", b = "]" }',
-        'env_key = "FREELLMAPI_API_KEY"',
-        '# freellmapi:end',
+        'env_key = "ai-orb_API_KEY"',
+        '# ai-orb:end',
         '',
       ].join('\n'));
       expect(render(first)).toBe(first);
@@ -689,7 +689,7 @@ describe('safe config writes', () => {
         '[not.a.table]',
         '"""',
       ];
-      const first = render(['notify = [', '["x"]', ']', '', '[model_providers.freellmapi]', ...userKeys, 'name = "Old"', ''].join('\n'));
+      const first = render(['notify = [', '["x"]', ']', '', '[model_providers.ai-orb]', ...userKeys, 'name = "Old"', ''].join('\n'));
       expect(first).toContain(userKeys.join('\n'));
       expect(first).toContain('notify = [\n["x"]\n]');
       expect(first.match(/^base_url = "http/gm)).toHaveLength(1);
@@ -697,15 +697,15 @@ describe('safe config writes', () => {
     });
 
     it('keeps keys added to a named profile table', () => {
-      const profile = '[profiles.work]\nmodel = "coder"\nmodel_provider = "freellmapi"\n';
+      const profile = '[profiles.work]\nmodel = "coder"\nmodel_provider = "ai-orb"\n';
       const first = render('[profiles.work]\nmodel = "old"\nmodel_reasoning_effort = "high"\n', profile);
-      expect(first).toContain('[profiles.work]\nmodel = "coder"\nmodel_reasoning_effort = "high"\nmodel_provider = "freellmapi"');
+      expect(first).toContain('[profiles.work]\nmodel = "coder"\nmodel_reasoning_effort = "high"\nmodel_provider = "ai-orb"');
       expect(render(first, profile)).toBe(first);
     });
   });
 
   it('does not write any file when a later file in the batch fails to merge', () => {
-    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'freellmapi-cli-'));
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-orb-cli-'));
     temporary.push(directory);
     const good = path.join(directory, 'good.json');
     const bad = path.join(directory, 'bad.json');
@@ -722,7 +722,7 @@ describe('safe config writes', () => {
     // A user with a DeepSeek provider already configured runs setup-atomcode:
     // `default_provider` must land in the root region (a key appended after
     // `[providers.deepseek]` would become that table's key), the deepseek
-    // table must survive, and a stale `[providers.freellmapi]` is replaced.
+    // table must survive, and a stale `[providers.ai-orb]` is replaced.
     const existing = [
       'default_provider = "deepseek"',
       'auto_update = true',
@@ -732,29 +732,29 @@ describe('safe config writes', () => {
       'api_key = "sk-keep"',
       'model = "deepseek-chat"',
       '',
-      '[providers.freellmapi]',
+      '[providers.ai-orb]',
       'type = "openai"',
       'model = "stale-model"',
       '',
     ].join('\n');
     const generated = [
-      'default_provider = "freellmapi"',
+      'default_provider = "ai-orb"',
       '',
-      '[providers.freellmapi]',
+      '[providers.ai-orb]',
       'type = "openai"',
       'base_url = "http://localhost:3000/v1"',
-      'api_key = "freellmapi-test-key"',
+      'api_key = "ai-orb-test-key"',
       'model = "fast-coder"',
       'context_window = 131072',
     ].join('\n');
     const merged = renderFile({ path: '/unused', format: 'toml', content: generated }, existing);
     const lines = merged.split('\n');
     const firstTable = lines.findIndex(line => line.startsWith('['));
-    expect(lines.slice(0, firstTable)).toContain('default_provider = "freellmapi"');
+    expect(lines.slice(0, firstTable)).toContain('default_provider = "ai-orb"');
     expect(lines.slice(0, firstTable)).toContain('auto_update = true');
     expect(merged.match(/^default_provider =/gm)).toHaveLength(1);
     expect(merged).toContain('[providers.deepseek]\ntype = "openai"\napi_key = "sk-keep"');
-    expect(merged.match(/^\[providers\.freellmapi\]$/gm)).toHaveLength(1);
+    expect(merged.match(/^\[providers\.ai-orb\]$/gm)).toHaveLength(1);
     expect(merged).not.toContain('stale-model');
     expect(merged).toContain('context_window = 131072');
     expect(renderFile({ path: '/unused', format: 'toml', content: generated }, merged)).toBe(merged);
@@ -762,7 +762,7 @@ describe('safe config writes', () => {
 
   it('merges a Reasonix config: replaces only the [[providers]] entry with the same name', () => {
     // Reasonix keeps every endpoint as a `[[providers]]` array entry. A rerun
-    // must swap the stale freellmapi entry (and its sub-table) for the new one
+    // must swap the stale ai-orb entry (and its sub-table) for the new one
     // and leave the deepseek entry, the [desktop] table and root keys alone.
     const existing = [
       'config_version = 1',
@@ -777,22 +777,22 @@ describe('safe config writes', () => {
       'api_key_env = "DEEPSEEK_API_KEY"',
       '',
       '[[providers]]',
-      "name = 'freellmapi'",
+      "name = 'ai-orb'",
       'base_url = "http://stale:9/v1"',
       '',
       '[providers.model_overrides]',
       'stale = { context_window = 1 }',
       '',
       '[[plugins]]',
-      'name = "freellmapi"',
+      'name = "ai-orb"',
       'command = "keep-me"',
       '',
     ].join('\n');
     const generated = [
-      'default_model = "freellmapi/auto"',
+      'default_model = "ai-orb/auto"',
       '',
       '[[providers]]',
-      'name = "freellmapi"',
+      'name = "ai-orb"',
       'kind = "openai"',
       'base_url = "http://localhost:3001/v1"',
       'models = ["auto"]',
@@ -800,12 +800,12 @@ describe('safe config writes', () => {
     const merged = renderFile({ path: '/unused', format: 'toml', content: generated }, existing);
     const lines = merged.split('\n');
     const firstTable = lines.findIndex(line => line.startsWith('['));
-    expect(lines.slice(0, firstTable)).toContain('default_model = "freellmapi/auto"');
+    expect(lines.slice(0, firstTable)).toContain('default_model = "ai-orb/auto"');
     expect(lines.slice(0, firstTable)).toContain('config_version = 1');
     expect(merged.match(/^default_model =/gm)).toHaveLength(1);
     expect(merged).toContain('[desktop]\nprovider_access = ["deepseek"]');
     expect(merged).toContain('name        = "deepseek"\nkind        = "openai"');
-    expect(merged).toContain('[[plugins]]\nname = "freellmapi"\ncommand = "keep-me"');
+    expect(merged).toContain('[[plugins]]\nname = "ai-orb"\ncommand = "keep-me"');
     expect(merged.match(/^\[\[providers\]\]$/gm)).toHaveLength(2);
     expect(merged).not.toContain('stale');
     expect(merged).toContain('base_url = "http://localhost:3001/v1"');
@@ -813,14 +813,14 @@ describe('safe config writes', () => {
   });
 
   it('creates a timestamped backup before replacing a real file', () => {
-    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'freellmapi-cli-'));
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-orb-cli-'));
     temporary.push(directory);
     const target = path.join(directory, 'config.toml');
     fs.writeFileSync(target, 'user_setting = true\n');
     const result = applyGeneratedFile({
       path: target,
       format: 'toml',
-      content: '# freellmapi:start\nmodel = "auto"\n# freellmapi:end\n',
+      content: '# ai-orb:start\nmodel = "auto"\n# ai-orb:end\n',
     }, false);
     expect(result.backupPath).toBeTruthy();
     expect(fs.readFileSync(result.backupPath!, 'utf8')).toBe('user_setting = true\n');
@@ -830,19 +830,19 @@ describe('safe config writes', () => {
 
   it('merges Cordis profile overlays by id and keeps other providers and comments', () => {
     const file = { format: 'yaml-entries' as const, path: 'cordis.patch.yml',
-      value: { 'llm-pi-ai': { providers: { freellmapi: { apiKeyEnv: 'FREELLMAPI_API_KEY' } } } } };
+      value: { 'llm-pi-ai': { providers: { ai-orb: { apiKeyEnv: 'ai-orb_API_KEY' } } } } };
     const existing = '# user overlay\n- id: llm-pi-ai\n  config:\n    providers:\n      existing: {apiKeyEnv: KEEP}\n- id: hmr\n  disabled: true\n';
     const rendered = renderFile(file, existing);
     expect(rendered).toContain('# user overlay');
     expect(rendered).toContain('KEEP');
     expect(rendered).toContain('disabled: true');
-    expect(rendered).toContain('FREELLMAPI_API_KEY');
+    expect(rendered).toContain('ai-orb_API_KEY');
     expect(renderFile(file, rendered)).toBe(rendered);
     expect(() => renderFile(file, 'other: mapping')).toThrow('Expected a YAML patch sequence');
   });
 
   it('restores earlier files if a later replacement fails, and a retry succeeds', () => {
-    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'freellmapi-cli-'));
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-orb-cli-'));
     temporary.push(directory);
     const files = ['existing', 'new', 'locked'].map(name => ({
       path: path.join(directory, name), format: 'env' as const, sensitive: true, content: 'KEY=new\n',
@@ -864,7 +864,7 @@ describe('safe config writes', () => {
   });
 
   it('does not write in dry-run mode', () => {
-    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'freellmapi-cli-'));
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-orb-cli-'));
     temporary.push(directory);
     const target = path.join(directory, 'new.json');
     const result = applyGeneratedFile({

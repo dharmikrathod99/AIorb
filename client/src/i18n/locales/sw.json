@@ -60,7 +60,7 @@
     "emailChanged": "Barua pepe imebadilishwa.",
     "passwordReset": "Nenosiri limewekwa upya. Tafadhali ingia.",
     "resetCodeDockerHint": "Unatumia Docker? Msimbo uko kwenye kumbukumbu ya kontena: docker logs <container>.",
-    "desktopSessionFailed": "Dashibodi haikuweza kuingia kwenye seva ya ndani. Funga FreeLLMAPI kisha uifungue tena.",
+    "desktopSessionFailed": "Dashibodi haikuweza kuingia kwenye seva ya ndani. Funga ai-orb kisha uifungue tena.",
     "signInWithSso": "Sign in with {provider}",
     "orContinueWithPassword": "or continue with email",
     "reverifyWithSso": "Re-verify with {provider}",
@@ -123,7 +123,7 @@
     "sectionPreview": "Hakikisho",
     "generalDescription": "Lugha na mwonekano wa dashibodi hii.",
     "startAtLogin": "Anza wakati mfumo unapoanza",
-    "startAtLoginHelp": "Zindua FreeLLMAPI kiotomatiki unapoingia kwenye kompyuta yako.",
+    "startAtLoginHelp": "Zindua ai-orb kiotomatiki unapoingia kwenye kompyuta yako.",
     "advancedDescription": "Vizingiti na swichi za usalama za mfumo wa ubanaji.",
     "compressionTitle": "Ubanaji wa agizo",
     "compressionDescription": "Punguza ukubwa wa ombi kabla ya uelekezaji huku ukihifadhi msimbo, hitilafu, njia, nambari, na ufafanuzi wa zana.",
@@ -175,14 +175,14 @@
     "notGitInstall": "Usakinishaji huu hauna taarifa za commit.",
     "checkFailed": "Imeshindikana kuangalia masasisho.",
     "autoUpdateCheck": "Ukaguzi wa masasisho otomatiki",
-    "restartAfterUpdate": "Anzisha upya FreeLLMAPI baada ya ujenzi kukamilika.",
+    "restartAfterUpdate": "Anzisha upya ai-orb baada ya ujenzi kukamilika.",
     "downloadUpdate": "Pakua sasisho",
     "downloadingUpdate": "Inapakua… {percent}%",
     "restartToUpdate": "Anzisha upya ili kusasisha",
-    "updateReadyHint": "Imepakuliwa. FreeLLMAPI huhifadhi nakala ya data yako, huanza upya na kufungua toleo jipya.",
+    "updateReadyHint": "Imepakuliwa. ai-orb huhifadhi nakala ya data yako, huanza upya na kufungua toleo jipya.",
     "updateInstallFailed": "Sasisho halikuweza kusakinishwa.",
     "updateNow": "Sasisha sasa",
-    "updatingContainer": "Inavuta picha mpya na kuanza upya. Ukurasa huu utapakia upya FreeLLMAPI itakaporudi.",
+    "updatingContainer": "Inavuta picha mpya na kuanza upya. Ukurasa huu utapakia upya ai-orb itakaporudi.",
     "updateNowFailed": "Kisasishaji hakikukubali ombi. Hakikisha kontena la watchtower linafanya kazi.",
     "injectSystemDate": "System date in prompt",
     "injectSystemDateHelp": "Prepend today’s UTC date (YYYY-MM-DD) to the system prompt so models query web search for current information. Skipped if the caller already includes a date. Off or Web search is recommended to preserve prompt caching.",
@@ -216,7 +216,7 @@
     "monthlyTokenBudget": "Bajeti ya tokeni ya kila mwezi",
     "remaining": "iliyobaki",
     "used": "kutumika",
-    "usedScopeHint": "Maombi ya gumzo tangu mwanzo wa mwezi huu wa kalenda, kwenye miundo yenye mgao wa kila mwezi uliochapishwa pekee. Miundo yote kwa pamoja ilitumia {total}. Trafiki unayotuma kwa mtoa huduma nje ya FreeLLMAPI haihesabiwi.",
+    "usedScopeHint": "Maombi ya gumzo tangu mwanzo wa mwezi huu wa kalenda, kwenye miundo yenye mgao wa kila mwezi uliochapishwa pekee. Miundo yote kwa pamoja ilitumia {total}. Trafiki unayotuma kwa mtoa huduma nje ya ai-orb haihesabiwi.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -946,13 +946,13 @@
     "wrapped": {
       "button": "Wrapped 2026",
       "new": "MPYA",
-      "title": "FreeLLMAPI Wrapped",
+      "title": "ai-orb Wrapped",
       "retry": "Jaribu tena",
       "error": "Imeshindwa kupakia muhtasari wa Wrapped.",
       "emptyTitle": "Bado hakuna shughuli",
       "video": {
         "heading": "Tengeneza Wrapped yako ya {year}",
-        "intro": "Video fupi na picha za mwaka wako, pamoja na muziki. Seva yetu huitengeneza na kukupa kiungo cha faragha kwenye freellmapi.co. Inachukua dakika chache.",
+        "intro": "Video fupi na picha za mwaka wako, pamoja na muziki. Seva yetu huitengeneza na kukupa kiungo cha faragha kwenye ai-orb.co. Inachukua dakika chache.",
         "sendTotals": "Jumla ya maombi na tokeni",
         "sendDaily": "Maombi kwa siku",
         "sendTop": "Modeli na watoa huduma 5 bora",
@@ -1323,7 +1323,7 @@
     "endpoint": "Kituo cha mwisho",
     "documentation": "Nyaraka",
     "connect": {
-      "button": "Unganisha na FreeLLMAPI",
+      "button": "Unganisha na ai-orb",
       "details": "Maelezo ya usanidi",
       "gateway": "Lango la ndani",
       "saved": "Mipangilio imehifadhiwa",
@@ -1339,7 +1339,7 @@
       "all": "Mawakala",
       "find": "Search",
       "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
-      "shared": "Programu ya ChatGPT ya kompyuta hutumia mipangilio hii hii, kwa hiyo nayo itahamia FreeLLMAPI. Unaweza kutendua hapa wakati wowote.",
+      "shared": "Programu ya ChatGPT ya kompyuta hutumia mipangilio hii hii, kwa hiyo nayo itahamia ai-orb. Unaweza kutendua hapa wakati wowote.",
       "undone": "Mipangilio yako ya awali imerudi. Washa upya {name} na programu ya ChatGPT ya kompyuta kama zimefunguliwa."
     },
     "descriptions": {
@@ -1371,7 +1371,7 @@
   "update": {
     "available": "New version available",
     "dismiss": "Dismiss",
-    "newBuild": "Toleo jipya la FreeLLMAPI limesakinishwa.",
+    "newBuild": "Toleo jipya la ai-orb limesakinishwa.",
     "reload": "Pakia upya"
   },
   "freeTier": {
@@ -1457,7 +1457,7 @@
     "storeDetail": "Usitumie setup .exe. Inasakinisha programu ya pili yenye data tofauti.",
     "openStore": "Fungua Store",
     "checksOffTitle": "Ukaguzi wa masasisho umezimwa",
-    "checksOffDetail": "Seva imeweka FREELLMAPI_UPDATE_CHECK=off.",
+    "checksOffDetail": "Seva imeweka ai-orb_UPDATE_CHECK=off.",
     "checksOffSwitch": "Imezimwa na mpangilio wa seva."
   },
   "search": {
@@ -1542,7 +1542,7 @@
   },
   "agentLink": {
     "title": "Unganisha wakala",
-    "body": "{client} kwenye kompyuta hii inataka kutumia ruta yako ya FreeLLMAPI.",
+    "body": "{client} kwenye kompyuta hii inataka kutumia ruta yako ya ai-orb.",
     "code": "Hakikisha wakala wako anaonyesha msimbo uleule:",
     "access": "Ukiidhinisha, itapata ufunguo wako wa API uliounganishwa na seva ya MCP itawashwa. Haiwezi kuona funguo za watoa huduma wako.",
     "approve": "Idhinisha",

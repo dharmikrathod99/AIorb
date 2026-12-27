@@ -60,7 +60,7 @@
     "emailChanged": "เปลี่ยนอีเมลเรียบร้อยแล้ว",
     "passwordReset": "รีเซ็ตรหัสผ่านแล้ว กรุณาเข้าสู่ระบบ",
     "resetCodeDockerHint": "ใช้งานใน Docker อยู่ใช่ไหม รหัสอยู่ในบันทึกของคอนเทนเนอร์: docker logs <container>",
-    "desktopSessionFailed": "แดชบอร์ดไม่สามารถลงชื่อเข้าใช้เซิร์ฟเวอร์ในเครื่องได้ ปิด FreeLLMAPI แล้วเปิดใหม่อีกครั้ง",
+    "desktopSessionFailed": "แดชบอร์ดไม่สามารถลงชื่อเข้าใช้เซิร์ฟเวอร์ในเครื่องได้ ปิด ai-orb แล้วเปิดใหม่อีกครั้ง",
     "signInWithSso": "Sign in with {provider}",
     "orContinueWithPassword": "or continue with email",
     "reverifyWithSso": "Re-verify with {provider}",
@@ -123,7 +123,7 @@
     "sectionPreview": "ดูตัวอย่าง",
     "generalDescription": "ภาษาและรูปลักษณ์ของแดชบอร์ดนี้",
     "startAtLogin": "เริ่มต้นเมื่อระบบเริ่มทำงาน",
-    "startAtLoginHelp": "เปิดใช้ FreeLLMAPI โดยอัตโนมัติเมื่อคุณลงชื่อเข้าใช้คอมพิวเตอร์ของคุณ",
+    "startAtLoginHelp": "เปิดใช้ ai-orb โดยอัตโนมัติเมื่อคุณลงชื่อเข้าใช้คอมพิวเตอร์ของคุณ",
     "advancedDescription": "ค่าเกณฑ์และสวิตช์ความปลอดภัยสำหรับไปป์ไลน์การบีบอัด",
     "compressionTitle": "การบีบอัดพร้อมท์",
     "compressionDescription": "ลดขนาดคำขอก่อนการกำหนดเส้นทาง โดยยังคงรักษาโค้ด ข้อผิดพลาด พาธ ตัวเลข และคำจำกัดความของเครื่องมือ",
@@ -175,14 +175,14 @@
     "notGitInstall": "การติดตั้งนี้ไม่มีข้อมูล commit",
     "checkFailed": "ไม่สามารถตรวจสอบการอัปเดตได้",
     "autoUpdateCheck": "ตรวจสอบการอัปเดตอัตโนมัติ",
-    "restartAfterUpdate": "รีสตาร์ต FreeLLMAPI หลังจากบิลด์เสร็จสิ้น",
+    "restartAfterUpdate": "รีสตาร์ต ai-orb หลังจากบิลด์เสร็จสิ้น",
     "downloadUpdate": "ดาวน์โหลดอัปเดต",
     "downloadingUpdate": "กำลังดาวน์โหลด… {percent}%",
     "restartToUpdate": "รีสตาร์ตเพื่ออัปเดต",
-    "updateReadyHint": "ดาวน์โหลดแล้ว FreeLLMAPI จะสำรองข้อมูลของคุณ รีสตาร์ต และเปิดเวอร์ชันใหม่",
+    "updateReadyHint": "ดาวน์โหลดแล้ว ai-orb จะสำรองข้อมูลของคุณ รีสตาร์ต และเปิดเวอร์ชันใหม่",
     "updateInstallFailed": "ไม่สามารถติดตั้งอัปเดตได้",
     "updateNow": "อัปเดตตอนนี้",
-    "updatingContainer": "กำลังดึงอิมเมจใหม่และรีสตาร์ต หน้านี้จะโหลดใหม่เมื่อ FreeLLMAPI กลับมา",
+    "updatingContainer": "กำลังดึงอิมเมจใหม่และรีสตาร์ต หน้านี้จะโหลดใหม่เมื่อ ai-orb กลับมา",
     "updateNowFailed": "ตัวอัปเดตไม่รับคำขอ ตรวจสอบว่าคอนเทนเนอร์ watchtower กำลังทำงาน",
     "injectSystemDate": "System date in prompt",
     "injectSystemDateHelp": "Prepend today’s UTC date (YYYY-MM-DD) to the system prompt so models query web search for current information. Skipped if the caller already includes a date. Off or Web search is recommended to preserve prompt caching.",
@@ -216,7 +216,7 @@
     "monthlyTokenBudget": "งบประมาณโทเค็นรายเดือน",
     "remaining": "ที่เหลืออยู่",
     "used": "ใช้แล้ว",
-    "usedScopeHint": "คำขอแชตตั้งแต่ต้นเดือนปฏิทินนี้ เฉพาะโมเดลที่มีโควตารายเดือนที่เผยแพร่ ทุกโมเดลรวมกันใช้ไป {total} ทราฟฟิกที่คุณส่งไปยังผู้ให้บริการนอก FreeLLMAPI จะไม่ถูกนับ",
+    "usedScopeHint": "คำขอแชตตั้งแต่ต้นเดือนปฏิทินนี้ เฉพาะโมเดลที่มีโควตารายเดือนที่เผยแพร่ ทุกโมเดลรวมกันใช้ไป {total} ทราฟฟิกที่คุณส่งไปยังผู้ให้บริการนอก ai-orb จะไม่ถูกนับ",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -946,13 +946,13 @@
     "wrapped": {
       "button": "Wrapped 2026",
       "new": "ใหม่",
-      "title": "FreeLLMAPI Wrapped",
+      "title": "ai-orb Wrapped",
       "retry": "ลองใหม่",
       "error": "โหลดสรุป Wrapped ไม่สำเร็จ",
       "emptyTitle": "ยังไม่มีกิจกรรม",
       "video": {
         "heading": "สร้าง Wrapped ปี {year} ของคุณ",
-        "intro": "วิดีโอสั้นและรูปภาพของปีคุณ พร้อมเพลง เซิร์ฟเวอร์ของเราจะสร้างให้และส่งลิงก์ส่วนตัวบน freellmapi.co ให้คุณ ใช้เวลาไม่กี่นาที",
+        "intro": "วิดีโอสั้นและรูปภาพของปีคุณ พร้อมเพลง เซิร์ฟเวอร์ของเราจะสร้างให้และส่งลิงก์ส่วนตัวบน ai-orb.co ให้คุณ ใช้เวลาไม่กี่นาที",
         "sendTotals": "ยอดรวมคำขอและโทเค็น",
         "sendDaily": "คำขอต่อวัน",
         "sendTop": "5 โมเดลและผู้ให้บริการยอดนิยม",
@@ -1323,7 +1323,7 @@
     "endpoint": "เอนด์พอยต์",
     "documentation": "เอกสารประกอบ",
     "connect": {
-      "button": "เชื่อมต่อกับ FreeLLMAPI",
+      "button": "เชื่อมต่อกับ ai-orb",
       "details": "รายละเอียดการตั้งค่า",
       "gateway": "เกตเวย์ภายในเครื่อง",
       "saved": "บันทึกการตั้งค่าแล้ว",
@@ -1339,7 +1339,7 @@
       "all": "เอเจนต์",
       "find": "Search",
       "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
-      "shared": "แอป ChatGPT บนเดสก์ท็อปใช้การตั้งค่าเดียวกันนี้ จึงเปลี่ยนมาใช้ FreeLLMAPI ด้วย คุณเลิกทำได้ที่นี่ทุกเมื่อ",
+      "shared": "แอป ChatGPT บนเดสก์ท็อปใช้การตั้งค่าเดียวกันนี้ จึงเปลี่ยนมาใช้ ai-orb ด้วย คุณเลิกทำได้ที่นี่ทุกเมื่อ",
       "undone": "การตั้งค่าเดิมของคุณกลับมาแล้ว หากเปิด {name} และแอป ChatGPT บนเดสก์ท็อปอยู่ ให้เริ่มใหม่"
     },
     "descriptions": {
@@ -1371,7 +1371,7 @@
   "update": {
     "available": "New version available",
     "dismiss": "Dismiss",
-    "newBuild": "ติดตั้ง FreeLLMAPI เวอร์ชันใหม่กว่าแล้ว",
+    "newBuild": "ติดตั้ง ai-orb เวอร์ชันใหม่กว่าแล้ว",
     "reload": "โหลดใหม่"
   },
   "freeTier": {
@@ -1457,7 +1457,7 @@
     "storeDetail": "อย่าใช้ไฟล์ติดตั้ง .exe เพราะจะติดตั้งแอปตัวที่สองที่มีข้อมูลแยกกัน",
     "openStore": "เปิด Store",
     "checksOffTitle": "ปิดการตรวจหาอัปเดตอยู่",
-    "checksOffDetail": "เซิร์ฟเวอร์ตั้งค่า FREELLMAPI_UPDATE_CHECK=off ไว้",
+    "checksOffDetail": "เซิร์ฟเวอร์ตั้งค่า ai-orb_UPDATE_CHECK=off ไว้",
     "checksOffSwitch": "ถูกปิดโดยการตั้งค่าของเซิร์ฟเวอร์"
   },
   "search": {
@@ -1542,7 +1542,7 @@
   },
   "agentLink": {
     "title": "เชื่อมต่อเอเจนต์",
-    "body": "{client} บนคอมพิวเตอร์เครื่องนี้ต้องการใช้เราเตอร์ FreeLLMAPI ของคุณ",
+    "body": "{client} บนคอมพิวเตอร์เครื่องนี้ต้องการใช้เราเตอร์ ai-orb ของคุณ",
     "code": "ตรวจสอบว่าเอเจนต์ของคุณแสดงรหัสเดียวกัน:",
     "access": "เมื่ออนุมัติ เอเจนต์จะได้รับคีย์ API แบบรวมของคุณและเซิร์ฟเวอร์ MCP จะเปิดใช้งาน เอเจนต์ไม่สามารถเห็นคีย์ผู้ให้บริการของคุณ",
     "approve": "อนุมัติ",

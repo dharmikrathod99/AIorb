@@ -60,7 +60,7 @@
     "emailChanged": "הדוא\"ל שונה בהצלחה.",
     "passwordReset": "הסיסמה אופסה. יש להתחבר.",
     "resetCodeDockerHint": "מריצים ב-Docker? הקוד מופיע ביומן הקונטיינר: docker logs <container>.",
-    "desktopSessionFailed": "לוח הבקרה לא הצליח להתחבר לשרת המקומי. סגור את FreeLLMAPI ופתח אותו מחדש.",
+    "desktopSessionFailed": "לוח הבקרה לא הצליח להתחבר לשרת המקומי. סגור את ai-orb ופתח אותו מחדש.",
     "signInWithSso": "Sign in with {provider}",
     "orContinueWithPassword": "or continue with email",
     "reverifyWithSso": "Re-verify with {provider}",
@@ -123,7 +123,7 @@
     "sectionPreview": "תצוגה מקדימה",
     "generalDescription": "שפה ומראה של לוח הבקרה הזה.",
     "startAtLogin": "הפעלה עם הפעלת המערכת",
-    "startAtLoginHelp": "השק את FreeLLMAPI אוטומטית בכניסה למחשב.",
+    "startAtLoginHelp": "השק את ai-orb אוטומטית בכניסה למחשב.",
     "advancedDescription": "ספים ומתגי בטיחות עבור צינור הדחיסה.",
     "compressionTitle": "דחיסת פרומפטים",
     "compressionDescription": "הקטנת גודל הבקשה לפני הניתוב תוך שמירה על קוד, שגיאות, נתיבים, מספרים והגדרות כלים.",
@@ -175,14 +175,14 @@
     "notGitInstall": "התקנה זו אינה כוללת מידע על קומיטים.",
     "checkFailed": "לא ניתן היה לבדוק אם קיימים עדכונים.",
     "autoUpdateCheck": "בדיקת עדכונים אוטומטית",
-    "restartAfterUpdate": "הפעל מחדש את FreeLLMAPI לאחר השלמת הבנייה.",
+    "restartAfterUpdate": "הפעל מחדש את ai-orb לאחר השלמת הבנייה.",
     "downloadUpdate": "הורדת העדכון",
     "downloadingUpdate": "מוריד… {percent}%",
     "restartToUpdate": "הפעלה מחדש לעדכון",
-    "updateReadyHint": "ההורדה הושלמה. FreeLLMAPI מגבה את הנתונים שלך, מופעל מחדש ופותח את הגרסה החדשה.",
+    "updateReadyHint": "ההורדה הושלמה. ai-orb מגבה את הנתונים שלך, מופעל מחדש ופותח את הגרסה החדשה.",
     "updateInstallFailed": "לא ניתן היה להתקין את העדכון.",
     "updateNow": "עדכן עכשיו",
-    "updatingContainer": "מושך את האימג׳ החדש ומפעיל מחדש. הדף ייטען מחדש כש-FreeLLMAPI יחזור.",
+    "updatingContainer": "מושך את האימג׳ החדש ומפעיל מחדש. הדף ייטען מחדש כש-ai-orb יחזור.",
     "updateNowFailed": "המעדכן לא קיבל את הבקשה. ודאו שמכולת watchtower פועלת.",
     "injectSystemDate": "System date in prompt",
     "injectSystemDateHelp": "Prepend today’s UTC date (YYYY-MM-DD) to the system prompt so models query web search for current information. Skipped if the caller already includes a date. Off or Web search is recommended to preserve prompt caching.",
@@ -216,7 +216,7 @@
     "monthlyTokenBudget": "תקציב טוקנים חודשי",
     "remaining": "נותרו",
     "used": "משומש",
-    "usedScopeHint": "בקשות צ'אט מתחילת החודש הקלנדרי הנוכחי, רק במודלים עם מכסה חודשית שפורסמה. כל המודלים יחד השתמשו ב-{total}. תעבורה שאתם שולחים לספק מחוץ ל-FreeLLMAPI אינה נספרת.",
+    "usedScopeHint": "בקשות צ'אט מתחילת החודש הקלנדרי הנוכחי, רק במודלים עם מכסה חודשית שפורסמה. כל המודלים יחד השתמשו ב-{total}. תעבורה שאתם שולחים לספק מחוץ ל-ai-orb אינה נספרת.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -946,13 +946,13 @@
     "wrapped": {
       "button": "Wrapped 2026",
       "new": "חדש",
-      "title": "FreeLLMAPI Wrapped",
+      "title": "ai-orb Wrapped",
       "retry": "ניסיון חוזר",
       "error": "לא ניתן לטעון את סיכום ה-Wrapped.",
       "emptyTitle": "אין עדיין פעילות",
       "video": {
         "heading": "צרו את ה-Wrapped שלכם ל-{year}",
-        "intro": "סרטון קצר ותמונות מהשנה שלכם, עם מוזיקה. השרת שלנו יוצר אותו ונותן לכם קישור פרטי ב-freellmapi.co. זה לוקח כמה דקות.",
+        "intro": "סרטון קצר ותמונות מהשנה שלכם, עם מוזיקה. השרת שלנו יוצר אותו ונותן לכם קישור פרטי ב-ai-orb.co. זה לוקח כמה דקות.",
         "sendTotals": "סיכומי בקשות וטוקנים",
         "sendDaily": "בקשות ליום",
         "sendTop": "5 המודלים והספקים המובילים",
@@ -1323,7 +1323,7 @@
     "endpoint": "נקודת קצה",
     "documentation": "תיעוד",
     "connect": {
-      "button": "חיבור אל FreeLLMAPI",
+      "button": "חיבור אל ai-orb",
       "details": "פרטי ההגדרה",
       "gateway": "שער מקומי",
       "saved": "ההגדרות נשמרו",
@@ -1339,7 +1339,7 @@
       "all": "סוכנים",
       "find": "Search",
       "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
-      "shared": "אפליקציית ChatGPT למחשב משתמשת באותן הגדרות, ולכן גם היא תעבור ל-FreeLLMAPI. אפשר לבטל זאת כאן בכל עת.",
+      "shared": "אפליקציית ChatGPT למחשב משתמשת באותן הגדרות, ולכן גם היא תעבור ל-ai-orb. אפשר לבטל זאת כאן בכל עת.",
       "undone": "ההגדרות הקודמות שלך חזרו. הפעילו מחדש את {name} ואת אפליקציית ChatGPT למחשב אם הן פתוחות."
     },
     "descriptions": {
@@ -1371,7 +1371,7 @@
   "update": {
     "available": "New version available",
     "dismiss": "Dismiss",
-    "newBuild": "הותקנה גרסה חדשה יותר של FreeLLMAPI.",
+    "newBuild": "הותקנה גרסה חדשה יותר של ai-orb.",
     "reload": "טעינה מחדש"
   },
   "freeTier": {
@@ -1457,7 +1457,7 @@
     "storeDetail": "אל תשתמשו בקובץ ההתקנה ‎.exe. הוא מתקין אפליקציה שנייה עם נתונים נפרדים.",
     "openStore": "פתיחת Store",
     "checksOffTitle": "בדיקת העדכונים כבויה",
-    "checksOffDetail": "השרת מגדיר FREELLMAPI_UPDATE_CHECK=off.",
+    "checksOffDetail": "השרת מגדיר ai-orb_UPDATE_CHECK=off.",
     "checksOffSwitch": "כובה על ידי הגדרת השרת."
   },
   "search": {
@@ -1542,7 +1542,7 @@
   },
   "agentLink": {
     "title": "חיבור סוכן",
-    "body": "{client} במחשב זה מבקש להשתמש בנתב FreeLLMAPI שלך.",
+    "body": "{client} במחשב זה מבקש להשתמש בנתב ai-orb שלך.",
     "code": "ודאו שהסוכן שלכם מציג את אותו הקוד:",
     "access": "אישור נותן לו את מפתח ה-API המאוחד שלך ומפעיל את שרת ה-MCP. הוא לא יכול לראות את מפתחות הספקים שלך.",
     "approve": "אישור",

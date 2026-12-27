@@ -60,7 +60,7 @@
     "emailChanged": "Имејл је промењен.",
     "passwordReset": "Лозинка је ресетована. Пријавите се.",
     "resetCodeDockerHint": "Користите Docker? Код се налази у логу контејнера: docker logs <container>.",
-    "desktopSessionFailed": "Контролна табла није успела да се пријави на локални сервер. Затворите FreeLLMAPI и поново га отворите.",
+    "desktopSessionFailed": "Контролна табла није успела да се пријави на локални сервер. Затворите ai-orb и поново га отворите.",
     "signInWithSso": "Sign in with {provider}",
     "orContinueWithPassword": "or continue with email",
     "reverifyWithSso": "Re-verify with {provider}",
@@ -123,7 +123,7 @@
     "sectionPreview": "Преглед",
     "generalDescription": "Језик и изглед ове контролне табле.",
     "startAtLogin": "Покрени при покретању система",
-    "startAtLoginHelp": "Аутоматски покрените FreeLLMAPI када се пријавите на рачунар.",
+    "startAtLoginHelp": "Аутоматски покрените ai-orb када се пријавите на рачунар.",
     "advancedDescription": "Прагови и сигурносни прекидачи ланца компресије.",
     "compressionTitle": "Компресија промптова",
     "compressionDescription": "Смањује величину захтева пре рутирања, уз очување кода, грешака, путања, бројева и дефиниција алата.",
@@ -175,14 +175,14 @@
     "notGitInstall": "Ова инсталација не садржи информације о комиту.",
     "checkFailed": "Провера ажурирања није успела.",
     "autoUpdateCheck": "Аутоматска провера ажурирања",
-    "restartAfterUpdate": "Поново покрените FreeLLMAPI након завршетка израде.",
+    "restartAfterUpdate": "Поново покрените ai-orb након завршетка израде.",
     "downloadUpdate": "Преузми ажурирање",
     "downloadingUpdate": "Преузимање… {percent}%",
     "restartToUpdate": "Поново покрени ради ажурирања",
-    "updateReadyHint": "Преузето. FreeLLMAPI прави резервну копију ваших података, поново се покреће и отвара нову верзију.",
+    "updateReadyHint": "Преузето. ai-orb прави резервну копију ваших података, поново се покреће и отвара нову верзију.",
     "updateInstallFailed": "Ажурирање није могло да се инсталира.",
     "updateNow": "Ажурирај сада",
-    "updatingContainer": "Преузима се нова слика и поново се покреће. Страница ће се поново учитати када се FreeLLMAPI врати.",
+    "updatingContainer": "Преузима се нова слика и поново се покреће. Страница ће се поново учитати када се ai-orb врати.",
     "updateNowFailed": "Ажурирач није прихватио захтев. Проверите да ли контејнер watchtower ради.",
     "injectSystemDate": "System date in prompt",
     "injectSystemDateHelp": "Prepend today’s UTC date (YYYY-MM-DD) to the system prompt so models query web search for current information. Skipped if the caller already includes a date. Off or Web search is recommended to preserve prompt caching.",
@@ -216,7 +216,7 @@
     "monthlyTokenBudget": "Месечни буџет токена",
     "remaining": "преосталих",
     "used": "коришћени",
-    "usedScopeHint": "Захтеви за ћаскање од почетка овог календарског месеца, само за моделе са објављеном месечном квотом. Сви модели заједно потрошили су {total}. Саобраћај који шаљете добављачу ван FreeLLMAPI-ја се не рачуна.",
+    "usedScopeHint": "Захтеви за ћаскање од почетка овог календарског месеца, само за моделе са објављеном месечном квотом. Сви модели заједно потрошили су {total}. Саобраћај који шаљете добављачу ван ai-orb-ја се не рачуна.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -946,13 +946,13 @@
     "wrapped": {
       "button": "Wrapped 2026",
       "new": "НОВО",
-      "title": "FreeLLMAPI Wrapped",
+      "title": "ai-orb Wrapped",
       "retry": "Покушај поново",
       "error": "Није могуће учитати Wrapped резиме.",
       "emptyTitle": "Још нема активности",
       "video": {
         "heading": "Направите свој Wrapped {year}",
-        "intro": "Кратак видео и фотографије ваше године, уз музику. Наш сервер га прави и даје вам приватни линк на freellmapi.co. Траје неколико минута.",
+        "intro": "Кратак видео и фотографије ваше године, уз музику. Наш сервер га прави и даје вам приватни линк на ai-orb.co. Траје неколико минута.",
         "sendTotals": "Укупно захтева и токена",
         "sendDaily": "Захтеви по дану",
         "sendTop": "Топ 5 модела и провајдера",
@@ -1323,7 +1323,7 @@
     "endpoint": "Крајња тачка",
     "documentation": "Документација",
     "connect": {
-      "button": "Повежи са FreeLLMAPI",
+      "button": "Повежи са ai-orb",
       "details": "Детаљи подешавања",
       "gateway": "Локални мрежни пролаз",
       "saved": "Подешавања сачувана",
@@ -1339,7 +1339,7 @@
       "all": "Агенти",
       "find": "Search",
       "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
-      "shared": "ChatGPT апликација за рачунар користи иста подешавања, па и она прелази на FreeLLMAPI. Ово можете опозвати овде у било ком тренутку.",
+      "shared": "ChatGPT апликација за рачунар користи иста подешавања, па и она прелази на ai-orb. Ово можете опозвати овде у било ком тренутку.",
       "undone": "Ваша ранија подешавања су враћена. Поново покрените {name} и ChatGPT апликацију за рачунар ако су отворени."
     },
     "descriptions": {
@@ -1371,7 +1371,7 @@
   "update": {
     "available": "New version available",
     "dismiss": "Dismiss",
-    "newBuild": "Инсталирана је новија верзија FreeLLMAPI-ја.",
+    "newBuild": "Инсталирана је новија верзија ai-orb-ја.",
     "reload": "Поново учитај"
   },
   "freeTier": {
@@ -1457,7 +1457,7 @@
     "storeDetail": "Не користите инсталациони .exe. Он инсталира другу апликацију са одвојеним подацима.",
     "openStore": "Отвори Store",
     "checksOffTitle": "Провера ажурирања је искључена",
-    "checksOffDetail": "Сервер поставља FREELLMAPI_UPDATE_CHECK=off.",
+    "checksOffDetail": "Сервер поставља ai-orb_UPDATE_CHECK=off.",
     "checksOffSwitch": "Искључено подешавањем сервера."
   },
   "search": {
@@ -1542,7 +1542,7 @@
   },
   "agentLink": {
     "title": "Повежите агента",
-    "body": "{client} на овом рачунару жели да користи ваш FreeLLMAPI рутер.",
+    "body": "{client} на овом рачунару жели да користи ваш ai-orb рутер.",
     "code": "Проверите да ли ваш агент приказује исти код:",
     "access": "Одобрењем добија ваш јединствени API кључ и укључује се MCP сервер. Не може да види ваше кључеве провајдера.",
     "approve": "Одобри",

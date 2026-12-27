@@ -1,5 +1,5 @@
 import crypto from 'crypto';
-import type { ChatMessage } from '@freellmapi/shared/types.js';
+import type { ChatMessage } from '@ai-orb/shared/types.js';
 import { getDb, getUnifiedApiKey } from '../db/index.js';
 
 // Per-client API keys with server-enforced system prompts (#411). A client
@@ -54,7 +54,7 @@ interface ProfileRow {
  * client can't distinguish "disabled" from "deleted".
  */
 /**
- * The 401 text for a rejected inference key. A FreeLLMAPI licence key
+ * The 401 text for a rejected inference key. A ai-orb licence key
  * (`fla_…`) pasted where the API key belongs is the most common cause, and a
  * bare "Invalid API key" sent people hunting for the wrong problem, so that
  * case names the right key. Only the prefix is checked: the licence key is not
@@ -62,8 +62,8 @@ interface ProfileRow {
  */
 export function invalidApiKeyMessage(token: string | undefined): string {
   if (token?.trim().toLowerCase().startsWith('fla_')) {
-    return 'Invalid API key: this is your FreeLLMAPI licence key (fla_...). It unlocks Premium and is not an API key. '
-      + 'Use the Unified API key from the Keys page (it starts with "freellmapi-"), or click "Connect to FreeLLMAPI" on the Agents page.';
+    return 'Invalid API key: this is your ai-orb licence key (fla_...). It unlocks Premium and is not an API key. '
+      + 'Use the Unified API key from the Keys page (it starts with "ai-orb-"), or click "Connect to ai-orb" on the Agents page.';
   }
   return 'Invalid API key';
 }

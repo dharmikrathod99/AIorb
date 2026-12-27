@@ -11,6 +11,7 @@ import { Label } from '@/components/ui/label'
 import { isEmail } from '@/lib/validate'
 import { useI18n } from '@/i18n'
 import { toast } from '@/lib/toast'
+import { LandingPage } from '@/components/LandingPage'
 
 // Matches the server rule (routes/auth.ts zod schema).
 const PASSWORD_MIN = 8
@@ -122,6 +123,7 @@ function AuthForm({
   const [attempted, setAttempted] = useState(false)
   const [showForgot, setShowForgot] = useState(false)
 
+  const [showAuth, setShowAuth] = useState(false)
   const [activeTab, setActiveTab] = useState<'login' | 'register'>(
     mode === 'setup' ? 'register' : 'login'
   )
@@ -186,6 +188,17 @@ function AuthForm({
     } finally {
       setBusy(false)
     }
+  }
+
+  if (!showAuth) {
+    return (
+      <LandingPage
+        onOpenAuth={(tab) => {
+          if (tab) setActiveTab(tab)
+          setShowAuth(true)
+        }}
+      />
+    )
   }
 
   if (showForgot && !isSetup) {

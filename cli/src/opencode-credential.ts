@@ -39,14 +39,14 @@ export function opencodeDbPath(homeDir: string): string {
   return path.join(dataHome, 'opencode', 'opencode.db');
 }
 
-/** Point OpenCode's stored credential for `providerId` (freellmapi, or a
- *  named profile's freellmapi-<name>) at `key`. `open` is null when the host
+/** Point OpenCode's stored credential for `providerId` (ai-orb, or a
+ *  named profile's ai-orb-<name>) at `key`. `open` is null when the host
  *  has no SQLite driver. */
 export function syncOpencodeCredential(
   dbPath: string,
   key: string,
   open: OpenSqlite | null,
-  providerId = 'freellmapi',
+  providerId = 'ai-orb',
 ): CredentialSync {
   if (!existsSync(dbPath)) return { status: 'no-database', dbPath };
   if (!open) return { status: 'unavailable', dbPath };
@@ -99,7 +99,7 @@ export async function nodeSqliteOpener(): Promise<OpenSqlite | null> {
 export function credentialSyncNote(result: CredentialSync): string | null {
   switch (result.status) {
     case 'updated':
-      return `Updated the FreeLLMAPI key stored in OpenCode's database (${result.dbPath}).`;
+      return `Updated the ai-orb key stored in OpenCode's database (${result.dbPath}).`;
     case 'unavailable':
       return 'OpenCode 2.4+ keeps a stored copy of the key that this Node.js cannot update. If OpenCode says '
         + '"Invalid API key", run this command again with Node.js 22.13 or newer.';

@@ -60,7 +60,7 @@
     "emailChanged": "An canza imel.",
     "passwordReset": "An sake saita kalmar sirri. Da fatan shiga.",
     "resetCodeDockerHint": "Kana amfani da Docker? Lambar tana cikin tarihin kwantena: docker logs <container>.",
-    "desktopSessionFailed": "Dashboard ɗin bai iya shiga uwar garken gida ba. Rufe FreeLLMAPI ka sake buɗe shi.",
+    "desktopSessionFailed": "Dashboard ɗin bai iya shiga uwar garken gida ba. Rufe ai-orb ka sake buɗe shi.",
     "signInWithSso": "Sign in with {provider}",
     "orContinueWithPassword": "or continue with email",
     "reverifyWithSso": "Re-verify with {provider}",
@@ -123,7 +123,7 @@
     "sectionPreview": "Samfoti",
     "generalDescription": "Harshe da kamanni na wannan dashboard.",
     "startAtLogin": "Fara a farawar tsarin",
-    "startAtLoginHelp": "ƙaddamar da FreeLLMAPI ta atomatik lokacin shiga kwamfutarka.",
+    "startAtLoginHelp": "ƙaddamar da ai-orb ta atomatik lokacin shiga kwamfutarka.",
     "advancedDescription": "Iyaka da maɓallan tsaro na tsarin matsawa.",
     "compressionTitle": "Matsawar prompt",
     "compressionDescription": "Rage girman buƙata kafin turawa yayin da ake kiyaye kod, kurakurai, hanyoyi, lambobi da ma'anonin kayan aiki.",
@@ -175,14 +175,14 @@
     "notGitInstall": "Wannan shigarwar ba ta ƙunshi bayanan commit ba.",
     "checkFailed": "Ba a iya bincika sabuntawa ba.",
     "autoUpdateCheck": "Duba sabuntawa ta atomatik",
-    "restartAfterUpdate": "Sake kunna FreeLLMAPI bayan an gama build ɗin.",
+    "restartAfterUpdate": "Sake kunna ai-orb bayan an gama build ɗin.",
     "downloadUpdate": "Sauke sabuntawa",
     "downloadingUpdate": "Ana saukewa… {percent}%",
     "restartToUpdate": "Sake farawa don sabuntawa",
-    "updateReadyHint": "An sauke. FreeLLMAPI yana adana bayananka, sai ya sake farawa ya buɗe sabon sigar.",
+    "updateReadyHint": "An sauke. ai-orb yana adana bayananka, sai ya sake farawa ya buɗe sabon sigar.",
     "updateInstallFailed": "Ba a iya shigar da sabuntawar ba.",
     "updateNow": "Sabunta yanzu",
-    "updatingContainer": "Ana jan sabon hoto ana sake farawa. Wannan shafin zai sake lodawa idan FreeLLMAPI ya dawo.",
+    "updatingContainer": "Ana jan sabon hoto ana sake farawa. Wannan shafin zai sake lodawa idan ai-orb ya dawo.",
     "updateNowFailed": "Mai sabuntawa bai karɓi buƙatar ba. Duba ko kwantena watchtower yana aiki.",
     "injectSystemDate": "System date in prompt",
     "injectSystemDateHelp": "Prepend today’s UTC date (YYYY-MM-DD) to the system prompt so models query web search for current information. Skipped if the caller already includes a date. Off or Web search is recommended to preserve prompt caching.",
@@ -216,7 +216,7 @@
     "monthlyTokenBudget": "Kasafin kudin alamar wata-wata",
     "remaining": "saura",
     "used": "amfani",
-    "usedScopeHint": "Buƙatun hira tun farkon wannan watan kalanda, a kan samfura masu kason wata-wata da aka wallafa kawai. Duk samfura tare sun yi amfani da {total}. Ba a ƙidaya zirga-zirgar da kuke aikawa ga mai bayarwa a wajen FreeLLMAPI.",
+    "usedScopeHint": "Buƙatun hira tun farkon wannan watan kalanda, a kan samfura masu kason wata-wata da aka wallafa kawai. Duk samfura tare sun yi amfani da {total}. Ba a ƙidaya zirga-zirgar da kuke aikawa ga mai bayarwa a wajen ai-orb.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -946,13 +946,13 @@
     "wrapped": {
       "button": "Wrapped 2026",
       "new": "SABO",
-      "title": "FreeLLMAPI Wrapped",
+      "title": "ai-orb Wrapped",
       "retry": "Sake gwadawa",
       "error": "An kasa loda taƙaitaccen Wrapped.",
       "emptyTitle": "Babu wani aiki tukuna",
       "video": {
         "heading": "Ƙirƙiri Wrapped ɗinka na {year}",
-        "intro": "Gajeren bidiyo da hotunan shekararka, tare da kiɗa. Sabar mu tana ƙirƙira shi kuma tana ba ka hanyar haɗi ta sirri a freellmapi.co. Yana ɗaukar mintuna kaɗan.",
+        "intro": "Gajeren bidiyo da hotunan shekararka, tare da kiɗa. Sabar mu tana ƙirƙira shi kuma tana ba ka hanyar haɗi ta sirri a ai-orb.co. Yana ɗaukar mintuna kaɗan.",
         "sendTotals": "Jimillar buƙatu da tokens",
         "sendDaily": "Buƙatu a kowace rana",
         "sendTop": "Manyan samfura da masu samarwa 5",
@@ -1323,7 +1323,7 @@
     "endpoint": "Endpoint",
     "documentation": "Takardun bayani",
     "connect": {
-      "button": "Haɗa da FreeLLMAPI",
+      "button": "Haɗa da ai-orb",
       "details": "Bayanan saiti",
       "gateway": "Ƙofar sadarwar gida",
       "saved": "An adana saituna",
@@ -1339,7 +1339,7 @@
       "all": "Wakilai",
       "find": "Search",
       "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
-      "shared": "Manhajar ChatGPT ta kwamfuta tana amfani da waɗannan saitunan, don haka ita ma za ta koma FreeLLMAPI. Kuna iya soke wannan a nan a kowane lokaci.",
+      "shared": "Manhajar ChatGPT ta kwamfuta tana amfani da waɗannan saitunan, don haka ita ma za ta koma ai-orb. Kuna iya soke wannan a nan a kowane lokaci.",
       "undone": "Saitunanku na baya sun dawo. Sake buɗe {name} da manhajar ChatGPT ta kwamfuta idan suna buɗe."
     },
     "descriptions": {
@@ -1371,7 +1371,7 @@
   "update": {
     "available": "New version available",
     "dismiss": "Dismiss",
-    "newBuild": "An shigar da sabon sigar FreeLLMAPI.",
+    "newBuild": "An shigar da sabon sigar ai-orb.",
     "reload": "Sake lodawa"
   },
   "freeTier": {
@@ -1457,7 +1457,7 @@
     "storeDetail": "Kada ku yi amfani da setup .exe. Yana shigar da manhaja ta biyu mai bayanai daban.",
     "openStore": "Buɗe Store",
     "checksOffTitle": "An kashe duba sabuntawa",
-    "checksOffDetail": "Sabar ta saita FREELLMAPI_UPDATE_CHECK=off.",
+    "checksOffDetail": "Sabar ta saita ai-orb_UPDATE_CHECK=off.",
     "checksOffSwitch": "Saitin sabar ya kashe shi."
   },
   "search": {
@@ -1542,7 +1542,7 @@
   },
   "agentLink": {
     "title": "Haɗa wakili",
-    "body": "{client} a wannan kwamfuta yana son amfani da na'urar FreeLLMAPI ɗinka.",
+    "body": "{client} a wannan kwamfuta yana son amfani da na'urar ai-orb ɗinka.",
     "code": "Tabbatar wakilinka yana nuna lamba iri ɗaya:",
     "access": "Amincewa tana ba shi maɓallin API ɗinka na bai ɗaya kuma tana kunna sabar MCP. Ba zai iya ganin maɓallan masu samarwa ba.",
     "approve": "Amince",

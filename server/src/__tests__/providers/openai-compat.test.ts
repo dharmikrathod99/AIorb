@@ -185,7 +185,7 @@ describe('OpenAICompatProvider', () => {
     it('sends one `user=<tag>` entry in `tags` to a Nous endpoint', async () => {
       const captured = captureBody();
       await custom(nous).chatCompletion('k', [{ role: 'user', content: 'hi' }], model);
-      expect(captured.body().tags).toEqual(['user=freellmapi']);
+      expect(captured.body().tags).toEqual(['user=ai-orb']);
     });
 
     it('takes the tag from NOUS_USER_TAG when set', async () => {
@@ -204,7 +204,7 @@ describe('OpenAICompatProvider', () => {
       try {
         const captured = captureBody();
         await custom(nous).chatCompletion('k', [{ role: 'user', content: 'hi' }], model);
-        expect(captured.body().tags).toEqual(['user=freellmapi']);
+        expect(captured.body().tags).toEqual(['user=ai-orb']);
       } finally {
         vi.unstubAllEnvs();
       }
@@ -217,7 +217,7 @@ describe('OpenAICompatProvider', () => {
         return sseResponse(['data: [DONE]\n\n']);
       });
       await collect(custom(nous).streamChatCompletion('k', [{ role: 'user', content: 'hi' }], model));
-      expect(bodies[0].tags).toEqual(['user=freellmapi']);
+      expect(bodies[0].tags).toEqual(['user=ai-orb']);
     });
 
     it('sends no `tags` to any other host, including a look-alike', async () => {
@@ -235,7 +235,7 @@ describe('OpenAICompatProvider', () => {
       const groq = new OpenAICompatProvider({ platform: 'groq', name: 'Groq', baseUrl: nous });
       await groq.chatCompletion('k', [{ role: 'user', content: 'hi' }], model);
       // There is no `nous` platform, so the host is the only discriminator.
-      expect(captured.body().tags).toEqual(['user=freellmapi']);
+      expect(captured.body().tags).toEqual(['user=ai-orb']);
     });
   });
 

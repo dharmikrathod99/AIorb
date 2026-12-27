@@ -697,7 +697,7 @@ export function isPaymentRequiredError(err: any): boolean {
     // "用户额度不足，剩余额度: ￥0" (still HTTP 403). "余额不足" never matched it,
     // so the 403 fell through to the transient ladder: every model behind the
     // broke key was re-probed after ~90s instead of the key being parked for
-    // the day. Observed 2026-12-12 in the freellmapi container log.
+    // the day. Observed 2026-12-12 in the ai-orb container log.
     || msg.includes('额度不足')) return true;
 
   const stated = msg.match(STATED_STATUS);
