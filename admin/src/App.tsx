@@ -32,7 +32,7 @@ const ADMIN_PASSWORD_KEY = 'aiorb_admin_pass'
 
 export default function App() {
   const [password, setPassword] = useState<string>(
-    () => sessionStorage.getItem(ADMIN_PASSWORD_KEY) || ''
+    () => localStorage.getItem(ADMIN_PASSWORD_KEY) || ''
   )
   const [inputPass, setInputPass] = useState('')
   const [authError, setAuthError] = useState('')
@@ -51,7 +51,7 @@ export default function App() {
         fetch('/api/admin/requests', { headers: { 'x-admin-password': pass } }),
       ])
       if (usersRes.status === 401) {
-        sessionStorage.removeItem(ADMIN_PASSWORD_KEY)
+        localStorage.removeItem(ADMIN_PASSWORD_KEY)
         setPassword('')
         setAuthError('Invalid admin password')
         return
@@ -81,7 +81,7 @@ export default function App() {
       setAuthError('Wrong password! Access denied.')
       return
     }
-    sessionStorage.setItem(ADMIN_PASSWORD_KEY, inputPass)
+    localStorage.setItem(ADMIN_PASSWORD_KEY, inputPass)
     setPassword(inputPass)
     setAuthError('')
   }
@@ -114,7 +114,7 @@ export default function App() {
   }
 
   const handleLogout = () => {
-    sessionStorage.removeItem(ADMIN_PASSWORD_KEY)
+    localStorage.removeItem(ADMIN_PASSWORD_KEY)
     setPassword('')
     setInputPass('')
     setUsers([])
