@@ -2,8 +2,6 @@ import './env.js';
 import { createApp } from './app.js';
 import { initDb, getDb } from './db/index.js';
 import { connectMongo, seedDefaultNvidiaKey } from './db/mongo.js';
-void connectMongo();
-void seedDefaultNvidiaKey();
 import { startHealthChecker, checkAllKeys } from './services/health.js';
 import { restoreProxySettings, flushProxyCache } from './lib/proxy.js';
 import { startWakeDetect } from './lib/wake-detect.js';
@@ -50,6 +48,8 @@ async function main() {
     await restoreDbBackupIfNeeded();
   }
   initDb(config.dbPath ?? undefined);
+  void seedDefaultNvidiaKey();
+  void connectMongo();
   applyDeclarativeConfigFromEnv();
   // After initDb: the unknown-model half of this check reads the catalog.
   warnOnRoutingOverrideDrift();
