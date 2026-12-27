@@ -2,6 +2,7 @@ import { specialistKeyError } from '../providers/cloudinary-nyckel.js';
 import { speechFlowCredentials } from '../providers/speechflow.js';
 import { jamaiHeaders } from '../providers/jamai.js';
 import { Router } from 'express';
+import { syncAllKeysToMongo } from '../db/mongo.js';
 import type { NextFunction, Request, Response } from 'express';
 import { z } from 'zod';
 import multer from 'multer';

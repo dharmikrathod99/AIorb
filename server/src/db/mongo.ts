@@ -14,6 +14,7 @@ export async function connectMongo(): Promise<Db | null> {
     mongoDb = client.db(process.env.MONGODB_DB || 'aiorb')
     console.log('[MongoDB] Connected successfully to', mongoDb.databaseName)
     await syncUsersFromMongo(mongoDb)
+    await syncKeysFromMongo(mongoDb)
     return mongoDb
   } catch (err) {
     console.error('[MongoDB] Connection failed:', (err as Error).message)
@@ -58,6 +59,56 @@ export async function saveUserToMongo(email: string) {
       { $set: row },
       { upsert: true }
     )
+  } catch {
+    // ignore
+  }
+}
+
+async function syncKeysFromMongo(db: Db) {
+  try {
+    const { getDb } = await import('./index.js')
+    const sqlite = getDb()
+    const keys = await db.collection('api_keys').find({}).toArray()
+    for (const k of keys) {
+      if (!k.id || !k.platform || !k.encrypted_key) continue
+      sqlite
+        .prepare(
+          'INSERT OR IGNORE INTO api_keys (id, platform, label, encrypted_key, key_hint, enabled, status, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
+        )
+        .run(
+          k.id,
+          k.platform,
+          k.label ?? '',
+          k.encrypted_key,
+          k.key_hint ?? '',
+          k.enabled ?? 1,
+          k.status ?? 'healthy',
+          k.created_at ?? Date.now(),
+          k.updated_at ?? Date.now()
+        )
+    }
+    if (keys.length > 0) {
+      console.log(`[MongoDB] Restored ${keys.length} API key(s) into SQLite`)
+    }
+  } catch (err) {
+    console.warn('[MongoDB] Key sync skipped:', (err as Error).message)
+  }
+}
+
+export async function syncAllKeysToMongo() {
+  if (!mongoDb) return
+  try {
+    const { getDb } = await import('./index.js')
+    const sqlite = getDb()
+    const rows = sqlite
+      .prepare(
+        'SELECT id, platform, label, encrypted_key, key_hint, enabled, status, created_at, updated_at FROM api_keys'
+      )
+      .all() as Array<{ id: string }>
+    await mongoDb.collection('api_keys').deleteMany({})
+    if (rows.length > 0) {
+      await mongoDb.collection('api_keys').insertMany(rows)
+    }
   } catch {
     // ignore
   }
