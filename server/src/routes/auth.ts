@@ -317,7 +317,7 @@ authRouter.post('/desktop-session', (req: Request, res: Response) => {
 
 // First-run account creation. Only allowed while there are zero users, so it
 // can't be used to add accounts once the dashboard is claimed.
-authRouter.post('/setup', (req: Request, res: Response) => {
+authRouter.post('/setup', async (req: Request, res: Response) => {
   if (userCount() > 0) {
     clearSetupCode();
     res.status(409).json({ error: { message: 'Setup already completed. Use login instead.', type: 'setup_complete' } });
@@ -391,7 +391,7 @@ authRouter.post('/setup', (req: Request, res: Response) => {
     return;
   }
   const user = createUser(parsed.data.email, parsed.data.password);
-  void saveUserToMongo(parsed.data.email);
+  await saveUserToMongo(parsed.data.email);
   clearSetupCode(); // one-time: the dashboard is now claimed
   const token = createSession(user.userId);
   res.status(201).json({ token, email: user.email });
