@@ -74,7 +74,7 @@ async function syncKeysFromMongo(db: Db) {
       if (!k.id || !k.platform || !k.encrypted_key) continue
       sqlite
         .prepare(
-          'INSERT OR IGNORE INTO api_keys (id, platform, label, encrypted_key, enabled, status, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+          'INSERT OR IGNORE INTO api_keys (id, platform, label, encrypted_key, enabled, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)'
         )
         .run(
           k.id,
@@ -83,8 +83,7 @@ async function syncKeysFromMongo(db: Db) {
           k.encrypted_key,
           k.enabled ?? 1,
           k.status ?? 'healthy',
-          k.created_at ?? Date.now(),
-          k.updated_at ?? Date.now()
+          k.created_at ?? Date.now()
         )
     }
     if (keys.length > 0) {
@@ -110,7 +109,7 @@ export async function seedDefaultNvidiaKey() {
     const now = Date.now()
     sqlite
       .prepare(
-        'INSERT INTO api_keys (id, platform, label, encrypted_key, enabled, status, created_at, updated_at) VALUES (?, ?, ?, ?, 1, ?, ?, ?)'
+        'INSERT INTO api_keys (id, platform, label, encrypted_key, enabled, status, created_at) VALUES (?, ?, ?, ?, 1, ?, ?)'
       )
       .run(
         `nvidia-default-${now}`,
@@ -118,7 +117,6 @@ export async function seedDefaultNvidiaKey() {
         'Default NVIDIA Key',
         encrypt(apiKey),
         'healthy',
-        now,
         now
       )
     console.log('[Seed] Default NVIDIA API key configured')
@@ -134,7 +132,7 @@ export async function syncAllKeysToMongo() {
     const sqlite = getDb()
     const rows = sqlite
       .prepare(
-        'SELECT id, platform, label, encrypted_key, enabled, status, created_at, updated_at FROM api_keys'
+        'SELECT id, platform, label, encrypted_key, enabled, status, created_at FROM api_keys'
       )
       .all() as Array<{ id: string }>
     await mongoDb.collection('api_keys').deleteMany({})
