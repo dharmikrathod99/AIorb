@@ -122,7 +122,10 @@ function AuthForm({
   const [attempted, setAttempted] = useState(false)
   const [showForgot, setShowForgot] = useState(false)
 
-  const isSetup = mode === 'setup'
+  const [activeTab, setActiveTab] = useState<'login' | 'register'>(
+    mode === 'setup' ? 'register' : 'login'
+  )
+  const isSetup = activeTab === 'register'
   const showSso = Boolean(oidc?.enabled && (!isSetup || oidc.canAutoProvision))
   const hidePasswordForm = Boolean(showSso && oidc?.passwordLoginDisabled && (!isSetup || oidc.canAutoProvision))
 
@@ -199,7 +202,10 @@ function AuthForm({
         <div className="mb-4 grid grid-cols-2 gap-1.5 rounded-xl border border-border bg-muted p-1">
           <button
             type="button"
-            onClick={() => setError('')}
+            onClick={() => {
+              setActiveTab('login')
+              setError('')
+            }}
             className={`rounded-lg py-1.5 text-xs font-bold transition-colors ${
               !isSetup
                 ? 'bg-background text-foreground shadow-sm'
@@ -210,7 +216,10 @@ function AuthForm({
           </button>
           <button
             type="button"
-            onClick={() => setError('')}
+            onClick={() => {
+              setActiveTab('register')
+              setError('')
+            }}
             className={`rounded-lg py-1.5 text-xs font-bold transition-colors ${
               isSetup
                 ? 'bg-background text-foreground shadow-sm'
