@@ -108,45 +108,51 @@ router.use((req, res, next) => {
 })
 
 router.get('/requests', async (_req, res) => {
+  ensureOrbTables()
+  const db = getDb()
+  const sqliteRows = db
+    .prepare(
+      'SELECT id, email, orb_code, verified, created_at FROM orb_requests ORDER BY created_at DESC'
+    )
+    .all() as Array<{ email: string }>
+
   const mongo = await connectMongo()
   if (mongo) {
-    const rows = await mongo
+    const mongoRows = await mongo
       .collection('orb_requests')
       .find({})
       .sort({ created_at: -1 })
       .toArray()
-    res.json({ requests: rows })
-    return
+    if (mongoRows.length > 0) {
+      res.json({ requests: mongoRows })
+      return
+    }
   }
-  ensureOrbTables()
-  const db = getDb()
-  const rows = db
-    .prepare(
-      'SELECT id, email, orb_code, verified, created_at FROM orb_requests ORDER BY created_at DESC'
-    )
-    .all()
-  res.json({ requests: rows })
+  res.json({ requests: sqliteRows })
 })
 
 router.get('/users', async (_req, res) => {
+  ensureOrbTables()
+  const db = getDb()
+  const sqliteRows = db
+    .prepare(
+      'SELECT id, email, created_at, paused FROM users ORDER BY created_at DESC'
+    )
+    .all() as Array<{ email: string }>
+
   const mongo = await connectMongo()
   if (mongo) {
-    const rows = await mongo
+    const mongoRows = await mongo
       .collection('users')
       .find({}, { projection: { password_hash: 0 } })
       .sort({ created_at: -1 })
       .toArray()
-    res.json({ users: rows })
-    return
+    if (mongoRows.length > 0) {
+      res.json({ users: mongoRows })
+      return
+    }
   }
-  ensureOrbTables()
-  const db = getDb()
-  const rows = db
-    .prepare(
-      'SELECT id, email, created_at, paused FROM users ORDER BY created_at DESC'
-    )
-    .all()
-  res.json({ users: rows })
+  res.json({ users: sqliteRows })
 })
 
 router.post('/users/:id/pause', async (req, res) => {
